@@ -5,6 +5,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 > **Estado al 2027-01-01** · **Piloto de Puerta 1 terminado. Resultado inconcluso.** El evaluador señaló 10 pérdidas entre 59 unidades de texto intactas. En la prueba de contexto, Qwen 4 modificó 18 de 60 turnos. Mantenemos el dictado en bruto por defecto. Puerta 2 sigue bloqueada hasta validar la medición y acreditar todos los requisitos.
 
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
+- [Qué ocurre cuando el evaluador compara una frase consigo misma](docs/puerta-1-auditoria-identidad.md)
 - [Cuántas conversaciones hacen falta para confirmar el resultado](docs/decisions/ADR-003-potencia-y-confirmacion.md)
 
 ## Presentación ejecutiva (offline / descargable)
@@ -46,6 +47,7 @@ flowchart LR
 | [registry/models_candidates.csv](registry/models_candidates.csv) | 25 modelos verificados en vivo en Hugging Face con licencia, params totales/activos, VRAM estimada y notas ES |
 | [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | 10 datasets públicos verificados + estado abstracto del corpus privado (excluido de Git) |
 | [registry/gate1_pilot_v2.json](registry/gate1_pilot_v2.json) | Recuentos de fidelidad, controles, pares de seguimiento y repetibilidad del piloto |
+| [registry/gate1_identity_audit.json](registry/gate1_identity_audit.json) | Controles de identidad, variación por documento y recuentos por pares |
 | [registry/experiments_log.csv](registry/experiments_log.csv) | Bitácora histórica de experimentos (incluidos fallidos y nulos) con commit SHA e IDs opacos |
 | [registry/failures_and_findings.csv](registry/failures_and_findings.csv) | Hallazgos críticos, advertencias SOTA y fallos documentados |
 

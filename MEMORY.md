@@ -50,9 +50,9 @@
 
 [ADR-005](docs/decisions/ADR-005-diagnosticos-puerta-1.md) fija la auditoría de identidad del verificador, la prueba de repetibilidad completa y el estrés de puntuación de H1.3 antes de obtener los desgloses. Se conserva el banco del piloto y se mantienen sus umbrales. La autorización se limita a Puerta 1.
 
-La auditoría de identidad se está ejecutando con la revisión `49923bb`. Se conservará cualquier diferencia frente a las cifras originales.
+La [auditoría de identidad](docs/puerta-1-auditoria-identidad.md) terminó en `EXP-P23` y `EXP-P24`. MiniCheck rechazó 4/59 unidades limpias y 83/391 fragmentos del bruto frente a sí mismos. Los 16 recuentos de fidelidad y los cinco de contexto se reprodujeron en el orden original. Al reagrupar las entradas hubo variación de hasta cuatro unidades aceptadas. No se han reemplazado los resultados originales.
 
-Se ha implementado la prueba completa de estabilidad de H1.3. Se fija una semilla de 42 y un máximo de 900 tokens para la extracción A3 y la reescritura libre en cada modelo. El análisis compara diez salidas por entrada y separa el paso directo previo de la devolución del original tras una llamada. La prueba de puntuación añade una copia de control en cada orden. Solo se exportarán recuentos agregados.
+La comprobación de H1.3 se inició con Qwen 4 en la revisión `f1e6ab8` sobre 150 entradas. Hay 96 elegibles para la perturbación de puntuación. Se fija una semilla de 42 y un máximo de 900 tokens para la extracción A3 y la reescritura libre en cada modelo. El análisis compara diez salidas por entrada y separa el paso directo previo de la devolución del original tras una llamada. La prueba de puntuación añade una copia de control en cada orden. Solo se exportarán recuentos agregados.
 
 ## 7. Próxima acción
 
