@@ -1,0 +1,19 @@
+# ADR-008 · ¿Cambia el determinismo al limitar peticiones simultáneas?
+
+**2027-01-01** · Diagnóstico complementario de H1.3 dentro de la Puerta 1 aprobada. Exploratorio, posterior al bloque de puntuación de A3 de [ADR-005](ADR-005-diagnosticos-puerta-1.md). Se fija antes de ejecutar el cruce de concurrencia. No reemplaza ese ensayo ni añade umbrales de paso.
+
+## Observación que motivó la prueba
+
+En el primer bloque con Qwen 4, al mantener el original sin perturbación y repetirlo en los dos órdenes, 26 de 96 controles cambiaron sus palabras. El valor observado incluye el paso directo. En 17 de las 96 entradas, las dos presentaciones del original y su línea base coinciden, las dos versiones perturbadas coinciden entre sí y las palabras difieren entre versiones. Queda por averiguar qué ocurre al controlar la forma de servir las peticiones.
+
+Los [documentos de la versión b13879 del motor](https://github.com/ggml-org/llama.cpp/blob/b13879/tools/server/README.md) advierten de efectos del tamaño de lote sobre los resultados numéricos. [LLM-42](https://arxiv.org/abs/2601.17768) y [Vosti](https://arxiv.org/abs/2609.38981) examinan el determinismo de la ejecución bajo planificaciones variables. Fuentes consultadas en vivo el 2027-01-01. Es un mecanismo plausible. Ninguna de estas fuentes identifica la causa de las diferencias en este banco.
+
+## Diseño
+
+- Comparar **una petición en curso** con **hasta cuatro simultáneas**. Se mantiene una instancia de Qwen 4 con el mismo binario, cuatro ranuras, contexto total de 16.384, gramática, pesos, semilla 42, temperatura cero, máximo de 900 tokens, caché de prefijo desactivada en la petición, mensajes, filtro previo, orden de entrada y compilador. Cambia únicamente el máximo de llamadas simultáneas del cliente. El número efectivo de secuencias en cada operación GPU puede ser menor.
+- Repetir las dos condiciones en el mismo servidor. Diez rondas completas, cinco en cada orden, con orden de las rondas barajado con semilla de 42. Comparar las 150 entradas originales en cada ronda, con desglose de las 98 que requieren modelo y de las 52 que pasan directamente. No seleccionar casos por resultados anteriores. No se reutiliza ninguna respuesta entre condiciones.
+- Repetir en cada condición los dos órdenes de la perturbación de puntuación sobre los mismos 96 casos. Alternar el orden de las condiciones entre bloques. Registrar por separado la población completa, el estrato de llamada a A3, los textos largos y el cambio de fronteras de cláusula. No contar rondas u órdenes como evidencia independiente.
+- Desenlace descriptivo principal de este diagnóstico, diferencia de EOS en las 98 entradas con llamada, con la tabla pareada completa. A es una llamada y B hasta cuatro. Comunicar también EOS de la política completa, CSA antes y después de las protecciones, cambios de palabras sin cabeceras, límites de generación y retornos al original. Informar el intervalo de remuestreo por entrada e indicar los casos de varianza empírica cero. Los contrastes de este análisis posterior no fundamentan una declaración de superioridad poblacional.
+- Control de integridad previo a la interpretación. Coincidencia del banco y de la ruta de cada original entre condiciones, misma cantidad de salidas, mismo plan de pares y mismo código de comparación que ADR-005. Si el mismo proceso no completa el cruce, conservarlo como parcial y distinguir una eventual repetición nueva.
+
+Un aumento de estabilidad apoyaría la hipótesis de que el régimen de servicio influye en la salida de esta configuración. No identificaría por sí solo el núcleo numérico responsable. Si persiste la variación, esa intervención sería insuficiente. Una salida idéntica diez veces podría seguir siendo incorrecta. Las comprobaciones de fidelidad mantienen su poder de bloqueo.

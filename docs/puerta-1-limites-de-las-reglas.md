@@ -45,3 +45,25 @@ Reproducción desde la raíz con Python 3.12 y Pydantic 2. La ejecución EXP-P26
 ~~~sh
 python3 -m scripts.check_guard_metrics
 ~~~
+
+## ¿Aparecieron estas coincidencias en las respuestas del piloto?
+
+**Comprobación posterior del 1 de enero de 2027.** El diagnóstico [ADR-007](decisions/ADR-007-auditoria-de-coincidencias.md) se aplicó sin regenerar respuestas. Se reprodujeron los 16 valores originales de LIEC y PER y los cinco valores de DCR. Se verificaron los controles en bruto y se conservó el resultado al invertir el orden de presentación.
+
+**Literales.** Se encontraron 70 literales elegibles repartidos en 43 de los 150 textos. En las ocho configuraciones, todas las coincidencias que el indicador había aceptado aparecieron también como cadenas exactas delimitadas. No se encontró en ese banco el fallo de subcadena numérica construido en L1. Se mantienen los literales ausentes del piloto. La comprobación no analiza a qué objeto se asignó cada valor.
+
+**Permisos.** Normalizar acentos y mayúsculas no activó las reglas en ningún texto adicional. Los patrones originales siguieron activándose en 7 de 90 textos públicos y 0 de 60 privados. Había señales más generales de negación fuera de esos siete casos, en 15 textos públicos y en 43 privados. Pueden expresar rectificación, contraste o prohibición. No constituyen 58 permisos confirmados.
+
+**Referencias.** De los 60 seguimientos, 52 carecían de un ancla reconocida por las reglas. Las ocho anclas restantes se distribuían en ocho entradas. En la reescritura libre, siete faltaban según el indicador. La única coincidencia restante era una subcadena dentro de otra palabra. Ese mecanismo sí ocurrió en el piloto. Las demás configuraciones no presentaron coincidencias parciales.
+
+| Condición | Anclas ausentes según DCR | Solo dentro de otra palabra | Coincidencia delimitada |
+|---|---:|---:|---:|
+| Bruto | 0 | 0 | 8 |
+| Libre 4B | 7 | 1 | 0 |
+| A3 ciego 9B | 2 | 0 | 6 |
+| A3 ciego Qwen 4 | 1 | 0 | 7 |
+| A3 con contexto breve 9B | 0 | 0 | 8 |
+
+La unidad de la tabla es el ancla detectada por este código. Una reescritura puede sustituir un pronombre por el nombre correcto. También puede mantener el pronombre y cambiar su función. Estos recuentos no miden cuántos referentes resolvió correctamente el agente. Se necesitan historiales verificados y referencias independientes.
+
+[Recuentos de EXP-P27](../registry/gate1_guard_replay.json) · [Código de ejecución en la revisión 7c4c8f0](https://github.com/MaAlonsoA/voice-prompt-structuring-lab/blob/7c4c8f0c0359855b9d9c7749694bee88c03e64fa/src/eval/guard_replay.py)
