@@ -68,6 +68,8 @@ El bloque de puntuación de reescritura libre con Qwen 4 tiene 82/96 controles i
 
 [ADR-011](docs/decisions/ADR-011-lectura-estabilidad.md) aclara el ajuste de los dos contrastes exploratorios de repetición y los controles de integridad. Se redactó con resultados parciales de Qwen 4. Las rondas de una misma entrada no aumentan el tamaño de muestra.
 
+El investigador autorizó el desarrollo de [ADR-012](docs/decisions/ADR-012-calibracion-es.md). Fijar 300 situaciones en español, seis variantes y dos órdenes. Comparar el lector de relaciones con el verificador histórico. La autorización de R1 depende del rendimiento del lector principal. La revisión humana de 30 pares se recoge por separado sin simular sus etiquetas. Las demás extensiones de ADR-010 y la confirmación de ADR-003 siguen pendientes.
+
 ## 7. Próxima acción
 
 Completar los diagnósticos de ADR-005. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.

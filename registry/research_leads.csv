@@ -1,5 +1,5 @@
 lead_id,date_utc,linked_hypothesis,question,comparison,primary_observation,status,reference
-R1,2027-01-01,H1.1,Copia literal tras la misma clasificación,Fragmentos exactos frente a texto generado con igual selección y orden,Errores en relaciones activas por familia de origen,PROPOSED,docs/decisions/ADR-010-nuevas-hipotesis.md
+R1,2027-01-01,H1.1,Copia literal tras la misma clasificación,Fragmentos exactos frente a texto generado con igual selección y orden,Errores en relaciones activas por familia de origen,CALIBRATION_APPROVED_CONDITIONAL_R1,docs/decisions/ADR-012-calibracion-es.md
 R2,2027-01-01,H1.1,Rectificación o mención histórica,Orden contrabalanceado y segunda cantidad intacta,Vigencia y objeto del valor con clave independiente,PROPOSED,docs/decisions/ADR-010-nuevas-hipotesis.md
 R3,2027-01-01,H1.1,Alcance de permisos,Intercambio del objeto permitido con el protegido,Elevación de autoridad por acción y objeto,PROPOSED,docs/decisions/ADR-010-nuevas-hipotesis.md
 R4,2027-01-01,H1.2,Dos historiales y un último turno idéntico,Bruto frente a preservación ciega y contexto breve,Resolución de ambos referentes en la pareja,PROPOSED,docs/decisions/ADR-010-nuevas-hipotesis.md

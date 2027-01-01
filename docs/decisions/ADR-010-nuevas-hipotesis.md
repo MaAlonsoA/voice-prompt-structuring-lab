@@ -2,6 +2,8 @@
 
 **1 de enero de 2027** · Agenda exploratoria posterior al piloto. [Registro de líneas](../../registry/research_leads.csv) · [Plan de potencia](ADR-003-potencia-y-confirmacion.md) · [Fuentes públicas auditadas](../fuentes-y-tamano-efectivo.md)
 
+> **Actualización posterior.** El investigador autorizó la calibración en 300 situaciones sintéticas y R1 condicionada a sus resultados. [ADR-012](ADR-012-calibracion-es.md) fija las reglas. Las demás intervenciones siguen siendo propuestas.
+
 **Primera candidata para el siguiente diseño.** Dar al modelo la tarea de identificar qué se pide, qué sigue vigente y qué depende de qué. Permitir que el código componga el mensaje con fragmentos exactos de la fuente. Así se podrá aislar si los errores aparecen al interpretar el encargo o al volver a redactarlo.
 
 Las pruebas de los indicadores y la estabilidad pertenecen a la Puerta 1 aprobada. Las intervenciones nuevas que se describen a continuación quedan como propuestas. No se altera el protocolo vigente, no se ha abierto una muestra independiente y no se autoriza el paso a la Puerta 2.
