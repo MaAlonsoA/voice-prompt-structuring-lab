@@ -6,6 +6,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
 - [Qué ocurre cuando el evaluador compara una frase consigo misma](docs/puerta-1-auditoria-identidad.md)
+- [Cuántas tareas distintas aportan los bancos públicos](docs/fuentes-y-tamano-efectivo.md)
 - [Cuántas conversaciones hacen falta para confirmar el resultado](docs/decisions/ADR-003-potencia-y-confirmacion.md)
 
 ## Presentación ejecutiva (offline / descargable)
@@ -45,7 +46,8 @@ flowchart LR
 |---|---|
 | [registry/hypotheses.csv](registry/hypotheses.csv) | Hipótesis `H1.1`..`H2.6`, H0/H1, métricas primarias, tests estadísticos y umbrales Go/No-Go |
 | [registry/models_candidates.csv](registry/models_candidates.csv) | 25 modelos verificados en vivo en Hugging Face con licencia, params totales/activos, VRAM estimada y notas ES |
-| [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | 10 datasets públicos verificados + estado abstracto del corpus privado (excluido de Git) |
+| [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | Catálogo de fuentes, condiciones de acceso y uso previsto |
+| [registry/public_bank_counts.json](registry/public_bank_counts.json) | Cobertura por fuente, hablante, tarea e idioma y solapamiento con el piloto |
 | [registry/gate1_pilot_v2.json](registry/gate1_pilot_v2.json) | Recuentos de fidelidad, controles, pares de seguimiento y repetibilidad del piloto |
 | [registry/gate1_identity_audit.json](registry/gate1_identity_audit.json) | Controles de identidad, variación por documento y recuentos por pares |
 | [registry/experiments_log.csv](registry/experiments_log.csv) | Bitácora histórica de experimentos (incluidos fallidos y nulos) con commit SHA e IDs opacos |

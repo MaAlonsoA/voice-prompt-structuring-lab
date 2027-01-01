@@ -1,0 +1,111 @@
+{
+  "audiomc": {
+    "INFERENCE_MEMORY": 132,
+    "INSTRUCTION_RETENTION": 120,
+    "SELF_COHERENCE": 83,
+    "VOICE_EDITING": 117,
+    "ids": 452,
+    "rows": 452
+  },
+  "dowis": {
+    "languages": 12,
+    "rows": 1320,
+    "spanish": 110,
+    "spanish_distinct": 109,
+    "spanish_max_words": 56,
+    "spanish_min_per_task": 10,
+    "spanish_styles": 5,
+    "spanish_tasks": 11,
+    "tasks": 11
+  },
+  "kanso": {
+    "formatting": {
+      "distinct_inputs": 1200,
+      "max_words": 48,
+      "rows": 1200,
+      "same": 0
+    },
+    "preservation": {
+      "distinct_inputs": 300,
+      "max_words": 34,
+      "rows": 300,
+      "same": 300
+    }
+  },
+  "multiif": {
+    "english_exact_first": 905,
+    "english_rows": 909,
+    "ifeval_keys": 485,
+    "languages": 8,
+    "missing_last_turn": 56,
+    "rows": 4501,
+    "spanish_distinct_dialogues": 514,
+    "spanish_distinct_first": 422,
+    "spanish_ifeval_keys": 287,
+    "spanish_keys_repeated": 229,
+    "spanish_long_first": 2,
+    "spanish_long_followups": 0,
+    "spanish_rows": 516,
+    "spanish_with_english_version": 516
+  },
+  "overlap": {
+    "pilot_ifeval_keys": 35,
+    "shared_keys": 18,
+    "shared_rows": 32,
+    "unseen_keys": 269,
+    "unseen_rows": 484
+  },
+  "recap": {
+    "categories": 5,
+    "dialogues": 750,
+    "ids": 750,
+    "lengths": 3,
+    "min_per_category": 150,
+    "min_per_length": 250,
+    "min_per_topic": 150,
+    "rows": 750,
+    "topics": 5
+  },
+  "voice_arena": {
+    "ai": {
+      "changed": 17,
+      "distinct_intended": 21,
+      "distinct_spoken": 21,
+      "ids": 22,
+      "long_80": 0,
+      "max_words": 74,
+      "rows": 22,
+      "speakers": 19
+    },
+    "ai_or_code": {
+      "changed": 33,
+      "distinct_intended": 47,
+      "distinct_spoken": 47,
+      "ids": 48,
+      "long_80": 0,
+      "max_words": 77,
+      "rows": 48,
+      "speakers": 39
+    },
+    "all": {
+      "changed": 121,
+      "distinct_intended": 147,
+      "distinct_spoken": 147,
+      "ids": 151,
+      "long_80": 10,
+      "max_words": 214,
+      "rows": 151,
+      "speakers": 71
+    },
+    "code": {
+      "changed": 16,
+      "distinct_intended": 26,
+      "distinct_spoken": 26,
+      "ids": 26,
+      "long_80": 0,
+      "max_words": 77,
+      "rows": 26,
+      "speakers": 25
+    }
+  }
+}

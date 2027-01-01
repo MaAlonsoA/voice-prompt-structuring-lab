@@ -58,3 +58,57 @@ class PublicCounts(unittest.TestCase):
     def test_out_of_bounds_range(self):
         with self.assertRaises(ValueError):
             audio_range(0, 1000000000)
+
+
+class VoiceCounts(unittest.TestCase):
+    def test_speakers_and_repeated_text(self):
+        from scripts.count_dictation_controls import voice
+        rows = [{"id":i, "speaker_id":i//2, "domain":d, "spoken_text":"uno",
+                 "intended_text":"uno" if i==0 else "1"} for i,d in enumerate(["ai_prompt","code","other"])]
+        report = voice(rows)
+        self.assertEqual(report["all"]["speakers"], 2)
+        self.assertEqual(report["ai_or_code"]["speakers"], 1)
+        self.assertEqual(report["ai_or_code"]["distinct_spoken"], 1)
+        self.assertEqual(report["ai_or_code"]["changed"], 1)
+
+    def test_formatting_vs_preservation(self):
+        from scripts.count_dictation_controls import kanso
+        result = kanso([{"input":"a", "reference":"a", "track":"preservation"},
+                        {"input":"b", "reference":"B.", "track":"formatting"}])
+        self.assertEqual(result["preservation"]["same"], 1)
+        self.assertEqual(result["formatting"]["same"], 0)
+
+    def test_styles_of_same_task(self):
+        from scripts.count_dictation_controls import dowis
+        rows = [{"language":"es","task":"a","prompt_type":i,"text_prompt":"primera orden"} for i in [1,2]]
+        rows.append({"language":"en","task":"a","prompt_type":2})
+        report = dowis(rows)
+        self.assertEqual(report["languages"], 2)
+        self.assertEqual(report["spanish"], 2)
+        self.assertEqual(report["spanish_distinct"], 1)
+        self.assertEqual(report["spanish_tasks"], 1)
+
+    def test_published_inventory(self):
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[1] / "registry" / "public_bank_counts.json"
+        report = json.loads(path.read_text())
+        self.assertEqual(set(report), {"multiif","overlap","recap","audiomc","dowis","kanso","voice_arena"})
+        def counts(obj):
+            if isinstance(obj, dict):
+                for v in obj.values():
+                    counts(v)
+            else:
+                self.assertIs(type(obj), int)
+                self.assertLessEqual(0, obj)
+                self.assertLessEqual(obj, 4501)
+        counts(report)
+        es = report["multiif"]
+        shared = report["overlap"]
+        self.assertEqual(es["spanish_rows"], shared["shared_rows"]+shared["unseen_rows"])
+        self.assertEqual(es["spanish_ifeval_keys"], shared["shared_keys"]+shared["unseen_keys"])
+        self.assertEqual(es["spanish_rows"], es["spanish_with_english_version"])
+        self.assertEqual(report["dowis"]["spanish"], report["dowis"]["spanish_tasks"]*10)
+        mc = report["audiomc"]
+        self.assertEqual(sum(v for key,v in mc.items() if key.isupper()), mc["ids"])
+        self.assertEqual(report["kanso"]["preservation"]["same"], 300)
+        self.assertEqual(report["voice_arena"]["ai_or_code"]["long_80"], 0)
