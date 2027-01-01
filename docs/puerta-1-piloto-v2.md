@@ -8,7 +8,21 @@ Se procesaron 150 dictados con las mismas entradas para cada configuración. Hay
 
 Solo **21 de 150** dictados alcanzaron 80 palabras, 20 privados y uno público. Las 60 entradas privadas activaban algún marcador léxico de posible rectificación, pero solo cuatro recibieron unidades retiradas en la referencia automática, ocho unidades en total. Un marcador lingüístico puede introducir una reformulación sin descartar ninguna orden. Es necesaria una revisión independiente. El ensayo de repetibilidad incluyó cuatro dictados privados de los 30.
 
-El banco público difiere del plan inicial. Sustituye las fuentes previstas de conversación en español y voz por instrucciones con rectificación inyectada. El idioma y el origen de los datos quedan confundidos. El banco de seguimiento contiene 40 ejemplos de CANARD y 20 coincidencias recuperadas del corpus privado. Las 20 son candidatas, pendientes de validación individual. No intervino MultiChallenge en esta muestra.
+El banco público difiere del plan inicial. Sustituye las fuentes previstas de conversación en español y voz por instrucciones con rectificación inyectada. El idioma y el origen de los datos quedan confundidos. El banco de seguimiento contiene 40 ejemplos de CANARD y 20 coincidencias recuperadas del corpus privado. Las 20 son candidatas, pendientes de validación individual. Los historiales públicos se reconstruyeron alternando roles en hasta cuatro fragmentos de texto. Esta aproximación puede cambiar los turnos originales. No intervino MultiChallenge en esta muestra.
+
+## Qué parte del banco permite detectar cada fallo
+
+La [auditoría de denominadores](../scripts/pilot_denominators.py) cuenta entradas con al menos una señal, una sola vez por indicador. Las columnas se solapan. Los detectores de patrones pueden ignorar formulaciones válidas o señalar menciones sin valor de instrucción.
+
+| Banco principal | Entradas | ≥ 80 palabras | Con unidad crítica | Con unidad retirada | Con literal | Con patrón de permiso evaluado |
+|---|---:|---:|---:|---:|---:|---:|
+| Público | 90 | 1 | 67 | 42 | 35 | 7 |
+| Privado | 60 | 20 | 43 | 4 | 8 | 0 |
+| Total | 150 | 21 | 110 | 46 | 43 | 7 |
+
+Solo **7 de 150** entradas podían activar el indicador de cambio de permiso. En los 60 dictados privados la regla no identificó ninguna oportunidad. Se desconoce cuántos permisos reales había. Incluso con siete ensayos independientes y un detector perfecto, cero fallos dejarían un límite superior unilateral del 95 % del 34,8 %. Para medir este riesgo hacen falta ejemplos revisados que contengan permisos explícitos de distinto alcance.
+
+En el banco de contexto, cuatro de los 60 seguimientos alcanzan 80 palabras. El indicador de pérdida de referencias solo se activa ante un conjunto reducido de expresiones. Reconoció una o más en 8 de los 20 seguimientos privados y en ninguna de las 40 preguntas públicas. El resto puede contener referencias que el detector desconoce.
 
 ## Cuándo cambió el texto del seguimiento
 
@@ -46,10 +60,10 @@ El código del piloto se conservó en `a3e3544` después del lanzamiento. Las oc
 
 La primera puntuación se detuvo al clasificar el bruto. La [implementación del verificador](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B/blob/main/modeling_internlm2.py) consultada el 2027-01-01 utiliza una API de caché ausente en este entorno. Se añadió `--score-only` y se desactivó la caché de generación durante la clasificación de una única pasada. Este modo comprueba las entradas y consume las salidas existentes.
 
+El siguiente intento agotó la memoria en un lote de 16 entradas del control. Se redujo el tamaño a cuatro para todas las condiciones y se liberaron los tensores después de cada lote. El cambio puede afectar al redondeo numérico. Una comprobación independiente detectó que el cargador automático del verificador fragmentaba las etiquetas en letras. Se interrumpió la ejecución y se descartaron las puntuaciones. [ADR-004](decisions/ADR-004-tokenizacion-del-verificador.md) registra el diagnóstico y las comprobaciones aplicadas antes de usar el vocabulario original.
+
 Para ejecutar las pruebas unitarias sin cargar modelos, se puede usar este comando desde la raíz del proyecto.
 
 ```sh
 uv run --no-project --python 3.12 --with 'pydantic>=2,<3' python -m unittest discover -s tests
 ```
-
-La segunda ejecución de puntuación superó la incompatibilidad, pero agotó la memoria del nodo en un lote de 16 entradas del control. Se redujo el tamaño a cuatro para todas las condiciones y se liberaron los tensores después de cada lote. El cambio puede afectar al redondeo numérico. No se combinaron puntuaciones parciales entre intentos.

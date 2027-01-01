@@ -18,3 +18,9 @@ Al comparar seis cadenas fijas con la lectura directa del archivo de tokenizaci�
 - Recalcular todas las condiciones a partir de las salidas congeladas y verificadas. No reutilizar ninguna puntuación anterior.
 
 Son pruebas de funcionamiento del programa. La calibración en dictados españoles, las referencias independientes y la evaluación de la intención siguen pendientes.
+
+## Comprobación de las posiciones en la secuencia
+
+Una vez corregidos los tokens, el evaluador asignó la misma etiqueta al hecho y a su contrario. Se detuvo antes de leer los casos para puntuación. Un diagnóstico con cuatro enunciados sintéticos encontró valores iniciales nulos en los vectores de frecuencia de las cinco primeras capas inspeccionadas. La [implementación publicada](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B/blob/1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8/modeling_internlm2.py) inicializa estos vectores en el constructor y los excluye del archivo de pesos. La [configuración oficial](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B/blob/main/config.json) fija la base en un millón. Consulta del 2027-01-01.
+
+Se fijó la revisión del modelo, se compararon las frecuencias de **cada capa** con su valor teórico y se añadió una llamada al inicializador del propio modelo cuando no coinciden. Se comprueba de nuevo el resultado y se detiene el proceso ante incompatibilidades o salidas numéricas no finitas. No se altera ningún peso entrenado. Se mantienen los mismos controles sintéticos.

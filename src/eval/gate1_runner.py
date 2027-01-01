@@ -135,9 +135,35 @@ def _free_vram() -> None:
         torch.cuda.ipc_collect()
 
 
+def _verify_minicheck_rope(model) -> None:
+    """Restaura con el constructor original las frecuencias no persistentes de InternLM2."""
+    layers = model.model.layers
+    if len(layers) != model.config.num_hidden_layers or not layers:
+        raise ValueError("Número de capas del verificador incorrecto")
+    restored = 0
+    for layer in layers:
+        attn = layer.attention
+        if attn.rope_theta != 1_000_000 or attn.head_dim != 128:
+            raise ValueError("Configuración posicional inesperada en el verificador")
+        ref = torch.tensor([attn.rope_theta ** (-i / attn.head_dim)
+                            for i in range(0, attn.head_dim, 2)], dtype=torch.float32)
+        freq = attn.rotary_emb.inv_freq
+        if freq.is_meta or not torch.allclose(freq.detach().cpu().float(), ref, atol=0.0):
+            attn._init_rope()
+            attn.rotary_emb.to(device=attn.wqkv.weight.device)
+            restored += 1
+        actual = attn.rotary_emb.inv_freq.detach().cpu().float()
+        if not torch.allclose(actual, ref, atol=0.0):
+            raise ValueError("Frecuencias posicionales no válidas tras la carga")
+    print(f"[EVAL] RoPE verificado en {len(layers)} capas. Restauradas: {restored}.", flush=True)
+
+
 def _load_lm(model_id: str, trust_remote_code: bool = False):
     print(f"[LOAD] {model_id} (bfloat16)...", flush=True)
-    tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=trust_remote_code)
+    from src.eval.minicheck_tokens import MODEL, REVISION
+
+    version = {"revision": REVISION} if model_id == MODEL else {}
+    tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=trust_remote_code, **version)
     if tok.pad_token_id is None and tok.eos_token_id is not None:
         tok.pad_token_id = tok.eos_token_id
 
@@ -179,11 +205,15 @@ def _load_lm(model_id: str, trust_remote_code: bool = False):
     last_err: Exception | None = None
     for label, cls, kwargs in attempts:
         try:
-            model = cls.from_pretrained(model_id, **kwargs)
+            model = cls.from_pretrained(model_id, **kwargs, **version)
+            if model_id == MODEL:
+                _verify_minicheck_rope(model)
             model.eval()
             print(f"  [LOADED] {model_id} via {label}", flush=True)
             return tok, model
         except Exception as e:
+            if model_id == MODEL:
+                raise
             last_err = e
             print(f"  [LOAD_RETRY] {model_id} via {label} failed: {type(e).__name__}: {str(e)[:220]}", flush=True)
     raise RuntimeError(f"No se pudo cargar {model_id}: {last_err}")
@@ -1040,6 +1070,8 @@ def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size:
             # Una sola pasada de clasificación. No se reutiliza el estado de generación.
             # La copia libera los logits de los demás tokens antes del siguiente lote.
             logits = model(**inputs, use_cache=False).logits[:, -1, :].contiguous().float()
+            if not torch.isfinite(logits).all():
+                raise ValueError("El evaluador produjo logits no finitos")
             lprobs = torch.log_softmax(logits, dim=-1)
             for j in range(len(chunk)):
                 p_yes = sum(math.exp(float(lprobs[j, idx])) for idx in yes_ids)
