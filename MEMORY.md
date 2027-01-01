@@ -1,13 +1,13 @@
 # MEMORY.md — Estado vivo del proyecto
 
 > **Última actualización:** `2027-01-01`
-> **Fase actual:** **Puerta 1 autorizada. Piloto v2 en evaluación. Puerta 2 bloqueada.**
+> **Fase actual:** **Piloto v2 de Puerta 1 terminado. Resultado inconcluso. Puerta 2 bloqueada.**
 
 ## 1. Estado de las puertas
 | Fase / Puerta | Estado | Criterio / Nota |
 |---|---|---|
 | **Fase 0** (Investigación SOTA en vivo + Protocolo + Memoria + Blindaje Público) | `DONE` | Completada el `2027-01-01`. Presentación HTML descargable disponible en `docs/presentacion-fase-0.html`. |
-| **Puerta 1** (Fidelidad, Contexto Ciego, Determinismo) | `PILOT_IN_PROGRESS` | Aprobación recibida el 2027-01-01. Banco de 150 dictados, 30 controles y 60 seguimientos. El piloto aún no acredita los umbrales. |
+| **Puerta 1** (Fidelidad, Contexto Ciego, Determinismo) | `PILOT_INCONCLUSIVE` | Ocho configuraciones puntuadas en 150 dictados y 30 controles. Cinco condiciones en 60 seguimientos. Ninguna alternativa acredita todos los requisitos. Mantener el bruto por defecto. |
 | **Puerta 2** (Impacto real, Ahorro tokens/turnos, Contexto acumulado, Local↔Frontera) | `BLOCKED_BY_GATE_1` | Solo se ejecuta con candidatos que superen TODOS los umbrales Go/No-Go de Puerta 1. |
 | **Fase Posterior** (Latencia y Despliegue en producción) | `DEFERRED` | No restringir latencia hasta demostrar valor real en Puerta 2. |
 
@@ -35,15 +35,17 @@
 - Se recuperaron 27 posibles historias previas para 374 dictados elegibles. El banco de contexto usa 20 pares y 40 casos públicos. La coincidencia automática requiere validación.
 - Los intentos previos constan en `EXP-P01` a `EXP-P07`, incluidos los abortos de ingesta, contexto, esquema y CUDA. Sus SHA identifican la base de trabajo. El código ejecutado estaba sin confirmar.
 - La extracción usa prefijo JSON en varios brazos y gramática obligatoria en uno. La tasa de estructuras válidas describe configuraciones completas. Es insuficiente para inferir fidelidad.
-- Están pendientes la validación del evaluador y la comparación con los criterios congelados. Mantener el bruto como opción por defecto y Puerta 2 bloqueada.
+- Se conservaron los umbrales originales. Quedan pendientes la calibración del evaluador y las comprobaciones confirmatorias. Los resultados negativos del piloto no demuestran que el bruto sea superior.
 - El análisis de agrupación identificó 36 diálogos para las 40 preguntas públicas y 18 ventanas de historial para los 20 turnos privados. La independencia privada sigue sin verificar. Qwen 4 cambió solo 18 de 60 turnos, todos privados. Ver [piloto v2](docs/puerta-1-piloto-v2.md).
 - [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) propone una confirmación aparte con cálculo de potencia, sin relajar umbrales. Es una propuesta posterior al inicio del piloto, pendiente de aprobación. El conjunto de confirmación no se ha abierto.
 - El primer intento de puntuación de `EXP-P14` falló en la caché de generación del verificador, después de completar las ocho configuraciones. Se verificaron los emparejamientos. La recuperación usa una sola pasada de clasificación y exporta los recuentos pareados.
 - El intento de puntuación independiente de `EXP-P15` agotó la memoria con lotes de 16. Se redujo el lote a cuatro en la clasificación y se añadió una auditoría de denominadores. No se completó ninguna puntuación parcial utilizable.
 - Se abortó la clasificación de `EXP-P16` tras comprobar la fragmentación de etiquetas de MiniCheck. [ADR-004](docs/decisions/ADR-004-tokenizacion-del-verificador.md) fija la lectura del vocabulario original y los controles sintéticos. Solo siete entradas públicas activan la regla de permisos y ninguna privada.
 - La prueba funcional detuvo `EXP-P19` antes de puntuar el banco. `EXP-P20` identificó frecuencias posicionales no inicializadas. Se añadió la validación del vector en cada capa con la revisión oficial fijada.
-- La revisión `6b445d1` superó los controles de tokenización, identidad y contradicción tras restaurar las frecuencias en 32 capas. La puntuación de `EXP-P21` está en curso. Se detectó y corrigió un desbordamiento de McNemar al aumentar la muestra. Las 1.891 combinaciones de discordancias posibles para 60 turnos dan el mismo resultado que antes.
+- La revisión `6b445d1` superó los controles de tokenización, identidad y contradicción tras restaurar las frecuencias en 32 capas. La puntuación de `EXP-P21` terminó sin regenerar respuestas. Se verificaron los [agregados](registry/gate1_pilot_v2.json) y los emparejamientos de las ocho configuraciones. Se detectó y corrigió un desbordamiento de McNemar al aumentar la muestra. Las 1.891 combinaciones de discordancias posibles para 60 turnos dan el mismo resultado que antes.
+- Las tasas de fidelidad de `EXP-001` a `EXP-008` tienen errores de medición. Al devolver el texto intacto, el evaluador señaló como perdidas 10 de las 59 unidades limpias y como carentes de respaldo 142 de 391 fragmentos del bruto. Son falsas alarmas del procedimiento. El piloto no acredita conservación de permisos en el estrato privado. `EXP-P22` verificó las tasas mecánicas y la inclusión de literales retirados en el indicador.
+- En `EXP-009` el formato A3 con 9B fue estable en 30/30 entradas a lo largo de diez repeticiones. Faltan el orden, la comparación de todas las parejas y las perturbaciones. En `EXP-010` a `EXP-014`, el bruto y el estructurador Qwen 4 dieron 6/60 concordancias cada uno, con dos discordancias en cada dirección. La concordancia automática no certifica el referente correcto.
 
 ## 6. Próxima acción
 
-Completar la puntuación ya iniciada con `--score-only` sobre la caché comprobada y verificar los agregados. Registrar el control de identidad, las limitaciones de medición, las tablas y la decisión sin modificar umbrales ni publicar entradas o salidas individuales.
+Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada. No quedan corridas del piloto en curso.

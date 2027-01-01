@@ -2,7 +2,7 @@
 
 Investigación y validación científica **desde cero** (en entorno *clean-room*) para determinar si pasar un dictado largo, desordenado y con autorrectificaciones por un paso intermedio que identifique, limpie y ordene las ideas aporta valor real frente a enviar el dictado en bruto al agente/LLM — o si da igual (o incluso perjudica).
 
-> **Estado al 2027-01-01** · Piloto de Puerta 1 en evaluación. El análisis de calidad, tokens y turnos de Puerta 2 sigue bloqueado.
+> **Estado al 2027-01-01** · **Piloto de Puerta 1 terminado. Resultado inconcluso.** El evaluador señaló 10 pérdidas entre 59 unidades de texto intactas. En la prueba de contexto, Qwen 4 modificó 18 de 60 turnos. Mantenemos el dictado en bruto por defecto. Puerta 2 sigue bloqueada hasta validar la medición y acreditar todos los requisitos.
 
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
 - [Cuántas conversaciones hacen falta para confirmar el resultado](docs/decisions/ADR-003-potencia-y-confirmacion.md)
@@ -18,7 +18,7 @@ flowchart LR
     P1 -->|Cumple TODOS los umbrales Go/No-Go| P2["Puerta 2: Impacto real, Tokens, Turnos, Contexto Acumulado y Local vs Frontera"]
     P1 -->|Falla fidelidad / permisos / contexto ciego| R1["Rechazar candidato o rediseñar arquitectura"]
     P2 -->|Supera al menos 1 umbral con p_adj < 0.05| F3["Fase posterior: Optimización de latencia y despliegue"]
-    P2 -->|Sin ganancia significativa| R2["Conclusión científica: enviar dictado en bruto"]
+    P2 -->|Sin ganancia acreditada| R2["Mantener el bruto y comunicar la incertidumbre"]
 ```
 
 ## Infraestructura de cómputo prevista
@@ -45,6 +45,7 @@ flowchart LR
 | [registry/hypotheses.csv](registry/hypotheses.csv) | Hipótesis `H1.1`..`H2.6`, H0/H1, métricas primarias, tests estadísticos y umbrales Go/No-Go |
 | [registry/models_candidates.csv](registry/models_candidates.csv) | 25 modelos verificados en vivo en Hugging Face con licencia, params totales/activos, VRAM estimada y notas ES |
 | [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | 10 datasets públicos verificados + estado abstracto del corpus privado (excluido de Git) |
+| [registry/gate1_pilot_v2.json](registry/gate1_pilot_v2.json) | Recuentos de fidelidad, controles, pares de seguimiento y repetibilidad del piloto |
 | [registry/experiments_log.csv](registry/experiments_log.csv) | Bitácora histórica de experimentos (incluidos fallidos y nulos) con commit SHA e IDs opacos |
 | [registry/failures_and_findings.csv](registry/failures_and_findings.csv) | Hallazgos críticos, advertencias SOTA y fallos documentados |
 

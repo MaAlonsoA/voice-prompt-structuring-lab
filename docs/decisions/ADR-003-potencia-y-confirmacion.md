@@ -54,6 +54,8 @@ $$
 
 **Si se introdujera un fallo en el 1 % de los casos, un banco de 60 casos independientes tendría un 54,7 % de probabilidad de no mostrar ni uno** ($0{,}99^{60}$). Este ejemplo supone una tasa de error constante y detección perfecta de cada fallo. No estima el error del piloto.
 
+La misma cuenta muestra el problema de la comparación pareada. Supongamos que en un 1 % de las conversaciones solo acierta el bruto y que en el otro 99 % ambos obtienen el mismo resultado. En esta situación la reconstrucción pierde justo el punto que queremos descartar. Aun así, habría un 54,7 % de probabilidad de ver **60 empates seguidos**. Es una razón concreta para exigir evidencia de no inferioridad antes de pasar de fase.
+
 Como ilustración separada, si se observan **cero eventos** en $n$ oportunidades binarias independientes y comparables, el [límite binomial exacto unilateral del 95 %](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm) es $1-0,05^{1/n}$. No es un intervalo para la diferencia pareada.
 
 | Oportunidades | Riesgo compatible con cero eventos, límite superior |
