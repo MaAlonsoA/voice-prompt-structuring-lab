@@ -36,6 +36,8 @@
 - Los intentos previos constan en `EXP-P01` a `EXP-P07`, incluidos los abortos de ingesta, contexto, esquema y CUDA. Sus SHA identifican la base de trabajo. El código ejecutado estaba sin confirmar.
 - La extracción usa prefijo JSON en varios brazos y gramática obligatoria en uno. La tasa de estructuras válidas describe configuraciones completas. Es insuficiente para inferir fidelidad.
 - Están pendientes la validación del evaluador y la comparación con los criterios congelados. Mantener el bruto como opción por defecto y Puerta 2 bloqueada.
+- El análisis de agrupación identificó 36 diálogos para las 40 preguntas públicas y 18 ventanas de historial para los 20 turnos privados. La independencia privada sigue sin verificar. Qwen 4 cambió solo 18 de 60 turnos, todos privados. Ver [piloto v2](docs/puerta-1-piloto-v2.md).
+- [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) propone una confirmación aparte con cálculo de potencia, sin relajar umbrales. Es una propuesta posterior al inicio del piloto, pendiente de aprobación. El conjunto de confirmación no se ha abierto.
 
 ## 6. Próxima acción
 

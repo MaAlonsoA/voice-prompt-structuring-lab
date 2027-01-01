@@ -4,6 +4,9 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 
 > **Estado al 2027-01-01** · Piloto de Puerta 1 en evaluación. El análisis de calidad, tokens y turnos de Puerta 2 sigue bloqueado.
 
+- [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
+- [Cuántas conversaciones hacen falta para confirmar el resultado](docs/decisions/ADR-003-potencia-y-confirmacion.md)
+
 ## Presentación ejecutiva (offline / descargable)
 - **[docs/presentacion-fase-0.html](docs/presentacion-fase-0.html)** — Presentación visual autocontenida (10 diapositivas, navegación con teclado `←`/`→`, modo vista completa / impresión PDF y descarga HTML sin dependencias externas).
 
