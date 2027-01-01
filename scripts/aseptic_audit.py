@@ -66,7 +66,7 @@ FORBIDDEN_PATH_PREFIXES = (
 
 FORBIDDEN_EXTENSIONS = (
     ".wav", ".mp3", ".m4a", ".ogg", ".flac", ".opus",
-    ".pem", ".key", ".env", ".review",
+    ".pem", ".key", ".env", ".review", ".state", ".state.tmp",
 )
 
 FORBIDDEN_FILENAMES = (

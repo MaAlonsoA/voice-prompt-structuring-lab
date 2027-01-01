@@ -116,7 +116,9 @@ Las primeras reservas de A100 y L4 para ADR-015 devolvieron HTTP 503 antes de in
 
 El [informe interactivo](docs/resultados-puerta-1.html) permite examinar el cruce de orden y lotes por variante y tipo de discrepancia. Las dos parejas de cada fila reutilizan los mismos textos.
 
-[ADR-016](docs/decisions/ADR-016-respaldo-lector.md) fija una contingencia en MLX antes de iniciar la calibración. Las peticiones de nube han devuelto HTTP 503 en tres clases de GPU. Se verificó en vivo la conversión local y se mantendrá una sola precisión durante toda la serie primaria. No se combinan lecturas del mismo caso en distintos motores.
+[ADR-016](docs/decisions/ADR-016-respaldo-lector.md) fija una contingencia en MLX antes de iniciar la calibración. Las peticiones de nube han devuelto HTTP 503 en cuatro clases de GPU. Se verificó en vivo la conversión local y se mantendrá una sola precisión durante toda la serie primaria. No se combinan lecturas del mismo caso en distintos motores.
+
+El [ejecutor local](src/eval/local_reader.py) verifica las huellas de los pesos y del banco antes de actuar. Los bloques de 20 presentaciones se guardan bajo el directorio ignorado con la identidad del código. No se exportan los bloques ni la serie de revisión. Probar primero los controles técnicos de equivalencia de prefijo y de orden. Los datos del banco no se usan en ese control.
 
 ## 7. Próxima acción
 
