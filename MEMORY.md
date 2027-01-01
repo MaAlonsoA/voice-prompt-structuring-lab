@@ -58,6 +58,8 @@ Se verificaron los archivos públicos de [Multi-IF](https://huggingface.co/datas
 
 [ADR-006](docs/decisions/ADR-006-pruebas-de-los-indicadores.md) fija comprobaciones unitarias sobre los indicadores de permisos, literales y referencias del piloto. Se extrajeron las funciones originales a un módulo sin GPU comprobando que su cuerpo es idéntico al de la revisión del piloto. En [EXP-P26](docs/puerta-1-limites-de-las-reglas.md) las reglas aceptaron una sustitución numérica parcial y un intercambio de permisos. [ADR-007](docs/decisions/ADR-007-auditoria-de-coincidencias.md) fija la búsqueda de coincidencias dudosas sobre las respuestas congeladas. Los ejemplos sintéticos no estiman incidencia real.
 
+Se ha implementado la repetición de las comprobaciones de ADR-007, aún sin interpretar los recuentos. En el bloque de puntuación estructurada de Qwen 4 ya completado hay 26/96 originales con palabras distintas en las dos presentaciones del control. Hay 17/96 contrastes estables bajo la definición estricta de ADR-005. La serie de diez repeticiones del banco entero sigue en curso.
+
 ## 7. Próxima acción
 
 Completar los diagnósticos de ADR-005. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
