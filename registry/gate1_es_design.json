@@ -1,0 +1,22 @@
+{
+  "situations": 300,
+  "scenes": 30,
+  "forms": 10,
+  "versions": 1800,
+  "unique_texts": 1800,
+  "long_80": 150,
+  "words_min": 32,
+  "words_max": 107,
+  "retired_active_elsewhere": 100,
+  "corrected_permitted": 150,
+  "upwards": 150,
+  "compact_by_error": {
+    "numeric": 150,
+    "scope": 150,
+    "reactivation": 150,
+    "omission": 150
+  },
+  "bank_sha256": "e0d9411e05850060f89585528ce44e1599179fab9318e191331d301a61a62712",
+  "order_sha256": "641f96a7f35dd06f8d0e4807928b531a82a150d12fa28275da15cdf24cf29d50",
+  "review_sha256": "7423d32791a5fbd8c89eb6d64fd510371d5df1af5e0adad482b706e39778a1b5"
+}

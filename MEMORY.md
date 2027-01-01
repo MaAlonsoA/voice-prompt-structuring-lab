@@ -70,6 +70,8 @@ El bloque de puntuación de reescritura libre con Qwen 4 tiene 82/96 controles i
 
 El investigador autorizó el desarrollo de [ADR-012](docs/decisions/ADR-012-calibracion-es.md). Fijar 300 situaciones en español, seis variantes y dos órdenes. Comparar el lector de relaciones con el verificador histórico. La autorización de R1 depende del rendimiento del lector principal. La revisión humana de 30 pares se recoge por separado sin simular sus etiquetas. Las demás extensiones de ADR-010 y la confirmación de ADR-003 siguen pendientes.
 
+Se congeló el [diseño del banco](registry/gate1_es_design.json) de 30 escenarios por diez formas de dictado. [El generador](src/eval/spanish_bank.py) produce los casos a partir de claves independientes de la redacción. Los cuatro cruces de objeto corregido y autorizado aparecen 75 veces cada uno. La huella cubre las 1.800 versiones, sus referencias y las alteraciones. Las otras dos huellas fijan el orden de lectura y la selección de los 30 pares humanos antes de puntuar.
+
 ## 7. Próxima acción
 
 Completar los diagnósticos de ADR-005. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
