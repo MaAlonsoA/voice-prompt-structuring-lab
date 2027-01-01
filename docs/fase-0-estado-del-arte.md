@@ -80,7 +80,7 @@ Disponer de **40 GB VRAM** en la nube permite:
 ### 4.2 Modelos especializados (limpieza de dictado, disfluencias, reescritura y verificación)
 | Model ID | Licencia | Base / Params | VRAM est. | Nota crítica verificada en HF |
 |---|---|---|---|---|
-| `Muesli-HQ/qwen35-2b-muesli-cleanup-v15-bf16` | Apache 2.0 | `Qwen3.5-2B` (2B) | ~4.5 GB (`bf16`) | Actualizado `2026-12-20`. Vocabulario multilingüe completo; excelente candidato `A2` en ES/Spanglish. |
+| `Muesli-HQ/qwen35-2b-muesli-cleanup-v15-bf16` | Apache 2.0 | `Qwen3.5-2B` (2B) | ~4.5 GB (`bf16`) | Actualizado `2026-12-20`. Vocabulario completo. [Corrección del 2027-01-01](decisions/ADR-009-muesli-es-en.md) tras revisar la ficha. Solo declara inglés. El español se investiga como transferencia. |
 | `Muesli-HQ/qwen35-2b-muesli-cleanup-v16-mlx-8bit` | Apache 2.0 | Merge `0.6*v14 + 0.4*v15` (2B) | ~2 GB (MLX 8-bit) | Actualizado `2026-12-29`. **Hallazgo `FND-003`:** poda de vocabulario a inglés (`248,320 -> 65,536` tokens con byte-fallback UTF-8). Comparar frente a `v15` en ES para no confundir poda con fallo de arquitectura. |
 | `Muesli-HQ/lfm3-1.7b-muesli-cleanup-v15-bf16` | Verificar tarjeta | `LFM3-1.7B` (1.7B) | ~3.5 GB (`bf16`) | Actualizado `2026-12-20`. También existe versión `mlx-8bit`. |
 | `Glimpse-Dictation/Glimpse-C1-2B` | Glimpse-C1 (other) | LoRA sobre `Ternary-Bonsai-2-2B-mlx-2bit` | ~1–2 GB (MLX) | Actualizado `2026-12-10`. Fuerte en auto-correcciones y órdenes habladas (EN). |

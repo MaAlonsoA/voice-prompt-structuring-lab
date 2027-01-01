@@ -27,7 +27,7 @@
 ## 4. Hallazgos críticos heredados de Fase 0 (evitan errores antes de programar)
 - **`FND-001` (`arXiv:2509.20321`):** Modelos generativos y de razonamiento sufren *over-deletion* sistemático al limpiar habla y pierden estabilidad en transcripciones largas sin segmentación previa $\to$ obliga a incluir control `CODR` y segmentación `[S1..Sn]`.
 - **`FND-002` (`ModernBERT-disfluency`):** Clasificadores ligeros de tokens aciertan en muletillas (`FP F1 = 0.994`), pero colapsan en autorrectificaciones (`RV F1 = 0.315`) $\to$ no bastan por sí solos para resolver cambios de intención.
-- **`FND-003` (`Muesli v16` vs `v15`):** `Muesli-HQ/qwen35-2b-muesli-cleanup-v16-mlx-8bit` poda el vocabulario de Qwen3.5 de `248,320 -> 65,536` tokens en inglés (con byte-fallback UTF-8). Obliga a comparar `v15` (multilingüe completo) frente a `v16` en español/spanglish para no confundir poda de vocabulario con fallo del enfoque.
+- **`FND-003` (`Muesli v16` vs `v15`):** `Muesli-HQ/qwen35-2b-muesli-cleanup-v16-mlx-8bit` poda el vocabulario de Qwen3.5 de `248,320 -> 65,536` tokens en inglés (con byte-fallback UTF-8). Ambas fichas declaran inglés. La v16 combina cambios de pesos y de vocabulario, por lo que la comparación de versiones no aísla la poda.
 - **`FND-004` (`PRIVATE-SPOKEN-CORPUS`, `N = 411`):** El corpus hablado real está disponible localmente fuera de Git (mediana `28` palabras, media `38.2`, p90 `81`, máx `223`; `52.6% <30` palabras, `36.5%` `30–79`, `10.9%` `80–223`). **`21.7%` (89/411)** incluyen marcadores explícitos de autorrectificación y **`24.6%` (101/411)** incluyen anclas deícticas al contexto previo, confirmando la criticidad de Puerta 1.2 (Contexto Ciego) y de un *passthrough* limpio para dictados cortos.
 
 ## 5. Seguimiento del piloto de Puerta 1
@@ -61,6 +61,8 @@ Se verificaron los archivos públicos de [Multi-IF](https://huggingface.co/datas
 En EXP-P27 no se observaron discrepancias de límites en los literales aceptados de los ocho brazos. La reescritura libre conservó una única ancla por subcadena parcial entre ocho reconocidas. En el bloque de puntuación estructurada de Qwen 4 ya completado hay 26/96 originales con palabras distintas en las dos presentaciones del control. Hay 17/96 contrastes estables bajo la definición estricta de ADR-005. La serie de diez repeticiones del banco entero sigue en curso. [ADR-008](docs/decisions/ADR-008-concurrencia-y-estabilidad.md) contrasta si la ejecución con una sola petición simultánea cambia la repetibilidad, sin cambiar el modelo.
 
 El bloque de puntuación de reescritura libre con Qwen 4 tiene 82/96 controles inestables en palabras y cero cambios atribuibles bajo la definición estricta. La inestabilidad limita la interpretación de ese cero. El [cruce de concurrencia](src/eval/concurrency_replay.py) está implementado para una misma instancia del motor. El nodo en la nube consume unidades de cómputo mientras está activo, aunque no use API de inferencia. Ejecutar los trabajos por separado.
+
+[ADR-009](docs/decisions/ADR-009-muesli-es-en.md) especifica la prueba local pendiente de compatibilidad MLX v15/v16 prevista en el protocolo. Una plantilla numérica con rectificaciones y menciones anteriores en español e inglés. Mantener el ejercicio separado de la confirmación.
 
 ## 7. Próxima acción
 

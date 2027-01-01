@@ -46,7 +46,7 @@ flowchart LR
 | Archivo | Contenido |
 |---|---|
 | [registry/hypotheses.csv](registry/hypotheses.csv) | Hipótesis `H1.1`..`H2.6`, H0/H1, métricas primarias, tests estadísticos y umbrales Go/No-Go |
-| [registry/models_candidates.csv](registry/models_candidates.csv) | 25 modelos verificados en vivo en Hugging Face con licencia, params totales/activos, VRAM estimada y notas ES |
+| [registry/models_candidates.csv](registry/models_candidates.csv) | Versiones, licencias, formatos, idioma documentado y estado de cada candidato |
 | [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | Catálogo de fuentes, condiciones de acceso y uso previsto |
 | [registry/public_bank_counts.json](registry/public_bank_counts.json) | Cobertura por fuente, hablante, tarea e idioma y solapamiento con el piloto |
 | [registry/gate1_pilot_v2.json](registry/gate1_pilot_v2.json) | Recuentos de fidelidad, controles, pares de seguimiento y repetibilidad del piloto |
