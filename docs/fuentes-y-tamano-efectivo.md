@@ -14,6 +14,27 @@ El banco que falta es el de **dictados largos en español con varias instruccion
 | [DOWIS](https://huggingface.co/datasets/maikezu/dowis/tree/b267bb14b1fbf6db7e0cc6fb3ac96c74205b3e18) | 1.320 filas en 12 idiomas y 11 tareas. 110 en español, 109 textos distintos, cinco estilos, máximo de 56 palabras | Comprobar si la redacción cambia la interpretación de una misma tarea | Diez versiones por tarea e idioma. Es lectura de consignas. El [artículo original](https://www.isca-archive.org/interspeech_2026/zufle26_interspeech.html) describe una versión anterior con nueve tareas y once idiomas |
 | [RECAP](https://huggingface.co/datasets/megagonlabs/recap/tree/0a4bbdeb13e68b0bd2d38bbebdef8165e7ba3954) | 750 diálogos completos distintos, cinco dominios, 150 por tipo de intención y 250 por grupo de longitud | Separar cambio de objetivo, ruido, petición incompleta, intención múltiple y control | El archivo contiene conversaciones y categorías. Para medir fielmente una reescritura se requieren referencias adicionales. [El trabajo](https://arxiv.org/abs/2509.04472) evalúa utilidad para planificar |
 | [Kanso Dictation Bench v1](https://huggingface.co/datasets/BuilderHelm/Kanso-Dictation-Bench-v1/tree/f9aff97553f0db5152a8c2f4b3a07ac6c8f02bd1) | 300 controles con entrada y referencia idénticas, otras 1.200 entradas de formato | Control negativo de sobreborrado, cifras y reinicios | Texto sintético en inglés. Máximo de 34 palabras en preservación y 48 en formato. Las dos pistas llevan denominadores distintos |
+| [OpenAssistant 2](https://huggingface.co/datasets/OpenAssistant/oasst2/tree/179dd21fc55192153d94adb0e0ce8f69e222bf75) | 4.858 seguimientos con historial completo en español, 1.357 árboles, 181 árboles con algún seguimiento de al menos 80 palabras | Ensayar referencias a turnos anteriores con lenguaje escrito | Ramas colaborativas, sin intención formal verificada ni voz |
+
+## Cuánto historial escrito en español se puede recuperar
+
+En [OpenAssistant 2](https://huggingface.co/datasets/OpenAssistant/oasst2/blob/179dd21fc55192153d94adb0e0ce8f69e222bf75/README.md) hay 28.199 mensajes etiquetados en español, de los que 9.260 corresponden al papel de usuario. Para contar un seguimiento exigimos que exista la cadena completa hasta la raíz, que cada turno tenga texto, etiqueta de español, revisión positiva y marcas de borrado y generación sintética explícitamente desactivadas. El mensaje debe tener al menos una pareja anterior de pregunta y respuesta. Un mensaje posterior válido no rescata una cadena anterior incompleta.
+
+| Filtro | Mensajes de usuario | Árboles | Raíces textuales distintas | Identificadores de contribuyente en el turno |
+|---|---:|---:|---:|---:|
+| Pregunta inicial válida | 4.250 | 4.250 | 4.230 | 2.442 |
+| Seguimiento válido | 4.858 | 1.357 | 1.354 | 1.393 |
+| Seguimiento con respuesta posterior admisible | 2.749 | 1.349 | 1.346 | 1.004 |
+| Seguimiento de al menos 80 palabras | 212 | 181 | 181 | 136 |
+| Seguimiento largo y respuesta posterior admisible | 116 | 109 | 109 | 77 |
+| Mismo identificador en todos los turnos de usuario de la rama | 16 | 13 | 13 | 3 |
+| Mismo identificador y seguimiento largo | 0 | 0 | 0 | 0 |
+
+Las filas son subconjuntos que se solapan. Las raíces textuales se comparan tras normalizar Unicode, espacios y mayúsculas. Las 1.357 raíces con seguimientos incluyen alternativas de una misma conversación. Para una prueba de contexto se puede elegir una rama por raíz, separar raíces repetidas entre particiones y controlar la dependencia entre contribuyentes. Un identificador publicado no acredita una persona única.
+
+La [metodología de OpenAssistant](https://arxiv.org/abs/2304.07327) permite continuar la conversación en el papel de usuario. Conservar la cadena significa recuperar lo que dice el historial. No demuestra que la persona que inició la tarea la continuara, ni que una respuesta publicada determine la intención correcta. El banco sirve para explorar referencias contextuales. Los dictados personales largos siguen requiriendo una muestra aparte.
+
+**Control del recuento.** Los identificadores de árbol de los 135.174 nodos anidados venían vacíos. El control previo detuvo la lectura en la primera raíz. Se comprobó que la clave del contenedor coincide con la del mensaje inicial en los 13.854 árboles y que todas las referencias al padre son correctas. El recuento descendente se reprodujo desde el archivo plano, ascendiendo desde cada mensaje con su identificador de árbol. Coincidieron los recuentos de mensajes y árboles de los once estratos. [Resultados agregados](../registry/public_spanish_histories.json) · [Código y huellas de ambas distribuciones](../scripts/count_spanish_histories.py). Revisión en vivo del 1 de enero de 2027, sin inferencias sobre estos documentos.
 
 ## De 516 filas españolas a 269 tareas candidatas
 
@@ -45,4 +66,5 @@ Con Python 3.12 y PyArrow, desde la raíz del proyecto y con conexión a las fue
 ~~~sh
 python3 -m scripts.count_public_banks --audio
 python3 -m scripts.count_dictation_controls --dowis
+python3 -m scripts.count_spanish_histories
 ~~~

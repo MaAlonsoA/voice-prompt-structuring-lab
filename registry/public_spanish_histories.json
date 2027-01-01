@@ -1,0 +1,97 @@
+{
+  "archive": {
+    "nested_missing_tree_id": 135174,
+    "spanish_tagged": 28199,
+    "spanish_user_tagged": 9260,
+    "trees": 13854,
+    "messages": 135174
+  },
+  "root": {
+    "messages": 4250,
+    "trees": 4250,
+    "normalized_roots": 4230,
+    "normalized_user_texts": 4230,
+    "contributor_ids": 2442,
+    "missing_contributor": 0
+  },
+  "root_long": {
+    "messages": 74,
+    "trees": 74,
+    "normalized_roots": 74,
+    "normalized_user_texts": 74,
+    "contributor_ids": 64,
+    "missing_contributor": 0
+  },
+  "user_followup": {
+    "messages": 4858,
+    "trees": 1357,
+    "normalized_roots": 1354,
+    "normalized_user_texts": 4814,
+    "contributor_ids": 1393,
+    "missing_contributor": 0
+  },
+  "followup_long": {
+    "messages": 212,
+    "trees": 181,
+    "normalized_roots": 181,
+    "normalized_user_texts": 212,
+    "contributor_ids": 136,
+    "missing_contributor": 0
+  },
+  "followup_with_reply": {
+    "messages": 2749,
+    "trees": 1349,
+    "normalized_roots": 1346,
+    "normalized_user_texts": 2724,
+    "contributor_ids": 1004,
+    "missing_contributor": 0
+  },
+  "followup_long_with_reply": {
+    "messages": 116,
+    "trees": 109,
+    "normalized_roots": 109,
+    "normalized_user_texts": 116,
+    "contributor_ids": 77,
+    "missing_contributor": 0
+  },
+  "same_contributor": {
+    "messages": 16,
+    "trees": 13,
+    "normalized_roots": 13,
+    "normalized_user_texts": 16,
+    "contributor_ids": 3,
+    "missing_contributor": 0
+  },
+  "same_contributor_long": {
+    "messages": 0,
+    "trees": 0,
+    "normalized_roots": 0,
+    "normalized_user_texts": 0,
+    "contributor_ids": 0,
+    "missing_contributor": 0
+  },
+  "same_contributor_with_reply": {
+    "messages": 10,
+    "trees": 10,
+    "normalized_roots": 10,
+    "normalized_user_texts": 10,
+    "contributor_ids": 3,
+    "missing_contributor": 0
+  },
+  "same_contributor_long_with_reply": {
+    "messages": 0,
+    "trees": 0,
+    "normalized_roots": 0,
+    "normalized_user_texts": 0,
+    "contributor_ids": 0,
+    "missing_contributor": 0
+  },
+  "third_user_turn_or_later": {
+    "messages": 1386,
+    "trees": 820,
+    "normalized_roots": 819,
+    "normalized_user_texts": 1383,
+    "contributor_ids": 645,
+    "missing_contributor": 0
+  }
+}
