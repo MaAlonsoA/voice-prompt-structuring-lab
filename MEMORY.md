@@ -116,6 +116,8 @@ Las primeras reservas de A100 y L4 para ADR-015 devolvieron HTTP 503 antes de in
 
 El [informe interactivo](docs/resultados-puerta-1.html) permite examinar el cruce de orden y lotes por variante y tipo de discrepancia. Las dos parejas de cada fila reutilizan los mismos textos.
 
+[ADR-016](docs/decisions/ADR-016-respaldo-lector.md) fija una contingencia en MLX antes de iniciar la calibración. Las peticiones de nube han devuelto HTTP 503 en tres clases de GPU. Se verificó en vivo la conversión local y se mantendrá una sola precisión durante toda la serie primaria. No se combinan lecturas del mismo caso en distintos motores.
+
 ## 7. Próxima acción
 
 El investigador autorizó seguir con el evaluador y probar las hipótesis en muestras más grandes cuando funcione. Ejecutar [ADR-015](docs/decisions/ADR-015-lectura-por-objeto.md) con una consulta por ficha sobre los 300 casos de desarrollo. Requerir la máscara y el estado completo. Solo si supera todos los mínimos medir la transferencia en 600 situaciones nuevas antes de comparar candidatos. Sigue bloqueada la comparación original con el lector de EXP-P33. Aplicar [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) para dimensionar antes de una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
