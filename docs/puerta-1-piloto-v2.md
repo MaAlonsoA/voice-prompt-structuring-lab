@@ -51,3 +51,5 @@ Para ejecutar las pruebas unitarias sin cargar modelos, se puede usar este coman
 ```sh
 uv run --no-project --python 3.12 --with 'pydantic>=2,<3' python -m unittest discover -s tests
 ```
+
+La segunda ejecución de puntuación superó la incompatibilidad, pero agotó la memoria del nodo en un lote de 16 entradas del control. Se redujo el tamaño a cuatro para todas las condiciones y se liberaron los tensores después de cada lote. El cambio puede afectar al redondeo numérico. No se combinaron puntuaciones parciales entre intentos.

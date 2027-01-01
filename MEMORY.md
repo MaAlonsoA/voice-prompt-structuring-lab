@@ -39,6 +39,7 @@
 - El análisis de agrupación identificó 36 diálogos para las 40 preguntas públicas y 18 ventanas de historial para los 20 turnos privados. La independencia privada sigue sin verificar. Qwen 4 cambió solo 18 de 60 turnos, todos privados. Ver [piloto v2](docs/puerta-1-piloto-v2.md).
 - [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) propone una confirmación aparte con cálculo de potencia, sin relajar umbrales. Es una propuesta posterior al inicio del piloto, pendiente de aprobación. El conjunto de confirmación no se ha abierto.
 - El primer intento de puntuación de `EXP-P14` falló en la caché de generación del verificador, después de completar las ocho configuraciones. Se verificaron los emparejamientos. La recuperación usa una sola pasada de clasificación y exporta los recuentos pareados.
+- El intento de puntuación independiente de `EXP-P15` agotó la memoria con lotes de 16. Se redujo el lote a cuatro en la clasificación y se añadió una auditoría de denominadores. No se completó ninguna puntuación parcial utilizable.
 
 ## 6. Próxima acción
 

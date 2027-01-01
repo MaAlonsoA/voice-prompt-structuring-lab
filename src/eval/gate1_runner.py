@@ -1010,8 +1010,8 @@ def _run_qwen4_gguf_arm(
     }
 
 
-def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size: int = 16) -> list[float]:
-    """Calcula P(Yes) exacto en el primer token en lotes usando prompt oficial de Bespoke-MiniCheck-7B."""
+def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size: int = 4) -> list[float]:
+    """Normalización local de la masa del primer token entre variantes de Yes y No."""
     tok.padding_side = "left"
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id
@@ -1044,13 +1044,15 @@ def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size:
         inputs = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=2048).to("cuda:0")
         with torch.no_grad():
             # Una sola pasada de clasificación. No se reutiliza el estado de generación.
-            logits = model(**inputs, use_cache=False).logits[:, -1, :].float()
+            # La copia libera los logits de los demás tokens antes del siguiente lote.
+            logits = model(**inputs, use_cache=False).logits[:, -1, :].contiguous().float()
             lprobs = torch.log_softmax(logits, dim=-1)
             for j in range(len(chunk)):
                 p_yes = sum(math.exp(float(lprobs[j, idx])) for idx in yes_ids)
                 p_no = sum(math.exp(float(lprobs[j, idx])) for idx in no_ids)
                 denom = p_yes + p_no
                 probs[valid_indices[start + j]] = (p_yes / denom) if denom > 1e-8 else p_yes
+            del inputs, logits, lprobs
     return probs
 
 
