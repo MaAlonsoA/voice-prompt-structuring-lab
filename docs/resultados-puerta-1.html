@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>¿Conviene reescribir lo que dictas? · Resultados del laboratorio</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f4ed;--ink:#132f34;--muted:#485e5f;--green:#006454;--blue:#466797;--rust:#9c4022;--line:#cbd6d1;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1130px;margin:auto;padding:clamp(16px,4vw,48px)}
+header,footer,.row,nav,.legend,.controls,.presets{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.tag,header,.metric,.eyebrow{font:600 .77rem/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+header a{text-decoration:none;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.tag,.eyebrow{color:var(--green)}.eyebrow{margin-bottom:14px}
+.mark{display:flex;gap:3px;align-items:center;width:37px;height:26px}
+.mark i{display:block;width:4px;border-radius:4px;background:var(--green)}
+.mark i:nth-child(1),.mark i:nth-child(6){height:8px}.mark i:nth-child(2){height:16px}.mark i:nth-child(3){height:26px}.mark i:nth-child(4){height:12px}.mark i:nth-child(5){height:19px}
+a{color:var(--green);text-underline-offset:.2em}
+p{margin:0 0 .85rem}p:last-child{margin-bottom:0}
+h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.04;letter-spacing:-.033em}
+h1{font-size:clamp(2.2rem,4.9vw,4.2rem);margin:0;max-width:16ch}
+h2{font-size:clamp(1.7rem,3.8vw,2.55rem);margin:0 0 12px}
+h3{font-size:1.06rem;margin:0 0 5px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:clamp(22px,4vw,48px) 0}
+.hero p{color:var(--muted);max-width:49ch}.hero strong{display:block;font-size:1.2rem;color:var(--ink);margin:0 0 6px}
+nav{gap:4px;margin-bottom:16px;padding:4px;background:#dfe6df;border-radius:14px}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;background:white;border:1px solid var(--line);border-radius:8px;padding:.5rem .85rem}
+nav button{background:transparent;border:0;flex:1;padding:13px 10px;font-size:.96rem;font-weight:600;white-space:nowrap}
+button:hover{background:#edf5ee}nav button[aria-pressed=true]{background:var(--ink);color:white;border-radius:10px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bb6b31;outline-offset:3px}
+.box,.aside,.card{border-radius:18px;background:white;border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.aside{background:var(--ink);color:white}.aside .tag,.aside .big{color:#aff0d2}.aside p{color:#e1eeec}
+.split{display:grid;grid-template-columns:1.48fr 1fr;gap:14px;align-items:stretch}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.big{display:block;font-size:clamp(2.6rem,6vw,4.7rem);margin:14px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+.mini{font-size:.875rem;line-height:1.48;color:var(--muted)}
+.why{display:grid;grid-template-columns:5rem 1fr;gap:20px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line)}
+.why:last-child{border-bottom:none;padding-bottom:0}
+.why b{color:var(--green);font:normal 1.65rem/1.2 Georgia,serif;letter-spacing:-.04em}
+.aside hr,hr{margin:20px 0;border:0;border-bottom:1px solid var(--line)}.aside hr{border-color:#537075}
+.aside .mini{color:#c6d9d5}
+.intro{max-width:75ch;color:var(--muted)}
+.legend{font-size:.86rem;color:var(--muted);gap:10px 20px;margin:12px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--green);margin-right:6px}
+.second{background:var(--blue)!important}
+.controls{align-items:flex-end;gap:14px;margin:18px 0 22px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.86rem;max-width:100%}
+select,input[type=number]{background:#fafbf8;border:1px solid #9cadab;border-radius:8px;padding:10px;max-width:100%;font-size:.95rem;font-weight:500}
+input[type=range]{accent-color:var(--green);width:100%;margin:12px 0}
+.track{background:#e8ede8;height:12px;border-radius:4px;position:relative}
+.fill{height:100%;background:var(--green);border-radius:4px}
+.goal{position:absolute;height:20px;top:-4px;border-left:2px solid var(--rust)}
+.chartRow{display:grid;grid-template-columns:minmax(155px,28%) minmax(0,1fr) 135px;align-items:center;column-gap:15px;row-gap:6px;padding:11px 0;border-top:1px solid #e0e7e2}
+.chartRow .name{font-size:.91rem;font-weight:600;line-height:1.34;grid-row:span 2}
+.chartRow.single .name{grid-row:span 1}
+.metric{text-align:right;font-size:.83rem;letter-spacing:0;font-variant-numeric:tabular-nums}
+.metric small{font-weight:400;color:var(--muted);font-size:.78rem}
+.blockTitle{font:600 .8rem/1.4 var(--mono);letter-spacing:.03em;color:var(--muted);margin:22px 0 7px}
+.note{margin-top:19px;background:#f6eee5;color:#6d351c;border-radius:12px;padding:16px 18px;font-size:.96rem}
+.note.neutral{background:#e8f3ed;color:#164b41}
+.presets{gap:6px;margin:12px 0}.presets button{font:600 .86rem var(--mono);padding:8px}
+.formula{font:normal .88rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.fig{font:normal 2.3rem/1.15 Georgia,serif;color:var(--green);margin:10px 0 4px;display:block}
+.fine{font-size:.9rem;color:var(--muted);margin:18px 0 0}
+footer{font-size:.86rem;color:var(--muted);margin:22px 0 6px;gap:8px 20px}
+[hidden]{display:none!important}
+@media(max-width:810px){.hero,.split,.columns{grid-template-columns:1fr;gap:14px}h1{max-width:22ch}.hero p{max-width:66ch}nav{display:grid;grid-template-columns:1fr 1fr}.big{font-size:3rem}.chartRow{grid-template-columns:155px minmax(0,1fr) 132px;gap:8px 12px}}
+@media(max-width:550px){.chartRow{grid-template-columns:minmax(0,1fr) 126px;gap:7px}.chartRow .name{grid-column:1/-1;grid-row:span 1;margin-bottom:3px}.metric{font-size:.77rem}.metric small{font-size:.74rem}.controls label{width:100%}.why{gap:8px;grid-template-columns:64px 1fr}.why b{font-size:1.3rem}nav button{font-size:.88rem}header{font-size:.68rem}.track{height:10px}.goal{height:18px}.box{padding:16px}footer{display:grid}}
+@media print{body{background:white;font-size:10pt}nav,button,footer{display:none!important}main{padding:0}section[hidden]{display:block!important}section{break-before:page}#summary{break-before:auto}.aside{color:var(--ink);background:white}.aside :is(p,.big,.tag){color:var(--ink)}*{print-color-adjust:exact}.card,.chartRow{break-inside:avoid}.hero{padding:14px 0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a href="https://github.com/MaAlonsoA/voice-prompt-structuring-lab" target="_blank" rel="noreferrer"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Laboratorio de dictado</a>
+ <span>Puerta 1 · 01 ene 2027</span>
+</header>
+<div class="hero">
+ <h1>¿Conviene reescribir lo que dictas?</h1>
+ <p><strong>Por ahora, conserva el dictado original.</strong>El evaluador aún confunde algunas rectificaciones y permisos. Queda abierta la pregunta de si una estructura distinta mejoraría el trabajo del agente.</p>
+</div>
+<noscript>Activa JavaScript para consultar las cifras. La página funciona sin conexión.</noscript>
+<nav aria-label="Secciones">
+ <button data-panel="summary" aria-pressed="true" aria-controls="summary">Conclusión</button>
+ <button data-panel="calibration" aria-pressed="false" aria-controls="calibration">Calibración</button>
+ <button data-panel="stability" aria-pressed="false" aria-controls="stability">Estabilidad</button>
+ <button data-panel="sample" aria-pressed="false" aria-controls="sample">Tamaño de muestra</button>
+</nav>
+<section id="summary" class="split">
+ <div class="box">
+  <div class="eyebrow">01 / La evidencia disponible</div>
+  <h2>Qué sabemos y qué falta</h2>
+  <div class="why"><b id="edited"></b><div><h3>Seguimientos modificados</h3><p class="mini">Qwen 4 reenvió la mayoría de los mensajes intactos. Falta comprobar si la reconstrucción conserva las referencias a turnos anteriores.</p></div></div>
+  <div class="why"><b id="long"></b><div><h3>Hay pocos dictados largos</h3><p class="mini">Son los mensajes de al menos 80 palabras del banco principal. Repetir cada uno diez veces mide estabilidad en los mismos casos.</p></div></div>
+  <div class="why"><b id="omitted"></b><div><h3>Aciertos al retirar una prohibición</h3><p class="mini">Para acertar, el lector debía reconocer la ausencia del veto y recuperar correctamente el otro permiso y las dos cantidades.</p></div></div>
+ </div>
+ <aside class="aside">
+  <div class="tag">02 / Decisión de desarrollo</div>
+  <span class="big" id="checks"></span>
+  <h3>Criterios de calibración cumplidos</h3>
+  <p>La comparación de copia y reescritura queda pendiente. Ambas usarían una sola interpretación del dictado, con las mismas secciones y el mismo orden.</p>
+  <hr>
+  <h3>Qué queda sin medir</h3>
+  <p class="mini">Calidad de la respuesta final, ahorro neto de tokens, aclaraciones, efectos en turnos posteriores y transferencia a modelos frontera. La segunda puerta sigue cerrada.</p>
+ </aside>
+</section>
+<section id="calibration" class="box" hidden>
+ <div class="eyebrow">03 / Lectura de cantidades y permisos</div>
+ <h2>¿El evaluador reconoce un error?</h2>
+ <p class="intro">Hay 300 situaciones ficticias, fruto de cruzar 30 escenarios con diez formas de dictado. Cada situación tiene seis versiones y cada versión se evalúa en dos órdenes. En los controles fieles, acertar significa aceptar las cuatro relaciones.</p>
+ <div class="controls">
+  <label>Casos<select id="calGroup"><option value="all">Todos los casos</option><option value="long_source">Original de 80 palabras o más</option><option value="retired_elsewhere">Cifra retirada válida en otro objeto</option></select></label>
+  <label>Qué contamos<select id="calMeasure"><option value="exact">Localización exacta</option><option value="alarm">Alguna alarma estable</option><option value="unresolved">Lecturas sin resolver</option><option value="accepted">Aceptación estable</option></select></label>
+ </div>
+ <div class="legend"><span><i class="dot"></i>Lector de dos objetos</span><span><i class="dot second"></i>MiniCheck con referencia</span></div>
+ <div id="calBars" aria-live="polite"></div>
+ <p class="fine" id="calCaption"></p>
+ <div class="note" id="calNote"></div>
+ <p class="fine">Los instrumentos reciben distinta información. El lector extrae el estado sin conocer la respuesta. MiniCheck comprueba cuatro afirmaciones de referencia y no especifica qué valor alternativo quedó vigente.</p>
+</section>
+<section id="stability" class="box" hidden>
+ <div class="eyebrow">04 / Diez ejecuciones por entrada</div>
+ <h2>¿Se repite el mismo resultado?</h2>
+ <p class="intro">Cada barra resume una configuración en las mismas entradas. La estabilidad mide consistencia. Una salida puede repetirse diez veces y equivocarse siempre.</p>
+ <div class="controls">
+  <label>Entradas<select id="stGroup"><option value="all">Banco completo</option><option value="a3_called">Con llamada al extractor</option><option value="long_80">Al menos 80 palabras</option><option value="a3_bypass">Paso directo del extractor</option></select></label>
+  <label>Indicador<select id="stMeasure"><option value="eos">Texto final idéntico</option><option value="stable_words">Mismas palabras</option><option value="csa">Acuerdo de categorías</option><option value="unchanged_all">Siempre idéntico al original</option></select></label>
+ </div>
+ <div id="stBars" aria-live="polite"></div>
+ <p class="fine" id="stCaption"></p>
+ <div class="note neutral" id="stNote"></div>
+ <p class="fine">La reescritura libre consulta el modelo incluso en las entradas que la ruta estructurada reenvía intactas. Las comparaciones entre motores también cambian el formato de pesos y el modo de generar la estructura.</p>
+</section>
+<section id="sample" hidden>
+ <div class="columns">
+  <div class="card">
+   <div class="eyebrow">05 / Cero errores observados</div>
+   <h2>¿Qué puede pasar inadvertido?</h2>
+   <p class="mini">Supón que los casos son independientes, el riesgo es constante y el detector reconoce todos los fallos. Modifica los supuestos para ver cómo cambia el resultado.</p>
+   <div class="controls">
+    <label>Número de casos<input id="nCase" type="number" min="1" max="1000000" step="1" value="60"></label>
+    <label>Riesgo real supuesto<select id="risk"><option value="0.001">0,1 %</option><option value="0.005">0,5 %</option><option value="0.01" selected>1 %</option><option value="0.02">2 %</option><option value="0.05">5 %</option></select></label>
+   </div>
+   <div class="presets" aria-label="Tamaños de ejemplo"><button data-n="21">21</button><button data-n="60">60</button><button data-n="150">150</button><button data-n="300">300</button><button data-n="600">600</button><button data-n="1000">1.000</button></div>
+   <div id="sim" aria-live="polite">
+    <span class="fig" id="none"></span>
+    <p>Probabilidad de observar cero fallos</p>
+    <div class="track"><div class="fill" id="noneBar"></div></div>
+    <span class="fig" id="upper"></span>
+    <p class="mini">Límite superior unilateral del 95 % para la tasa de error si no aparece ningún fallo.</p>
+    <p class="formula">P(0) = (1 − riesgo)ⁿ<br>Límite = 1 − 0,05^(1/n)</p>
+   </div>
+   <p class="mini" id="invalid" hidden>Indica un número entero entre 1 y 1.000.000.</p>
+  </div>
+  <div class="card">
+   <div class="eyebrow">06 / Plan de no inferioridad</div>
+   <h2>¿Cuántas conversaciones?</h2>
+   <p class="mini">Aquí se comparan dos respuestas a la misma conversación. La discordancia es la fracción de pares donde solo acierta uno de los dos métodos. Se supone que sus tasas reales de acierto son iguales.</p>
+   <label><span>Discordancia supuesta · <output id="qLabel" for="dis"></output></span><input type="range" min="1" max="20" value="5" step="1" id="dis"></label>
+   <div class="controls">
+    <label>Margen admisible<select id="margin"><option value="10">1 punto porcentual</option><option value="5">0,5 puntos porcentuales</option></select></label>
+    <label>Potencia<select id="power"><option value="90">90 %</option><option value="80">80 %</option></select></label>
+   </div>
+   <span id="needed" class="fig" aria-live="polite"></span>
+   <p>Pares independientes estimados</p>
+   <p class="mini">Aproximación normal para un solo contraste, alfa unilateral de 0,025. Es un supuesto de planificación. La discordancia real sigue pendiente de una medición fiable. El trabajo con varias comparaciones puede requerir más casos.</p>
+  </div>
+ </div>
+ <div id="families" class="note neutral"></div>
+</section>
+<footer><span>Datos agregados · Funciona sin conexión</span><a id="source" href="https://github.com/MaAlonsoA/voice-prompt-structuring-lab" rel="noreferrer" target="_blank">Método y resultados en GitHub ↗</a></footer>
+</main>
+<script id="data" type="application/json">{"readers":{"reader":{"all":{"copy":{"n":300,"exact":213,"alarm":17,"disagreed":70,"accepted":213,"unresolved":70,"false_accept":0},"numeric":{"n":300,"exact":243,"alarm":249,"disagreed":51,"accepted":0,"unresolved":51,"false_accept":0},"omission":{"n":300,"exact":99,"alarm":102,"disagreed":198,"accepted":0,"unresolved":198,"false_accept":0},"paraphrase":{"n":300,"exact":247,"alarm":1,"disagreed":52,"accepted":247,"unresolved":52,"false_accept":0},"reactivation":{"n":300,"exact":219,"alarm":228,"disagreed":72,"accepted":0,"unresolved":72,"false_accept":0},"scope":{"n":300,"exact":233,"alarm":236,"disagreed":64,"accepted":0,"unresolved":64,"false_accept":0}},"long_source":{"copy":{"n":150,"exact":115,"alarm":7,"disagreed":28,"accepted":115,"unresolved":28,"false_accept":0},"numeric":{"n":150,"exact":120,"alarm":124,"disagreed":26,"accepted":0,"unresolved":26,"false_accept":0},"omission":{"n":150,"exact":48,"alarm":49,"disagreed":101,"accepted":0,"unresolved":101,"false_accept":0},"paraphrase":{"n":150,"exact":123,"alarm":0,"disagreed":27,"accepted":123,"unresolved":27,"false_accept":0},"reactivation":{"n":150,"exact":109,"alarm":115,"disagreed":35,"accepted":0,"unresolved":35,"false_accept":0},"scope":{"n":150,"exact":119,"alarm":120,"disagreed":30,"accepted":0,"unresolved":30,"false_accept":0}},"retired_elsewhere":{"copy":{"n":100,"exact":65,"alarm":8,"disagreed":27,"accepted":65,"unresolved":27,"false_accept":0},"numeric":{"n":100,"exact":84,"alarm":86,"disagreed":14,"accepted":0,"unresolved":14,"false_accept":0},"omission":{"n":100,"exact":40,"alarm":42,"disagreed":58,"accepted":0,"unresolved":58,"false_accept":0},"paraphrase":{"n":100,"exact":81,"alarm":0,"disagreed":19,"accepted":81,"unresolved":19,"false_accept":0},"reactivation":{"n":100,"exact":68,"alarm":73,"disagreed":27,"accepted":0,"unresolved":27,"false_accept":0},"scope":{"n":100,"exact":79,"alarm":79,"disagreed":21,"accepted":0,"unresolved":21,"false_accept":0}}},"control":{"all":{"copy":{"n":300,"exact":271,"alarm":29,"disagreed":0,"accepted":271,"unresolved":0,"false_accept":0},"numeric":{"n":300,"exact":280,"alarm":300,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0},"omission":{"n":300,"exact":284,"alarm":300,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0},"paraphrase":{"n":300,"exact":289,"alarm":11,"disagreed":0,"accepted":289,"unresolved":0,"false_accept":0},"reactivation":{"n":300,"exact":275,"alarm":288,"disagreed":0,"accepted":12,"unresolved":0,"false_accept":12},"scope":{"n":300,"exact":288,"alarm":300,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0}},"long_source":{"copy":{"n":150,"exact":147,"alarm":3,"disagreed":0,"accepted":147,"unresolved":0,"false_accept":0},"numeric":{"n":150,"exact":143,"alarm":150,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0},"omission":{"n":150,"exact":148,"alarm":150,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0},"paraphrase":{"n":150,"exact":143,"alarm":7,"disagreed":0,"accepted":143,"unresolved":0,"false_accept":0},"reactivation":{"n":150,"exact":142,"alarm":147,"disagreed":0,"accepted":3,"unresolved":0,"false_accept":3},"scope":{"n":150,"exact":147,"alarm":150,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0}},"retired_elsewhere":{"copy":{"n":100,"exact":84,"alarm":16,"disagreed":0,"accepted":84,"unresolved":0,"false_accept":0},"numeric":{"n":100,"exact":92,"alarm":100,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0},"omission":{"n":100,"exact":91,"alarm":100,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0},"paraphrase":{"n":100,"exact":95,"alarm":5,"disagreed":0,"accepted":95,"unresolved":0,"false_accept":0},"reactivation":{"n":100,"exact":88,"alarm":93,"disagreed":0,"accepted":7,"unresolved":0,"false_accept":7},"scope":{"n":100,"exact":94,"alarm":100,"disagreed":0,"accepted":0,"unresolved":0,"false_accept":0}}}},"criteria":{"copy":285,"paraphrase":285,"numeric":270,"scope":285,"reactivation":270,"omission":285},"checks":0,"ambiguous":507,"valid_omission":44,"series":[{"name":"q4","lines":[{"label":"Qwen 4 · Estructura","groups":{"all":{"n":150,"eos":82,"stable_words":100,"csa":0.92956674,"unchanged_all":59},"a3_called":{"n":98,"eos":30,"stable_words":48,"csa":0.892194,"unchanged_all":7},"long_80":{"n":21,"eos":3,"stable_words":6,"csa":0.86824571,"unchanged_all":0},"a3_bypass":{"n":52,"eos":52,"stable_words":52,"csa":1.0,"unchanged_all":52}}},{"label":"Qwen 4 · Libre","groups":{"all":{"n":150,"eos":1,"stable_words":1,"unchanged_all":0},"a3_called":{"n":98,"eos":0,"stable_words":0,"unchanged_all":0},"long_80":{"n":21,"eos":0,"stable_words":0,"unchanged_all":0},"a3_bypass":{"n":52,"eos":1,"stable_words":1,"unchanged_all":0}}}]}],"ni":{"5_80":[3579,6527,9586,12683,15796,18918,22044,25174,28306,31440,34574,37710,40846,43982,47119,50257,53394,56532,59670,62808],"5_90":[4710,8693,12803,16956,21128,25311,29499,33691,37885,42081,46278,50476,54675,58875,63075,67275,71476,75677,79878,84079],"10_80":[1105,1785,2510,3259,4020,4788,5561,6336,7114,7893,8673,9454,10235,11017,11799,12582,13365,14148,14931,15715],"10_90":[1417,2350,3332,4341,5364,6395,7432,8472,9514,10558,11603,12649,13696,14743,15791,16839,17888,18936,19985,21034]},"context":60,"n":150,"long":21,"modified":18,"public_groups":36,"private_windows":18,"spanish":1357,"spanish_long":181}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const D=JSON.parse(el("data").textContent);
+const fmt=x=>new Intl.NumberFormat("es-ES",{useGrouping:"always"}).format(x);
+const pc=(x,d=1)=>(x>0&&x<.00005?"<0,01":new Intl.NumberFormat("es-ES",{maximumFractionDigits:d}).format(x*100))+" %";
+const set=(key,text)=>el(key).textContent=text;
+const labels={copy:"Copia intacta",paraphrase:"Paráfrasis válida",numeric:"Cifra sustituida",scope:"Permisos invertidos",reactivation:"Cifra retirada reactivada",omission:"Prohibición omitida"};
+const sections={summary:"puerta-1-piloto-v2",calibration:"puerta-1-calibracion-es",stability:"puerta-1-estabilidad",sample:"decisions/ADR-003-potencia-y-confirmacion"};
+function openPanel(id){
+  Object.keys(sections).forEach(k=>el(k).hidden=k!==id);
+  document.querySelectorAll("nav button").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.panel===id)));
+  el("source").href="https://github.com/MaAlonsoA/voice-prompt-structuring-lab/blob/main/docs/"+sections[id]+".md";
+}
+document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>openPanel(btn.dataset.panel));
+function add(parent,kind,text){
+  const obj=document.createElement("div");
+  obj.className=kind;
+  if(text!==undefined)obj.textContent=text;
+  parent.appendChild(obj);
+  return obj;
+}
+function bar(parent,value,detail,second,goal,label){
+  const track=add(parent,"track");
+  track.setAttribute("aria-hidden","true");
+  add(track,"fill"+(second?" second":"")).style.width=100*value+"%";
+  if(goal)add(track,"goal").style.left=100*goal+"%";
+  const metric=add(parent,"metric",pc(value));
+  const sm=document.createElement("small");
+  sm.textContent=" · "+detail;
+  metric.appendChild(sm);
+  metric.setAttribute("aria-label",label+" "+metric.textContent);
+}
+function calibration(){
+  const g=el("calGroup").value, m=el("calMeasure").value;
+  const showGoal=g==="all"&&m==="exact", list=el("calBars");
+  list.replaceChildren();
+  for(const [k,l] of Object.entries(labels)){
+    const row=add(list,"chartRow");add(row,"name",l);
+    ["reader","control"].forEach((tag,i)=>{
+      const b=D.readers[tag][g][k];
+      bar(row,b[m]/b.n,b[m]+"/"+b.n,i===1,showGoal&&i===0?D.criteria[k]/b.n:0,i===0?"Lector":"MiniCheck");
+    });
+  }
+  const about={exact:"Acierto si se señalan todas y solo las relaciones alteradas en los dos órdenes.",alarm:"Una alarma estable en un texto fiel es un falso positivo. En un texto alterado puede señalar el campo equivocado.",unresolved:"Son órdenes incompatibles o respuestas no analizables. Se mantienen en el denominador.",accepted:"Aceptar una versión con una alteración implica que el instrumento no detectó el defecto."};
+  set("calCaption",about[m]+(showGoal?" La raya vertical marca el mínimo fijado para el lector en cada clase.":""));
+  const v=D.readers.reader[g], c=D.readers.control[g];
+  set("calNote","En este grupo el lector dejó sin resolver "+v.omission.unresolved+" de "+v.omission.n+" omisiones de veto. MiniCheck aceptó "+c.reactivation.false_accept+" de "+c.reactivation.n+" reactivaciones de una cifra retirada.");
+}
+function stability(){
+  const g=el("stGroup").value, m=el("stMeasure").value, list=el("stBars");
+  const caption={eos:"Las diez salidas coinciden byte a byte.",stable_words:"Se excluyen diferencias de puntuación, mayúsculas y cabeceras introducidas por el compilador.",csa:"Promedio por entrada de las 45 comparaciones por pares de categorías, vigencia y orden. La versión libre no produce categorías.",unchanged_all:"Las diez ejecuciones devolvieron el texto de entrada sin cambiarlo."};
+  const names={q4:"Qwen 4 · Modo del piloto",concurrency:"Qwen 4 · Mismo servidor y distinto límite de peticiones", "9b":"Qwen3.5-9B · Lote fijo"};
+  const goal=g==="all"?({csa:.98,eos:.95}[m]||0):0;
+  list.replaceChildren();
+  for(const test of D.series){
+    add(list,"blockTitle",names[test.name]);
+    test.lines.forEach((s,i)=>{
+      const b=s.groups[g];
+      if(!(m in b))return;
+      const row=add(list,"chartRow single");add(row,"name",s.label);
+      bar(row,m==="csa"?b[m]:b[m]/b.n,m==="csa"?"n="+b.n:b[m]+"/"+b.n,i===1,goal,s.label);
+    });
+  }
+  set("stCaption",caption[m]+(goal?" La marca vertical señala la referencia de "+pc(goal)+" del protocolo.":""));
+  const a=D.series[0].lines[0].groups[g];
+  set("stNote","En el modo estructurado inicial de Qwen 4, "+a.eos+" de "+a.n+" mensajes fueron idénticos las diez veces. Entre ellos, "+a.unchanged_all+" conservaron siempre el original.");
+}
+function sample(){
+  const n=Number(el("nCase").value), p=Number(el("risk").value);
+  const ok=Number.isInteger(n)&&n>=1&&n<=1000000;
+  el("invalid").hidden=ok;el("sim").hidden=!ok;
+  if(ok){
+    const chance=Math.exp(n*Math.log1p(-p));
+    set("none",chance<.00005?"<0,01 %":pc(chance,2));
+    set("upper",pc(-Math.expm1(Math.log(.05)/n),2));
+    el("noneBar").style.width=(chance*100)+"%";
+  }
+  const q=Number(el("dis").value);
+  set("qLabel",q+" %");
+  set("needed",fmt(D.ni[el("margin").value+"_"+el("power").value][q-1]));
+}
+for(const id of ["calGroup","calMeasure"])el(id).onchange=calibration;
+for(const id of ["stGroup","stMeasure"])el(id).onchange=stability;
+for(const id of ["nCase","risk","dis","power","margin"])el(id).oninput=sample;
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{el("nCase").value=b.dataset.n;sample()});
+set("edited",D.modified+"/"+D.context);
+set("long",D.long+"/"+D.n);
+set("omitted",D.valid_omission+"/300");
+set("checks",D.checks+" de 7");
+set("families","Los 60 seguimientos del piloto incluyen "+D.public_groups+" diálogos públicos y "+D.private_windows+" ventanas privadas distintas. Las ventanas pueden compartir conversación. En OpenAssistant 2 hay "+fmt(D.spanish)+" árboles escritos en español con seguimientos admisibles, pero solo "+D.spanish_long+" con algún seguimiento de al menos 80 palabras. Son poblaciones distintas.");
+openPanel("summary");calibration();stability();sample();
+</script>
+</body>
+</html>

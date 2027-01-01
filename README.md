@@ -2,7 +2,9 @@
 
 Investigación y validación científica **desde cero** (en entorno *clean-room*) para determinar si pasar un dictado largo, desordenado y con autorrectificaciones por un paso intermedio que identifique, limpie y ordene las ideas aporta valor real frente a enviar el dictado en bruto al agente/LLM — o si da igual (o incluso perjudica).
 
-> **Estado al 2027-01-01** · **Piloto de Puerta 1 terminado. Resultado inconcluso.** El evaluador señaló 10 pérdidas entre 59 unidades de texto intactas. En la prueba de contexto, Qwen 4 modificó 18 de 60 turnos. Mantenemos el dictado en bruto por defecto. Puerta 2 sigue bloqueada hasta validar la medición y acreditar todos los requisitos.
+> **Estado al 2027-01-01** · **Enviamos el dictado en bruto por defecto.** El lector de cantidades y permisos no superó la calibración en 300 situaciones sintéticas. La comparación entre copiar y reescribir queda bloqueada. El beneficio para el agente final sigue sin demostrarse.
+
+**[Resultados interactivos de Puerta 1](docs/resultados-puerta-1.html)** · Guarda el HTML y ábrelo sin conexión para consultar los experimentos por grupo y explorar el tamaño de muestra.
 
 - [Cinco hipótesis nuevas y cómo refutarlas](docs/decisions/ADR-010-nuevas-hipotesis.md)
 - [Por qué falló la calibración en 300 situaciones de desarrollo](docs/puerta-1-calibracion-es.md) · [Formulario offline para la revisión ciega](docs/revision-ciega-es.html)

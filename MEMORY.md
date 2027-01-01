@@ -100,6 +100,8 @@ En EXP-P34 el recuento de [AudioAgentBench](registry/public_audio_traces.json) d
 
 En [EXP-P35](docs/puerta-1-calibracion-es.md), MiniCheck fue estable entre órdenes con cuatro afirmaciones de referencia por lote. Hay 1.127/1.200 localizaciones exactas de defectos y 40/600 falsas alarmas en textos fieles. Las 12 aceptaciones falsas reactivaban una cifra retirada y las 12 usaban la redacción hablada. El control dio un veredicto en los 30 pares reservados para revisión. No sustituir al lector de EXP-P33. Los dos instrumentos tuvieron información diferente.
 
+El [informe interactivo de Puerta 1](docs/resultados-puerta-1.html) contiene cifras agregadas y dos cálculos de planificación. Ejecutar `python3 -m scripts.build_gate1_brief` después de añadir los informes de repetición y `python3 -m scripts.build_gate1_brief --check` antes de publicar. Las fórmulas de tamaño muestral reproducen ADR-003.
+
 ## 7. Próxima acción
 
 Completar ADR-014 y las series pendientes de ADR-005 y ADR-008. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
