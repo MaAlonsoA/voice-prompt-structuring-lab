@@ -1,7 +1,7 @@
 # Fase 0 — Protocolo Científico Pre-Registrado del Laboratorio
 
 > **Versión:** `1.0` (`2027-01-01`)
-> **Estado:** `PRE-REGISTRADO — PENDIENTE DE APROBACIÓN`
+> **Estado:** `PRE-REGISTRADO — EJECUCIÓN DE PUERTA 1 AUTORIZADA EL 2027-01-01`
 > **Regla:** Prohibido escribir código de experimentos, ejecutar pruebas o relajar umbrales *post-hoc* antes de aprobar este protocolo.
 
 ---

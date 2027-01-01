@@ -2,7 +2,7 @@
 
 Investigación y validación científica **desde cero** (en entorno *clean-room*) para determinar si pasar un dictado largo, desordenado y con autorrectificaciones por un paso intermedio que identifique, limpie y ordene las ideas aporta valor real frente a enviar el dictado en bruto al agente/LLM — o si da igual (o incluso perjudica).
 
-> **Estado actual:** `Fase 0 completada (2027-01-01)` — Protocolo pre-registrado, investigación del estado del arte verificada en vivo, blindaje automático de privacidad activo y presentación HTML descargable lista.
+> **Estado al 2027-01-01** · Piloto de Puerta 1 en evaluación. El análisis de calidad, tokens y turnos de Puerta 2 sigue bloqueado.
 
 ## Presentación ejecutiva (offline / descargable)
 - **[docs/presentacion-fase-0.html](docs/presentacion-fase-0.html)** — Presentación visual autocontenida (10 diapositivas, navegación con teclado `←`/`→`, modo vista completa / impresión PDF y descarga HTML sin dependencias externas).
@@ -39,7 +39,7 @@ flowchart LR
 
 | Archivo | Contenido |
 |---|---|
-| [registry/hypotheses.csv](registry/hypotheses.csv) | Hipótesis `H1.1`..`H2.5`, H0/H1, métricas primarias, tests estadísticos y umbrales Go/No-Go |
+| [registry/hypotheses.csv](registry/hypotheses.csv) | Hipótesis `H1.1`..`H2.6`, H0/H1, métricas primarias, tests estadísticos y umbrales Go/No-Go |
 | [registry/models_candidates.csv](registry/models_candidates.csv) | 25 modelos verificados en vivo en Hugging Face con licencia, params totales/activos, VRAM estimada y notas ES |
 | [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | 10 datasets públicos verificados + estado abstracto del corpus privado (excluido de Git) |
 | [registry/experiments_log.csv](registry/experiments_log.csv) | Bitácora histórica de experimentos (incluidos fallidos y nulos) con commit SHA e IDs opacos |
