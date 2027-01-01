@@ -106,6 +106,10 @@ El [control de trazabilidad](scripts/check_registry.py) coteja los seis CSV con 
 
 Se amplió el [estado del arte](docs/fase-0-estado-del-arte.md) el 2027-01-01 con tres trabajos sobre la atribución de datos a objetos. Distinguir intercambio de valores, actualización del estado y omisión. Las comparaciones de orden no identifican un circuito interno.
 
+En [EXP-P36](docs/puerta-1-calibracion-es.md) se reprodujo EXP-P33. Solo cambiar el orden de consulta altera 502 o 512 de las 1.800 lecturas. Solo cambiar el lote altera 11. En 58 de las 300 omisiones de veto se atribuye permiso en ambas presentaciones originales. El [informe](registry/gate1_es_reader_order.json) pasa las comprobaciones del cruce. No se dispone de etiquetas humanas.
+
+EXP-P37, el intento de cruce de concurrencia de ADR-008, terminó sin dejar resultados verificables. La sesión caducó. Los diagnósticos pendientes sobre el banco original dependen de recuperar su estado sin mover el material privado. No cuentan como réplicas completas.
+
 ## 7. Próxima acción
 
-Completar ADR-014 y las series pendientes de ADR-005 y ADR-008. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
+El investigador autorizó seguir con el evaluador y probar las hipótesis en muestras más grandes cuando funcione. Registrar una nueva versión antes de ensayarla. Sigue bloqueada la comparación original con el lector de EXP-P33. Aplicar [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) para dimensionar antes de una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.

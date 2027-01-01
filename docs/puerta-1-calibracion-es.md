@@ -75,3 +75,22 @@ La reproducción de inferencias requiere el entorno de GPU del piloto con las re
 python3 -m src.eval.spanish_calibration --instrument reader --out "$OUT_READER"
 python3 -m src.eval.spanish_calibration --instrument minicheck --out "$OUT_CONTROL"
 ```
+
+## Por qué cambiaban las lecturas
+
+**EXP-P36 · 1 de enero de 2027.** El [cruce de cuatro condiciones](decisions/ADR-014-diagnostico-orden-lector.md) reprodujo íntegramente el informe de EXP-P33 y las respuestas automáticas de la submuestra de 30. Se hicieron 7.200 lecturas de los mismos 1.800 textos. No se añadieron casos independientes.
+
+| Qué cambia | Pareja | Cambios de estado | Solo cifra | Solo regla | Ambas | Intercambio completo |
+|---|---|---:|---:|---:|---:|---:|
+| Colocación en lotes | AP con AQ | 11 | 2 | 8 | 1 | 0 |
+| Colocación en lotes | BP con BQ | 11 | 5 | 5 | 1 | 0 |
+| Orden de consulta | AP con BP | 502 | 101 | 365 | 36 | 4 |
+| Orden de consulta | AQ con BQ | 512 | 105 | 371 | 36 | 4 |
+| Ambos | AP con BQ | 507 | 102 | 369 | 36 | 3 |
+| Ambos | BP con AQ | 507 | 104 | 367 | 36 | 5 |
+
+El último recuento es un subconjunto de los cambios. Preguntar primero por la primera ficha mencionada dio el estado correcto en exclusiva 231 veces frente a 222 en el orden contrario con P, y 234 frente a 229 con Q. Invertir la consulta afecta a muchas lecturas en ambos sentidos. La dirección que conviene depende del ejemplo.
+
+En los 300 textos sin veto quedaba una autorización sobre la otra ficha. En la pareja AP con BQ, el campo sin regla se leyó como permiso en los dos pases 58 veces, solo en AP 86 y solo en BQ 88. En 68 casos devolvió ausencia de regla en ambos. En 44 de esos 68 se recuperaron también los otros tres campos. Un permiso inventado y un silencio cuentan ambos como cambio frente al veto inicial. Puntuar únicamente la detección del cambio oculta esa diferencia.
+
+[Agregados del cruce](../registry/gate1_es_reader_order.json) · Comprobación local con `python3 -m scripts.verify_reader_order registry/gate1_es_reader_order.json`. La revisión humana continúa pendiente. La decisión original sigue vigente.
