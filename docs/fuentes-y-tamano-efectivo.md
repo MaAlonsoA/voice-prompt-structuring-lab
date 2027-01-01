@@ -15,6 +15,7 @@ El banco que falta es el de **dictados largos en español con varias instruccion
 | [RECAP](https://huggingface.co/datasets/megagonlabs/recap/tree/0a4bbdeb13e68b0bd2d38bbebdef8165e7ba3954) | 750 diálogos completos distintos, cinco dominios, 150 por tipo de intención y 250 por grupo de longitud | Separar cambio de objetivo, ruido, petición incompleta, intención múltiple y control | El archivo contiene conversaciones y categorías. Para medir fielmente una reescritura se requieren referencias adicionales. [El trabajo](https://arxiv.org/abs/2509.04472) evalúa utilidad para planificar |
 | [Kanso Dictation Bench v1](https://huggingface.co/datasets/BuilderHelm/Kanso-Dictation-Bench-v1/tree/f9aff97553f0db5152a8c2f4b3a07ac6c8f02bd1) | 300 controles con entrada y referencia idénticas, otras 1.200 entradas de formato | Control negativo de sobreborrado, cifras y reinicios | Texto sintético en inglés. Máximo de 34 palabras en preservación y 48 en formato. Las dos pistas llevan denominadores distintos |
 | [OpenAssistant 2](https://huggingface.co/datasets/OpenAssistant/oasst2/tree/179dd21fc55192153d94adb0e0ce8f69e222bf75) | 4.858 seguimientos con historial completo en español, 1.357 árboles, 181 árboles con algún seguimiento de al menos 80 palabras | Ensayar referencias a turnos anteriores con lenguaje escrito | Ramas colaborativas, sin intención formal verificada ni voz |
+| [AudioAgentBench](https://arxiv.org/abs/2612.04598v1) | 221 turnos en seis guiones. 82 turnos con llamada requerida. Máximo de 55 palabras por turno | Observar el efecto acumulado de correcciones y ambigüedades con estado conocido | Los guiones son en inglés y los turnos de una misma tarea están vinculados |
 
 ## Cuánto historial escrito en español se puede recuperar
 
@@ -35,6 +36,12 @@ Las filas son subconjuntos que se solapan. Las raíces textuales se comparan tra
 La [metodología de OpenAssistant](https://arxiv.org/abs/2304.07327) permite continuar la conversación en el papel de usuario. Conservar la cadena significa recuperar lo que dice el historial. No demuestra que la persona que inició la tarea la continuara, ni que una respuesta publicada determine la intención correcta. El banco sirve para explorar referencias contextuales. Los dictados personales largos siguen requiriendo una muestra aparte.
 
 **Control del recuento.** Los identificadores de árbol de los 135.174 nodos anidados venían vacíos. El control previo detuvo la lectura en la primera raíz. Se comprobó que la clave del contenedor coincide con la del mensaje inicial en los 13.854 árboles y que todas las referencias al padre son correctas. El recuento descendente se reprodujo desde el archivo plano, ascendiendo desde cada mensaje con su identificador de árbol. Coincidieron los recuentos de mensajes y árboles de los once estratos. [Resultados agregados](../registry/public_spanish_histories.json) · [Código y huellas de ambas distribuciones](../scripts/count_spanish_histories.py). Revisión en vivo del 1 de enero de 2027, sin inferencias sobre estos documentos.
+
+## Cuando 221 turnos proceden de solo seis guiones
+
+El [repositorio de AudioAgentBench](https://github.com/Design-Arena/audio-agent-bench) describe sesiones con turnos sucesivos. Al comprobar los archivos de [conferencia](https://huggingface.co/datasets/arcada-labs/conversation-bench), [citas](https://huggingface.co/datasets/arcada-labs/appointment-bench), [asistente](https://huggingface.co/datasets/arcada-labs/assistant-bench), [evento](https://huggingface.co/datasets/arcada-labs/event-bench), [compra](https://huggingface.co/datasets/arcada-labs/grocery-bench) y [producto](https://huggingface.co/datasets/arcada-labs/product-bench) se recuperaron 75, 25, 31, 29, 30 y 31 turnos. Los documentos registran 11 turnos con etiqueta de corrección implícita y 28 con entidad ambigua. Las etiquetas pueden coincidir. En 82 turnos se exige una o más llamadas a herramientas. Ninguno alcanza las 80 palabras en el texto de entrada.
+
+Esta fuente ofrece ejemplos de cómo comprobar si una corrección sobrevive en el estado de una tarea. No hay 221 conversaciones independientes y las variantes de audio de un mismo guion tampoco resuelven ese problema. [Resultados agregados](../registry/public_audio_traces.json) · [Revisiones y huellas fijadas](../scripts/count_audio_traces.py). Consulta y comprobación del 1 de enero de 2027, sin invocación de herramientas del banco.
 
 ## De 516 filas españolas a 269 tareas candidatas
 
@@ -67,4 +74,5 @@ Con Python 3.12 y PyArrow, desde la raíz del proyecto y con conexión a las fue
 python3 -m scripts.count_public_banks --audio
 python3 -m scripts.count_dictation_controls --dowis
 python3 -m scripts.count_spanish_histories
+python3 -m scripts.count_audio_traces
 ~~~

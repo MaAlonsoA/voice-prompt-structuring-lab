@@ -1,0 +1,50 @@
+{
+  "conversation": {
+    "turns": 75,
+    "required_call": 16,
+    "implicit_correction": 3,
+    "ambiguous_entity": 8,
+    "long_80": 0,
+    "max_words": 46
+  },
+  "appointment": {
+    "turns": 25,
+    "required_call": 8,
+    "implicit_correction": 1,
+    "ambiguous_entity": 1,
+    "long_80": 0,
+    "max_words": 32
+  },
+  "assistant": {
+    "turns": 31,
+    "required_call": 13,
+    "implicit_correction": 1,
+    "ambiguous_entity": 5,
+    "long_80": 0,
+    "max_words": 43
+  },
+  "event": {
+    "turns": 29,
+    "required_call": 12,
+    "implicit_correction": 5,
+    "ambiguous_entity": 2,
+    "long_80": 0,
+    "max_words": 36
+  },
+  "grocery": {
+    "turns": 30,
+    "required_call": 22,
+    "implicit_correction": 0,
+    "ambiguous_entity": 10,
+    "long_80": 0,
+    "max_words": 20
+  },
+  "product": {
+    "turns": 31,
+    "required_call": 11,
+    "implicit_correction": 1,
+    "ambiguous_entity": 2,
+    "long_80": 0,
+    "max_words": 55
+  }
+}

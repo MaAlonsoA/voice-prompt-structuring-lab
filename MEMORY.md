@@ -94,6 +94,8 @@ El [diagnóstico de orden](src/eval/reader_order.py) verifica las huellas del ba
 
 Se verificaron en vivo el 2027-01-01 las fichas del editor de palabras Kirinki v2 y de las seis trazas de AudioAgentBench. [Inventario](scripts/count_audio_traces.py) con revisión y huella de cada archivo de turnos del proyecto público. No se cargan pesos ni audios de estas fuentes.
 
+En EXP-P34 el recuento de [AudioAgentBench](registry/public_audio_traces.json) devuelve 221 turnos en seis guiones y 82 turnos con al menos una llamada requerida. Ningún texto alcanza 80 palabras. Considerar su anotación por estado para una futura propuesta de Puerta 2, sin sumar estos turnos a la muestra de confirmación.
+
 ## 7. Próxima acción
 
 Completar ADR-005 y ADR-008 y publicar el control histórico de ADR-012. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
