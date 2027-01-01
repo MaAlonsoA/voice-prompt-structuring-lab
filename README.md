@@ -58,10 +58,21 @@ flowchart LR
 | [registry/public_bank_counts.json](registry/public_bank_counts.json) | Cobertura por fuente, hablante, tarea e idioma y solapamiento con el piloto |
 | [registry/gate1_pilot_v2.json](registry/gate1_pilot_v2.json) | Recuentos de fidelidad, controles, pares de seguimiento y repetibilidad del piloto |
 | [registry/gate1_identity_audit.json](registry/gate1_identity_audit.json) | Controles de identidad, variación por documento y recuentos por pares |
+| [Lectura de relaciones](registry/gate1_es_reader.json) y [control histórico](registry/gate1_es_minicheck.json) | Localización de cambios, falsas alarmas y desacuerdos en el banco español |
+| [Diez rondas con Qwen 4](registry/gate1_stability_q4.json) | Estabilidad del mensaje final, categorías y perturbaciones de puntuación |
 | [registry/experiments_log.csv](registry/experiments_log.csv) | Bitácora histórica de experimentos (incluidos fallidos y nulos) con commit SHA e IDs opacos |
 | [registry/failures_and_findings.csv](registry/failures_and_findings.csv) | Hallazgos críticos, advertencias SOTA y fallos documentados |
 
 ## Reproducibilidad, memoria persistente y privacidad
+
+Con Python 3.12 y el historial de Git completo se pueden comprobar los registros y los agregados sin descargar modelos ni consultar datos personales. La primera orden coteja identificadores, revisiones y documentos. La segunda verifica la correspondencia del HTML con los resultados.
+
+~~~sh
+python3 -m scripts.check_registry
+python3 -m scripts.build_gate1_brief --check
+python3 scripts/aseptic_audit.py --all-history
+~~~
+
 - **Memoria para agentes:** [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [MEMORY.md](MEMORY.md) y subagentes especializados en `.agents/agents/` (`sota-scout`, `protocol-auditor`, `blind-judge`, `lab-chronicler`).
 - **Blindaje público (4 capas):** `.gitignore` + [scripts/aseptic_audit.py](scripts/aseptic_audit.py) (hashes SHA-256 irreversibles + regex + validación CSV) + hooks Git (`scripts/install_hooks.sh`) + plantilla CI en [ci/aseptic-audit.yml](ci/aseptic-audit.yml) (activable en GitHub Actions copiándola a `.github/workflows/` tras `gh auth refresh -s workflow`).
 - **Clean-room y datos privados:** ningún dictado real, audio ni referencia a proyectos externos privados entra jamás en este repositorio; las tablas públicas contienen únicamente diseño, código y métricas agregadas.
