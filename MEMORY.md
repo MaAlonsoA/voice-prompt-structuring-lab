@@ -78,6 +78,8 @@ El [lector de relaciones](src/eval/relations.py) y el [ejecutor de calibración]
 
 Validar los informes con los comprobadores de [estabilidad](scripts/verify_stability_report.py) y [calibración](scripts/verify_spanish_calibration.py). En las dos series de ADR-005 el [recuento de firmas](scripts/verify_stability_state.py) permite recalcular los resultados en el nodo de origen sin trasladar datos por entrada. El cruce de ADR-008 no guarda ese estado.
 
+[ADR-013](docs/decisions/ADR-013-comparacion-condicional.md) fija la comparación condicional de R1 antes de observar la calibración. El campo textual cambia tras una única verificación común. Las dos ramas comparten la ruta de retorno al bruto y se registran las discordancias del lector en entradas idénticas. Solo ejecutar si se cumplen todos los criterios de ADR-012.
+
 ## 7. Próxima acción
 
 Completar ADR-005 y ADR-008 y ejecutar los dos instrumentos de ADR-012 por separado. Evaluar R1 únicamente si cumple la regla registrada. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
