@@ -1,6 +1,8 @@
 import json
 import unittest
+from copy import deepcopy
 
+from scripts.verify_spanish_calibration import verify
 from src.eval.relations import (
     MIN_EXACT, Reading, claims, decision, grade, messages, read_state, restore, summarize,
 )
@@ -63,6 +65,16 @@ class ReadingTests(unittest.TestCase):
             self.assertEqual(report["by_form"]["2"]["n"], 180)
             self.assertEqual(report["by_scene"]["7"]["n"], 60)
             self.assertEqual(report.get("r1_enabled"), 1 if name=="reader" else None)
+            verify(report, name == "reader")
+            for path, value in [("total.extra",0), ("by_scene.5.n", 70), ("total.n", "1800"),
+                                ("splits.long_source.omission.exact", 1), ("r1_enabled",0)]:
+                loc = changed = deepcopy(report)
+                parts = path.split(".")
+                for part in parts[:-1]:
+                    loc = loc[part]
+                loc[parts[-1]] = value
+                with self.assertRaises(ValueError):
+                    verify(changed, name == "reader")
         with self.assertRaises(ValueError):
             run(self.groups, "reader", lambda batch: [], progress=False)
         with self.assertRaises(ValueError):
@@ -71,6 +83,7 @@ class ReadingTests(unittest.TestCase):
     def test_constant_alarm_fails(self):
         for mask in ((1,1,1,1), (0,0,0,0)):
             report, _ = run(self.groups, "minicheck", lambda block: [Reading(mask)]*len(block), progress=False)
+            verify(report, False)
             self.assertFalse(all(decision(report["by_kind"]).values()))
 
     def test_joint_rule(self):

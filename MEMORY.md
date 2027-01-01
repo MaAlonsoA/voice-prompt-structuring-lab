@@ -76,6 +76,8 @@ EXP-P30 reprodujo las tres huellas de diseño. El [formulario offline](docs/revi
 
 El [lector de relaciones](src/eval/relations.py) y el [ejecutor de calibración](src/eval/spanish_calibration.py) se fijaron antes de ejecutar inferencias sobre el banco. Lote de diez y prefijo de array para el lector. Cuatro afirmaciones por documento para el verificador histórico. La clave del lector se aplica después de obtener las respuestas. Se registra por separado la localización exacta del defecto y la coincidencia del estado completo. Se bloquean archivos de respuestas individuales y códigos del formulario en la auditoría.
 
+Validar los informes con los comprobadores de [estabilidad](scripts/verify_stability_report.py) y [calibración](scripts/verify_spanish_calibration.py). En las dos series de ADR-005 el [recuento de firmas](scripts/verify_stability_state.py) permite recalcular los resultados en el nodo de origen sin trasladar datos por entrada. El cruce de ADR-008 no guarda ese estado.
+
 ## 7. Próxima acción
 
 Completar ADR-005 y ADR-008 y ejecutar los dos instrumentos de ADR-012 por separado. Evaluar R1 únicamente si cumple la regla registrada. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
