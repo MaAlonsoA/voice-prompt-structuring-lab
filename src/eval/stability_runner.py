@@ -73,7 +73,9 @@ def local_q4(runner, llama_dir: Path):
             raise TimeoutError("El motor local no se inició a tiempo")
         schema = flat_ir_json_schema()
 
-        def generate(batch, structured):
+        def generate(batch, structured, *, workers=4):
+            if workers not in (1, 4):
+                raise ValueError("Concurrencia fuera del plan")
             def infer(messages):
                 if proc.poll() is not None:
                     raise RuntimeError("Servidor detenido antes de generar")
@@ -92,7 +94,7 @@ def local_q4(runner, llama_dir: Path):
                     choice = json.loads(response.read())["choices"][0]
                 return choice["message"].get("content") or "", choice["finish_reason"] == "length"
 
-            with ThreadPoolExecutor(max_workers=4) as executor:
+            with ThreadPoolExecutor(max_workers=workers) as executor:
                 yield from executor.map(infer, batch)
 
         yield generate
@@ -210,16 +212,17 @@ def stages(texts):
             yield arm + f"_r{r}", arm, texts
 
 
-def summary(items, completed):
+def summary(items, completed, *, arms=ARMS, structured=("A3",)):
     total = 2 * (R+2)
     result = {"complete": 0, "stages": len(completed), "planned": total, "n": len(items),
               "r": R, "seed": SEED, "max_tokens": MAX_OUTPUT}
-    if "A3_r0" not in completed:
+    if not completed:
         return result
     texts = [row["raw_text"] for row in items]
-    subsets = groups(items, completed["A3_r0"])
+    baseline = next(completed[k+"_r0"] for k in structured if k+"_r0" in completed)
+    subsets = groups(items, baseline)
     details = {}
-    for arm in ARMS:
+    for arm in arms:
         runs = [completed[arm+f"_r{i}"] for i in range(R) if arm+f"_r{i}" in completed]
         if not runs:
             continue
@@ -232,12 +235,12 @@ def summary(items, completed):
                 indices[name] = [i for i, row in paired.items() if row["segmentation_changed"] == flag]
             out["stress"] = {name: sum_stress(paired, ids) for name, ids in indices.items()}
         if len(runs) == R:
-            details[arm] = repeat_details(runs, arm == "A3")
+            details[arm] = repeat_details(runs, arm in structured)
             out["repeats"] = {name: summarize_repeats(details[arm], ids, with_intervals=name == "all")
                               for name, ids in subsets.items()}
     if len(completed) == total:
         result["paired_eos"] = {name: binary_comparison(*[
-            [details[arm][i]["eos"] for i in subsets[name]] for arm in ARMS
+            [details[arm][i]["eos"] for i in subsets[name]] for arm in arms
         ]) for name in ("all", "a3_called") if subsets[name]}
         result["complete"] = 1
     return result
