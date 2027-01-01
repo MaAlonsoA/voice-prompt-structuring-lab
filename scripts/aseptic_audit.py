@@ -66,7 +66,7 @@ FORBIDDEN_PATH_PREFIXES = (
 
 FORBIDDEN_EXTENSIONS = (
     ".wav", ".mp3", ".m4a", ".ogg", ".flac", ".opus",
-    ".pem", ".key", ".env",
+    ".pem", ".key", ".env", ".review",
 )
 
 FORBIDDEN_FILENAMES = (
@@ -81,6 +81,7 @@ ALLOWED_EMAIL_DOMAINS = (
 
 # Regex construidos por concatenacion para evitar falsos positivos al auto-escanearse.
 STRUCTURAL_PATTERNS = [
+    ("BLIND_REVIEW_CODE", re.compile(r"ES1-[A-F0-9]{10}-[ED?]{30}", re.IGNORECASE)),
     ("LOCAL_ABS_PATH", re.compile(r"/" + r"(?:Users|home)/" + r"[A-Za-z0-9._-]+")),
     ("WIN_USER_PATH", re.compile(r"[A-Za-z]:" + r"\\" + r"Users" + r"\\" + r"[A-Za-z0-9._-]+")),
     ("WSL_USER_PATH", re.compile(r"/mnt/[a-z]/" + r"Users/" + r"[A-Za-z0-9._-]+")),

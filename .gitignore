@@ -6,6 +6,7 @@ data/raw_private/
 data/local/
 *.state
 *.state.tmp
+*.review
 *transcrip*
 *dictado*.jsonl
 *.wav

@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from scripts.aseptic_audit import check_path, scan_text
 from src.eval.spanish_bank import bank
 from src.eval.spanish_review import (
     END, FORM, START, agreement, form_content, materials, parse_code, reference, score,
@@ -36,6 +37,8 @@ class HumanReviewTests(unittest.TestCase):
     def test_series_and_length(self):
         tag = materials(self.groups)["series"] + "-"
         gold = reference(self.groups)
+        self.assertTrue(check_path("notes.review"))
+        self.assertTrue(scan_text("notes.md", tag+gold, set()))
         for bad in (gold, tag + gold[:-1], tag + "X"*30, tag + gold + "?"):
             with self.assertRaises(ValueError):
                 parse_code(bad, self.groups)
