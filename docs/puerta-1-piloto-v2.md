@@ -6,6 +6,8 @@
 
 Se procesaron 150 dictados con las mismas entradas para cada configuración. Hay 40 casos de dictado en inglés, 30 preguntas con disfluencias, 20 instrucciones con rectificación inyectada y 60 dictados privados. Los 30 controles limpios y los 60 turnos con historial se analizan por separado. La prueba de repetibilidad reutiliza 30 entradas del banco principal.
 
+Solo **21 de 150** dictados alcanzaron 80 palabras, 20 privados y uno público. Las 60 entradas privadas activaban algún marcador léxico de posible rectificación, pero solo cuatro recibieron unidades retiradas en la referencia automática, ocho unidades en total. Un marcador lingüístico puede introducir una reformulación sin descartar ninguna orden. Es necesaria una revisión independiente. El ensayo de repetibilidad incluyó cuatro dictados privados de los 30.
+
 El banco público difiere del plan inicial. Sustituye las fuentes previstas de conversación en español y voz por instrucciones con rectificación inyectada. El idioma y el origen de los datos quedan confundidos. El banco de seguimiento contiene 40 ejemplos de CANARD y 20 coincidencias recuperadas del corpus privado. Las 20 son candidatas, pendientes de validación individual. No intervino MultiChallenge en esta muestra.
 
 ## Cuándo cambió el texto del seguimiento
@@ -32,13 +34,17 @@ La comparación de igualdad se hace sobre el texto completo. En las variantes A3
 
 De las 60 referencias privadas, 53 se pudieron interpretar automáticamente y 7 necesitaron segmentación de respaldo. Todas siguen pendientes de auditoría. El piloto aproxima las unidades con oraciones, marcas léxicas y anotaciones automáticas. Distinguir una instrucción vigente de su mera mención después de rectificar exige revisar la vigencia y el alcance de cada permiso. El comprobador de literales incluye elementos retirados, admite coincidencias parciales y normaliza mayúsculas. El detector de permisos solo busca algunas expresiones. Una tasa de cero con este detector no garantiza que el nivel de autorización se conserve.
 
-El indicador interno de fidelidad del programa omite la comparación estricta de fugas de ideas rectificadas frente al bruto. Tampoco combina contexto y repetibilidad por candidato. Por eso se aplica el [protocolo completo](fase-0-protocolo-laboratorio.md#34-umbrales-gono-go-bloqueantes-de-puerta-1) para decidir. Ninguna ausencia de medición equivale a un aprobado. Los umbrales permanecen intactos.
+La [ficha del evaluador](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B) lo presenta como verificador de afirmaciones frente a documentos y etiqueta el inglés. El piloto incluye preguntas, instrucciones y español. La [implementación de referencia](https://github.com/Liyan06/MiniCheck/blob/main/minicheck/inference.py) separa las afirmaciones por oración y suma la probabilidad de «yes» entre las opciones principales. El piloto usa una normalización local entre variantes de «yes» y «no» y puede comparar dos frases juntas. Ambos recursos se consultaron el 2027-01-01. Antes de interpretar un cambio de puntuación como pérdida de intención, se necesita calibración independiente por tipo de entrada e idioma.
+
+El programa inicial omitía la comparación estricta de fugas de ideas rectificadas frente al bruto. Se corrigió para aplicar la condición original antes de obtener las primeras puntuaciones completas. Este indicador parcial tampoco combina contexto y repetibilidad por candidato. Por eso se aplica el [protocolo completo](fase-0-protocolo-laboratorio.md#34-umbrales-gono-go-bloqueantes-de-puerta-1) para decidir. Ninguna ausencia de medición equivale a un aprobado. Los umbrales permanecen intactos.
 
 Los intervalos automáticos de fidelidad remuestrean unidades sin agruparlas por dictado. La prueba de McNemar con corrección de Holm mide discordancias y no sustituye al intervalo pareado de no inferioridad. Con 60 turnos, un único acierto neto cambia la tasa en 1,67 puntos. Se conservan las cifras como exploratorias.
 
 ## Trazabilidad
 
 El código del piloto se conservó en `a3e3544` después del lanzamiento. Las ocho fuentes no vacías del evaluador y el estructurador coinciden byte a byte con la copia del nodo. Se verificaron Python 3.13.18, PyTorch 2.16.0, Transformers 5.27.1, Pydantic 2.14.4 y Datasets 5.2.0. Los intentos anteriores a la captura constan en `EXP-P01` a `EXP-P07`, con su base Git y las limitaciones de reproducción. El piloto v2 reutilizó las cuatro líneas base. La [comprobación de caché](../scripts/verify_gate1_cache.py) contrasta las entradas originales, los identificadores y las salidas de control en el nodo de cálculo. Los ficheros de caché contienen material privado y deben permanecer fuera de Git.
+
+La primera puntuación se detuvo al clasificar el bruto. La [implementación del verificador](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B/blob/main/modeling_internlm2.py) consultada el 2027-01-01 utiliza una API de caché ausente en este entorno. Se añadió `--score-only` y se desactivó la caché de generación durante la clasificación de una única pasada. Este modo comprueba las entradas y consume las salidas existentes.
 
 Para ejecutar las pruebas unitarias sin cargar modelos, se puede usar este comando desde la raíz del proyecto.
 

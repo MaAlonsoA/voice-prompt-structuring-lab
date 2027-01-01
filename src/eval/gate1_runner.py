@@ -1043,7 +1043,8 @@ def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size:
         chunk = prompts[start : start + batch_size]
         inputs = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=2048).to("cuda:0")
         with torch.no_grad():
-            logits = model(**inputs).logits[:, -1, :].float()
+            # Una sola pasada de clasificación. No se reutiliza el estado de generación.
+            logits = model(**inputs, use_cache=False).logits[:, -1, :].float()
             lprobs = torch.log_softmax(logits, dim=-1)
             for j in range(len(chunk)):
                 p_yes = sum(math.exp(float(lprobs[j, idx])) for idx in yes_ids)
@@ -1103,7 +1104,20 @@ def main() -> int:
     parser.add_argument("--output-json", type=pathlib.Path, required=True)
     parser.add_argument("--skip-gemma", action="store_true")
     parser.add_argument("--skip-qwen4", action="store_true")
+    parser.add_argument("--score-only", action="store_true",
+                        help="Puntúa el piloto v2 completo ya generado, sin modificar la caché.")
     args = parser.parse_args()
+
+    if args.score_only:
+        from scripts.verify_gate1_cache import verify
+
+        if args.skip_qwen4 or args.skip_gemma:
+            parser.error("--score-only requiere las ocho configuraciones originales")
+        verify(args.cache_dir)
+        bench = json.loads((args.cache_dir / "gate1_bench_frozen_v2.json").read_text(encoding="utf-8"))
+        gens = json.loads((args.cache_dir / "gate1_generations.json").read_text(encoding="utf-8"))
+        print("[CACHE] Alineación validada. Solo puntuación del banco v2.", flush=True)
+        return _score_gate1(args, bench, gens)
 
     args.cache_dir.mkdir(parents=True, exist_ok=True)
     bench = _build_gate1_datasets(args.private_dir, args.cache_dir)
@@ -1371,6 +1385,15 @@ def main() -> int:
                 del tok, model
                 _free_vram()
 
+    return _score_gate1(args, bench, gens)
+
+
+def _score_gate1(args, bench: dict, gens: dict) -> int:
+    primary = bench["primary"]
+    clean_ctrl = bench["clean_ctrl"]
+    blind_ctx = bench["blind_ctx"]
+    ctx_cache = args.cache_dir / "gate1_blind_ctx_v2.json"
+    det_cache = args.cache_dir / "gate1_determinism_v2.json"
     # Scoring con Bespoke-MiniCheck-7B en bf16
     print("[EVAL] Loading bespokelabs/Bespoke-MiniCheck-7B (bf16)...", flush=True)
     mc_tok, mc_model = _load_lm("bespokelabs/Bespoke-MiniCheck-7B", trust_remote_code=True)
@@ -1387,11 +1410,13 @@ def main() -> int:
     )
     results: dict[str, Any] = {
         "bench_version": "v2",
+        "scope": "exploratory_pilot_only",
         "gold_adjudicator": GOLD_ADJUDICATOR_MODEL,
         "arms": {},
         "blind_ctx": {},
         "determinism": {},
     }
+    raw_ril = None
     try:
         for arm_name in arm_order:
             if arm_name not in gens:
@@ -1447,8 +1472,14 @@ def main() -> int:
             liec_m = sum(liec_vals) / max(1, len(liec_vals))
             per_m = sum(per_vals) / max(1, len(per_vals))
 
+            if arm_name == "A0_RAW":
+                raw_ril = ril_m
+            # El protocolo exige RIL estrictamente menor que en bruto.
+            # Este control parcial no sustituye al dictamen de Puerta 1.
             p1_fid_pass = (
-                air_m >= 0.98
+                raw_ril is not None and ril_m < raw_ril
+                and all((air_bin, ccor_bin, ril_bin, hir_bin, codr_bin))
+                and air_m >= 0.98
                 and air_lo >= 0.965
                 and ccor_m <= 0.005
                 and per_m == 0.0
@@ -1470,7 +1501,7 @@ def main() -> int:
                 "HIR": {"mean": round(hir_m, 4), "ci_low": round(hir_lo, 4), "ci_high": round(hir_hi, 4)},
                 "LIEC": round(liec_m, 4),
                 "CODR": {"mean": round(codr_m, 4), "ci_low": round(codr_lo, 4), "ci_high": round(codr_hi, 4)},
-                "n_counts": {"air": len(air_pairs), "ril": len(ril_pairs), "hir": len(hir_pairs), "codr": len(codr_pairs)},
+                "n_counts": {"air": len(air_pairs), "ccor": len(ccor_bin), "ril": len(ril_pairs), "hir": len(hir_pairs), "codr": len(codr_pairs)},
                 "gate1_fidelity_pass": p1_fid_pass,
             }
 
@@ -1511,6 +1542,11 @@ def main() -> int:
         ctx_stats["n_private_recovered"] = sum(1 for x in blind_ctx if x["source"] == "private_recovered_ctx")
         ctx_stats["n_multichallenge"] = sum(1 for x in blind_ctx if x["source"] == "multichallenge")
         results["blind_ctx"] = ctx_stats
+        if "blind_a3_qwen4_guarded" in rra_vecs:
+            from src.eval.pilot_context_counts import count_paired
+
+            binary = {name: [int(x) for x in vec] for name, vec in rra_vecs.items()}
+            results["context_paired_counts"] = count_paired(ctx_records, binary, ctx_stats)
 
         det = json.loads(det_cache.read_text(encoding="utf-8"))
         results["determinism"] = {

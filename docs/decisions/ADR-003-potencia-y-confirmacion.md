@@ -52,6 +52,8 @@ $$
 
 ## Qué significan cero fallos
 
+**Si se introdujera un fallo en el 1 % de los casos, un banco de 60 casos independientes tendría un 54,7 % de probabilidad de no mostrar ni uno** ($0{,}99^{60}$). Este ejemplo supone una tasa de error constante y detección perfecta de cada fallo. No estima el error del piloto.
+
 Como ilustración separada, si se observan **cero eventos** en $n$ oportunidades binarias independientes y comparables, el [límite binomial exacto unilateral del 95 %](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm) es $1-0,05^{1/n}$. No es un intervalo para la diferencia pareada.
 
 | Oportunidades | Riesgo compatible con cero eventos, límite superior |
