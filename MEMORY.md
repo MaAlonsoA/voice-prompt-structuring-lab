@@ -130,6 +130,8 @@ Se prepararon las formas y los escenarios del [segundo banco](docs/puerta-1-lect
 
 En [EXP-P39](docs/fuentes-y-tamano-efectivo.md) hay 1.699 ternas públicas con autores de preguntas y textos distintos, pero un mismo autor de respuesta interviene en 190. [ADR-018](docs/decisions/ADR-018-contexto-sin-autores-repetidos.md) fija la maximización de ternas con cuentas disjuntas en los tres papeles antes de ejecutar el inventario.
 
+El [selector de ternas](scripts/select_disjoint_histories.py) comprueba por separado la factibilidad de cada selección y su cota. Se contrastó con enumeración exhaustiva en un conjunto artificial. Aplicar una sola vez por condición de ADR-018 y verificar después por recuento desde los índices locales.
+
 ## 7. Próxima acción
 
 El investigador autorizó seguir con el evaluador y probar las hipótesis en muestras más grandes cuando funcione. Terminar la serie local y cotejar ambos recuentos de [ADR-015](docs/decisions/ADR-015-lectura-por-objeto.md) con una consulta por ficha sobre los 300 casos de desarrollo. Requerir la máscara y el estado completo. Solo si supera todos los mínimos medir la transferencia en 600 situaciones nuevas antes de comparar candidatos. Sigue bloqueada la comparación original con el lector de EXP-P33. Aplicar [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) para dimensionar antes de una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
