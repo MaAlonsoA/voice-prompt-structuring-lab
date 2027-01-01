@@ -90,6 +90,8 @@ En EXP-P32 las dos representaciones públicas de OpenAssistant 2 coinciden. Hay 
 
 [ADR-014](docs/decisions/ADR-014-diagnostico-orden-lector.md) fija el diagnóstico de los 507 desacuerdos con el mismo lector y los mismos 300 casos. Separar el orden de los objetos de la colocación en lotes. Conservar la decisión de EXP-P33 cualquiera que sea el resultado.
 
+El [diagnóstico de orden](src/eval/reader_order.py) verifica las huellas del banco, del código del lector y del informe de EXP-P33 antes de ejecutar. Un lector ficticio que ignora el orden de consulta confirma que el análisis distingue un intercambio completo de objetos de un cambio de lote. El diagnóstico no emite decisiones individuales.
+
 ## 7. Próxima acción
 
 Completar ADR-005 y ADR-008 y publicar el control histórico de ADR-012. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
