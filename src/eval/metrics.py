@@ -65,13 +65,17 @@ def bootstrap_ci(
 
 def exact_mcnemar_pvalue(b: int, c: int) -> float:
     """Test exacto bilateral de McNemar sobre discordantes (b, c)."""
+    if any(type(x) is not int or x < 0 for x in (b, c)):
+        raise ValueError("Se necesitan dos recuentos enteros no negativos")
     n = b + c
-    if n == 0:
-        return 1.0
     k = min(b, c)
-    # Binomial(n, 0.5) bilateral
-    tail = sum(math.comb(n, i) for i in range(k + 1)) * (0.5 ** n)
-    return min(1.0, 2.0 * tail)
+    # Sumar los coeficientes binomiales en enteros. Con muchos discordantes,
+    # convertir el numerador a float o multiplicar por 0.5**n desborda.
+    coefficient = tail = 1
+    for i in range(1, k + 1):
+        coefficient = coefficient * (n - i + 1) // i
+        tail += coefficient
+    return min(1.0, (2 * tail) / (1 << n))
 
 
 def holm_bonferroni(p_values: Sequence[float]) -> list[float]:

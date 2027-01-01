@@ -42,7 +42,8 @@
 - El intento de puntuación independiente de `EXP-P15` agotó la memoria con lotes de 16. Se redujo el lote a cuatro en la clasificación y se añadió una auditoría de denominadores. No se completó ninguna puntuación parcial utilizable.
 - Se abortó la clasificación de `EXP-P16` tras comprobar la fragmentación de etiquetas de MiniCheck. [ADR-004](docs/decisions/ADR-004-tokenizacion-del-verificador.md) fija la lectura del vocabulario original y los controles sintéticos. Solo siete entradas públicas activan la regla de permisos y ninguna privada.
 - La prueba funcional detuvo `EXP-P19` antes de puntuar el banco. `EXP-P20` identificó frecuencias posicionales no inicializadas. Se añadió la validación del vector en cada capa con la revisión oficial fijada.
+- La revisión `6b445d1` superó los controles de tokenización, identidad y contradicción tras restaurar las frecuencias en 32 capas. La puntuación de `EXP-P21` está en curso. Se detectó y corrigió un desbordamiento de McNemar al aumentar la muestra. Las 1.891 combinaciones de discordancias posibles para 60 turnos dan el mismo resultado que antes.
 
 ## 6. Próxima acción
 
-Ejecutar solo la puntuación con `--score-only` sobre la caché comprobada y verificar los agregados. Registrar el control de identidad, las limitaciones de medición, las tablas y la decisión sin modificar umbrales ni publicar entradas o salidas individuales.
+Completar la puntuación ya iniciada con `--score-only` sobre la caché comprobada y verificar los agregados. Registrar el control de identidad, las limitaciones de medición, las tablas y la decisión sin modificar umbrales ni publicar entradas o salidas individuales.
