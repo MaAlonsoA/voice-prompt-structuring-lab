@@ -50,7 +50,9 @@
 
 [ADR-005](docs/decisions/ADR-005-diagnosticos-puerta-1.md) fija la auditoría de identidad del verificador, la prueba de repetibilidad completa y el estrés de puntuación de H1.3 antes de obtener los desgloses. Se conserva el banco del piloto y se mantienen sus umbrales. La autorización se limita a Puerta 1.
 
-Se ha preparado la reproducción de las alarmas en los textos limpios, el bruto y la referencia de los seguimientos. Se registrará cualquier diferencia de recuentos en vez de reemplazar las cifras publicadas.
+La auditoría de identidad se está ejecutando con la revisión `49923bb`. Se conservará cualquier diferencia frente a las cifras originales.
+
+Se ha implementado la prueba completa de estabilidad de H1.3. Se fija una semilla de 42 y un máximo de 900 tokens para la extracción A3 y la reescritura libre en cada modelo. El análisis compara diez salidas por entrada y separa el paso directo previo de la devolución del original tras una llamada. La prueba de puntuación añade una copia de control en cada orden. Solo se exportarán recuentos agregados.
 
 ## 7. Próxima acción
 
