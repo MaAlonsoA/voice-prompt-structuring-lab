@@ -1012,20 +1012,10 @@ def _run_qwen4_gguf_arm(
 
 def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size: int = 4) -> list[float]:
     """Normalización local de la masa del primer token entre variantes de Yes y No."""
-    tok.padding_side = "left"
-    if tok.pad_token_id is None:
-        tok.pad_token_id = tok.eos_token_id
-    yes_ids = set()
-    no_ids = set()
-    for cand in ("Yes", "yes", " YES", " Yes"):
-        ids = tok.encode(cand, add_special_tokens=False)
-        if ids:
-            yes_ids.add(ids[0])
-    for cand in ("No", "no", " NO", " No"):
-        ids = tok.encode(cand, add_special_tokens=False)
-        if ids:
-            no_ids.add(ids[0])
+    from src.eval.minicheck_tokens import YES, NO, encode_batch, tokenizer
 
+    backend = tokenizer()
+    yes_ids, no_ids = YES.values(), NO.values()
     valid_indices = [i for i, (d, c) in enumerate(pairs) if d.strip() and c.strip()]
     probs = [0.0] * len(pairs)
     prompts = []
@@ -1041,7 +1031,11 @@ def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size:
         )
     for start in range(0, len(prompts), batch_size):
         chunk = prompts[start : start + batch_size]
-        inputs = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=2048).to("cuda:0")
+        ids, mask = encode_batch(backend, chunk)
+        inputs = {
+            "input_ids": torch.tensor(ids, dtype=torch.long, device="cuda:0"),
+            "attention_mask": torch.tensor(mask, dtype=torch.long, device="cuda:0"),
+        }
         with torch.no_grad():
             # Una sola pasada de clasificación. No se reutiliza el estado de generación.
             # La copia libera los logits de los demás tokens antes del siguiente lote.
@@ -1420,6 +1414,14 @@ def _score_gate1(args, bench: dict, gens: dict) -> int:
     }
     raw_ril = None
     try:
+        # Controles de funcionamiento, ajenos al banco y a las tasas publicadas.
+        checks = _score_minicheck_batch(mc_tok, mc_model, [
+            ("The train arrived early.", "The train arrived early."),
+            ("The train arrived early.", "The train arrived late."),
+        ])
+        if not (checks[0] > 0.5 and checks[1] <= 0.5):
+            raise ValueError("Fallaron los controles de identidad y contradicción del evaluador")
+        print("[EVAL] Controles de tokenización, identidad y contradicción superados.", flush=True)
         for arm_name in arm_order:
             if arm_name not in gens:
                 continue
