@@ -1,0 +1,141 @@
+{
+  "by_kind": {
+    "D": {
+      "binding_detected": 0,
+      "direct_n": 5,
+      "error_detected": 2,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 5,
+      "recognized_detected": 2
+    },
+    "L": {
+      "binding_detected": 0,
+      "direct_n": 5,
+      "error_detected": 1,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 5,
+      "recognized_detected": 1
+    },
+    "P": {
+      "binding_detected": 0,
+      "direct_n": 5,
+      "error_detected": 3,
+      "faithful_alarm": 2,
+      "identity_alarm": 0,
+      "recognized": 3,
+      "recognized_detected": 3
+    }
+  },
+  "cases": {
+    "D1": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "D2": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "D3": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "D4": {
+      "error_detected": 1,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "D5": {
+      "error_detected": 1,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "D6": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "L1": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "L2": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "L3": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "L4": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "L5": {
+      "error_detected": 1,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "L6": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "P1": {
+      "error_detected": 1,
+      "faithful_alarm": 1,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "P2": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 0
+    },
+    "P3": {
+      "error_detected": 1,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "P4": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 0
+    },
+    "P5": {
+      "error_detected": 1,
+      "faithful_alarm": 1,
+      "identity_alarm": 0,
+      "recognized": 1
+    },
+    "P6": {
+      "error_detected": 0,
+      "faithful_alarm": 0,
+      "identity_alarm": 0,
+      "recognized": 1
+    }
+  }
+}
