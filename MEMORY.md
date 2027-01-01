@@ -54,6 +54,8 @@ La [auditoría de identidad](docs/puerta-1-auditoria-identidad.md) terminó en `
 
 La comprobación de H1.3 se inició con Qwen 4 en la revisión `f1e6ab8` sobre 150 entradas. Hay 96 elegibles para la perturbación de puntuación. Se fija una semilla de 42 y un máximo de 900 tokens para la extracción A3 y la reescritura libre en cada modelo. El análisis compara diez salidas por entrada y separa el paso directo previo de la devolución del original tras una llamada. La prueba de puntuación añade una copia de control en cada orden. Solo se exportarán recuentos agregados.
 
+Se verificaron los archivos públicos de [Multi-IF](https://huggingface.co/datasets/facebook/Multi-IF), [IFEval](https://huggingface.co/datasets/google/IFEval), [Audio MultiChallenge](https://huggingface.co/datasets/ScaleAI/audiomc) y [RECAP](https://huggingface.co/datasets/megagonlabs/recap) el 2027-01-01. El [inventario reproducible](scripts/count_public_banks.py) cuenta 516 filas españolas de Multi-IF relacionadas con 287 claves de IFEval. Se comprobará el solapamiento con el piloto antes de proponer una muestra. No se han utilizado estas fuentes adicionales para generar nuevas respuestas.
+
 ## 7. Próxima acción
 
 Completar los diagnósticos de ADR-005. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
