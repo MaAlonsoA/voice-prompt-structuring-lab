@@ -92,6 +92,8 @@ En EXP-P32 las dos representaciones públicas de OpenAssistant 2 coinciden. Hay 
 
 El [diagnóstico de orden](src/eval/reader_order.py) verifica las huellas del banco, del código del lector y del informe de EXP-P33 antes de ejecutar. Un lector ficticio que ignora el orden de consulta confirma que el análisis distingue un intercambio completo de objetos de un cambio de lote. El diagnóstico no emite decisiones individuales.
 
+El [verificador del cruce](scripts/verify_reader_order.py) exige que cuadren las seis comparaciones, las coincidencias por primera mención, la matriz de permisos omitidos y la réplica declarada frente a EXP-P33. Solo permite los recuentos del diseño.
+
 Se verificaron en vivo el 2027-01-01 las fichas del editor de palabras Kirinki v2 y de las seis trazas de AudioAgentBench. [Inventario](scripts/count_audio_traces.py) con revisión y huella de cada archivo de turnos del proyecto público. No se cargan pesos ni audios de estas fuentes.
 
 En EXP-P34 el recuento de [AudioAgentBench](registry/public_audio_traces.json) devuelve 221 turnos en seis guiones y 82 turnos con al menos una llamada requerida. Ningún texto alcanza 80 palabras. Considerar su anotación por estado para una futura propuesta de Puerta 2, sin sumar estos turnos a la muestra de confirmación.

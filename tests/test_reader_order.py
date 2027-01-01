@@ -1,5 +1,7 @@
 import unittest
+from copy import deepcopy
 
+from scripts.verify_reader_order import verify
 from src.eval.reader_order import CELLS, comparison, first_mention, frozen, plan, report, run
 from src.eval.relations import Reading, restore
 from src.eval.spanish_bank import assignment
@@ -38,6 +40,18 @@ class CrossoverTests(unittest.TestCase):
         self.assertEqual(s["pairs"]["first_P"]["all"]["only_left"], 1800)
         self.assertEqual(s["pairs"]["first_Q"]["all"]["only_left"], 1800)
         self.assertEqual(s["omission_table"]["PU"]+s["omission_table"]["UP"], 300)
+        verify(s, frozen())
+        for path, value in [("pairs.AP_BP.all.changed", 42), ("omissions.BQ.X", 299),
+                            ("omission_table.PP", 1), ("replay_totals.state_exact", 2),
+                            ("full_replay", True), ("extra", 0)]:
+            with self.subTest(path=path):
+                pointer = bad = deepcopy(s)
+                parts = path.split(".")
+                for part in parts[:-1]:
+                    pointer = pointer[part]
+                pointer[parts[-1]] = value
+                with self.assertRaises(ValueError):
+                    verify(bad, frozen())
         del data["AP",0,0]
         with self.assertRaises(ValueError):
             report(self.groups, data, frozen())
