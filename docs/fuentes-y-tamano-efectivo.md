@@ -76,3 +76,17 @@ python3 -m scripts.count_dictation_controls --dowis
 python3 -m scripts.count_spanish_histories
 python3 -m scripts.count_audio_traces
 ~~~
+
+## Dos alternativas que comparten pregunta
+
+El [inventario de ADR-017](decisions/ADR-017-inventario-pares-contexto.md), ejecutado el 1 de enero de 2027 sobre el mismo archivo verificado, cuenta conversaciones posibles para un experimento de referencias. Cada terna contiene una pregunta y dos respuestas de colaboradores diferentes. Se podría añadir una decisión opuesta en dos copias del mismo historial y repetir un último mensaje ambiguo. En ese diseño la decisión y el último turno son construidos. Se contaría una familia por pregunta.
+
+| EXP-P39 · Selección acumulativa | Raíces | Autores de pregunta | Preguntas de 80 palabras o más | Con seguimiento en alguna alternativa |
+|---|---:|---:|---:|---:|
+| Dos textos de respuesta distintos | 4.249 | 2.442 | 74 | 1.357 |
+| Límites de extensión y contenido | 2.576 | 1.702 | 28 | 729 |
+| Una pregunta por autor y textos sin repetir | 1.699 | 1.699 | 20 | 451 |
+
+En las dos primeras filas se admiten todas las alternativas elegibles y en la tercera se retienen solo dos por raíz. [Los recuentos](../registry/public_context_pairs.json) se reproducen con `python3 -m scripts.count_context_pairs`. Las 1.699 ternas tienen 5.097 textos normalizados distintos. De los 1.288 autores de respuestas, 478 participan en más de una terna, 462 aparecen además como autores de pregunta y el más frecuente interviene en 190 ternas. Solo se identifican cuentas dentro del corpus. Los identificadores no acreditan identidad física.
+
+El inventario indica disponibilidad. No mide la capacidad de resolver referencias de un agente ni amplía los 60 seguimientos del piloto. Un texto largo añadido en una prueba de contexto no convierte en dictado largo la pregunta original.

@@ -1,0 +1,28 @@
+{
+  "bounded": {
+    "root_authors": 1702,
+    "root_long": 28,
+    "root_texts": 2572,
+    "trees": 2576,
+    "with_followup": 729
+  },
+  "disjoint_roots": {
+    "distinct_texts": 5097,
+    "max_pairs_per_reply_author": 190,
+    "repeat_reply_authors": 478,
+    "reply_authors": 1288,
+    "reply_authors_also_roots": 462,
+    "root_authors": 1699,
+    "root_long": 20,
+    "root_texts": 1699,
+    "trees": 1699,
+    "with_followup": 451
+  },
+  "two_replies": {
+    "root_authors": 2442,
+    "root_long": 74,
+    "root_texts": 4229,
+    "trees": 4249,
+    "with_followup": 1357
+  }
+}
