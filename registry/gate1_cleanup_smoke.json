@@ -1,0 +1,545 @@
+{
+  "n": 192,
+  "versions": {
+    "v15": {
+      "es": {
+        "clean": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 324,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "within": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 586,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "across": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 586,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "mention": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 24,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 598,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        }
+      },
+      "en": {
+        "clean": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 274,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "within": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 516,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "across": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 516,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "mention": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 24,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 562,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        }
+      }
+    },
+    "v16": {
+      "es": {
+        "clean": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 378,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "within": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 678,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "across": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 678,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "mention": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 24,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 706,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        }
+      },
+      "en": {
+        "clean": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 276,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "within": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 518,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "across": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 0,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 0,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 518,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        },
+        "mention": {
+          "ordered": 24,
+          "current": 24,
+          "other": 24,
+          "previous": 24,
+          "foreign": 0,
+          "previous_without_current": 0,
+          "exact": 24,
+          "empty": 0,
+          "limit": 0,
+          "output_unstable": 0,
+          "ordered_unstable": 0,
+          "ordered_both": 24,
+          "input_tokens": 564,
+          "limit_any": 0,
+          "empty_any": 0,
+          "n": 24,
+          "families_both_directions": 12
+        }
+      }
+    }
+  },
+  "paired": {
+    "v15": {
+      "by_language": {
+        "clean": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "within": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "across": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "mention": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "by_form": {
+        "es": {
+          "clean_within": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "clean_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "within_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          }
+        },
+        "en": {
+          "clean_within": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "clean_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "within_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          }
+        }
+      }
+    },
+    "v16": {
+      "by_language": {
+        "clean": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "within": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "across": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "mention": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "by_form": {
+        "es": {
+          "clean_within": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "clean_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "within_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          }
+        },
+        "en": {
+          "clean_within": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "clean_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          },
+          "within_across": {
+            "n": 24,
+            "both": 24,
+            "neither": 0,
+            "a_only": 0,
+            "b_only": 0
+          }
+        }
+      }
+    },
+    "by_version": {
+      "es": {
+        "clean": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "within": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "across": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "mention": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "en": {
+        "clean": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "within": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "across": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        },
+        "mention": {
+          "n": 24,
+          "both": 24,
+          "neither": 0,
+          "a_only": 0,
+          "b_only": 0
+        }
+      }
+    }
+  }
+}

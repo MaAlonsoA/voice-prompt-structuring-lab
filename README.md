@@ -8,6 +8,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
 - [Qué ocurre cuando el evaluador compara una frase consigo misma](docs/puerta-1-auditoria-identidad.md)
 - [Límites de las reglas de permisos, literales y referencias](docs/puerta-1-limites-de-las-reglas.md)
+- [Cómo distinguieron dos limpiadores una corrección de una mención histórica](docs/puerta-1-rectificaciones-mlx.md)
 - [Cuántas tareas distintas aportan los bancos públicos](docs/fuentes-y-tamano-efectivo.md)
 - [Cuántas conversaciones hacen falta para confirmar el resultado](docs/decisions/ADR-003-potencia-y-confirmacion.md)
 
