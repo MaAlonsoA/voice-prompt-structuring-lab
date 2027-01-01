@@ -86,6 +86,8 @@ Se consultaron en vivo las dos distribuciones preparadas para exportación de [O
 
 En EXP-P32 las dos representaciones públicas de OpenAssistant 2 coinciden. Hay 4.858 seguimientos válidos en 1.357 árboles. De ellos, 212 turnos de al menos 80 palabras se agrupan en 181 árboles, sin casos largos con el mismo identificador en todos los turnos de usuario. Contar por raíz y separar del habla espontánea.
 
+[EXP-P33](docs/puerta-1-calibracion-es.md) bloquea R1. En las 1.800 versiones del piloto de desarrollo hubo 507 desacuerdos, sin respuestas inválidas ni truncadas. La localización exacta de prohibiciones omitidas fue de 99/300, con estado exacto en 44. El lector incumple los siete requisitos de ADR-012 y deja ocho de los 30 pares de revisión sin resolver. No ejecutar el segundo banco de ADR-013. No modificar los criterios ni sustituir al lector principal por el control histórico.
+
 ## 7. Próxima acción
 
-Completar ADR-005 y ADR-008 y ejecutar los dos instrumentos de ADR-012 por separado. Evaluar R1 únicamente si cumple la regla registrada. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
+Completar ADR-005 y ADR-008 y publicar el control histórico de ADR-012. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
