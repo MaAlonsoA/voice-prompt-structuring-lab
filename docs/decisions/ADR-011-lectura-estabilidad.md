@@ -1,0 +1,14 @@
+# ADR-011 · Cómo leer los contrastes de estabilidad
+
+**2027-01-01** · Aclaración del análisis exploratorio de [ADR-005](ADR-005-diagnosticos-puerta-1.md) y [ADR-008](ADR-008-concurrencia-y-estabilidad.md). Redactada con resultados parciales visibles de Qwen 4, antes de disponer de diez repeticiones, del cruce de concurrencia y de la réplica con 9B. No constituye un prerregistro independiente ni cambia los umbrales.
+
+## Comparaciones que se publicarán
+
+1. En cada motor, contrastar el indicador binario de salida idéntica en las diez repeticiones de A3 frente a la reescritura libre con el mismo modelo. Calcular las cuatro celdas pareadas y el intervalo bilateral del 95 % sobre la diferencia con el remuestreo ya especificado. El contraste exacto de rangos descarta empates en cero. Todas las diferencias restantes tienen magnitud uno y por ello comparten rango. Su distribución condicional se obtiene contando signos.
+2. Aplicar Holm a las dos comparaciones completas de 150 entradas, Qwen 4 y Qwen3.5-9B. Si no existen discordancias en una comparación, informar el contraste como indefinido y reservar su lugar en la familia con 1 para el ajuste de la otra. Si falta una corrida, dejar el ajuste pendiente. Los demás estratos se describen por separado. El cruce de concurrencia es una comprobación posterior con un desenlace descriptivo principal en las 98 entradas con llamada a A3.
+3. La unidad de resumen es la entrada original. Las diez repeticiones sirven para decidir si cada entrada es estable. Los 45 pares por entrada sirven para medir concordancia de categorías. El número de entradas y su dependencia no cambian. Los intervalos por entrada y los contrastes calculados por el programa son diagnósticos condicionales al banco. No corrigen posibles dependencias entre turnos, ni entre ejemplos de la misma procedencia, ni el efecto del lote compartido. Un intervalo degenerado señala falta de variación observada.
+4. Publicar por separado los pasos directos, los retornos al original, los topes de generación y la proporción de estructuras analizables antes de las comprobaciones. Una respuesta que vuelve siempre al original puede tener estabilidad perfecta sin aportar ninguna reconstrucción. La coincidencia exacta de A3 se calcula después de compilar el mensaje y la del control libre después de retirar el bloque de razonamiento. Los resultados no comparan la fidelidad al dictado.
+
+## Condiciones para publicar los agregados
+
+Aceptar exclusivamente archivos completos del plan de 24 etapas, con campos numéricos conocidos. Verificar los denominadores, las particiones por origen y ruta, el número de rondas y de pares, los marginales de cada tabla y el contraste de discordancias. Si falla una condición, revisar la causa antes de publicar. Mantener textos, etiquetas por caso, firmas, estados de reanudación e historiales fuera de Git.
