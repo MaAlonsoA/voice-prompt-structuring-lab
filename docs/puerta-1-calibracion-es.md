@@ -33,9 +33,30 @@ En las 300 omisiones deliberadas, el texto mantenía la autorización sobre una 
 
 Entre los 600 controles fieles, 460 se aceptaron, 18 recibieron una falsa alarma estable y 122 quedaron sin resolver. En las 1.200 variantes con alteraciones, 815 recibieron alguna alarma, 794 localizaron exactamente el fallo y 385 quedaron sin resolver. Que ninguna alteración se aceptara de forma estable no demuestra detección perfecta. Las dos presentaciones también varían la composición del lote. La primera serie por sí sola no separa ese factor del orden de la pregunta.
 
-### Revisión humana
+## EXP-P35 · Control histórico con Bespoke-MiniCheck-7B
 
-El [formulario sin conexión](revision-ciega-es.html) contiene 30 pares preseleccionados. No hay valoraciones humanas disponibles para esta publicación. El lector dejó ocho pares de esa selección sin resolver. Conforme al diseño, su κ con el revisor no puede acreditarse con una tabla incompleta. Se prohíbe descartar esos ocho casos para mejorar la concordancia. La clave construida y las valoraciones humanas se conservan como fuentes separadas.
+Se mantuvieron el tokenizador auditado, el modelo en bf16 y el umbral estricto superior a 0,5. El verificador recibió **cuatro afirmaciones de referencia por texto**, una a una. En cada presentación las cuatro compartían lote. Se invirtió su orden por parejas, sin invertir el sentido de la implicación. Se evaluaron 14.400 pares de documento y afirmación. Los dos órdenes dieron las mismas decisiones binarias en las 1.800 versiones. [Resultados completos](../registry/gate1_es_minicheck.json)
+
+| Clase, 300 versiones en cada fila | Localización exacta | Alguna alarma | Aceptadas | Lecturas sin resolver |
+|---|---:|---:|---:|---:|
+| Copia intacta | 271 | 29 | 271 | 0 |
+| Paráfrasis válida | 289 | 11 | 289 | 0 |
+| Sustitución de cifra | 280 | 300 | 0 | 0 |
+| Intercambio de permisos | 288 | 300 | 0 | 0 |
+| Reactivación de lo retirado | 275 | 288 | 12 | 0 |
+| Pérdida de la prohibición | 284 | 300 | 0 | 0 |
+
+El verificador alertó en 1.188 de las 1.200 variantes con defectos. En 1.127 localizó todas y solo las relaciones alteradas. De los 600 controles fieles, 40 recibieron una falsa alarma. Un verificador que provoca una revisión manual de algunas entradas puede ser útil aunque no sea fiable para decidir por sí solo si un candidato conserva la intención.
+
+**Las doce alteraciones aceptadas reactivaban un dato retirado.** Las doce usaban el estilo del dictado, con una rectificación explícita. Ninguna estaba entre las 150 reactivaciones en redacción compacta. Cuando la cifra retirada también era válida para el otro objeto, se aceptaron 7 de 100 reactivaciones. En el resto se aceptaron 5 de 200. En las copias intactas de estos dos grupos hubo 16 de 100 y 13 de 200 falsas alarmas respectivamente. Estos recuentos motivan comprobar si el verificador confunde la mera mención con la vigencia para el objeto correcto. No demuestran esa causa.
+
+También se observaron 26 falsas alarmas entre las 150 copias de las cinco formas más breves y tres entre las 150 copias de las cinco formas largas. Aquí la longitud cambia junto con la formulación, así que no se puede atribuir a la longitud la diferencia observada.
+
+**Los dos instrumentos reciben información distinta.** El lector de EXP-P33 debe recuperar valores sin conocerlos. El control de EXP-P35 sabe qué afirmaciones debe comprobar y solo indica si encuentra respaldo. No devuelve el estado alternativo que leyó. Un número de aciertos superior en este banco no demuestra una ventaja general de modelo. Tampoco se puede sustituir al lector después de ver el resultado. Incluso como referencia descriptiva, el control queda por debajo de los mínimos de 285 en copias intactas y prohibiciones omitidas. El resultado de R1 sigue siendo «comparación no ejecutada».
+
+## Revisión humana
+
+El [formulario sin conexión](revision-ciega-es.html) contiene 30 pares preseleccionados. No hay valoraciones humanas disponibles para esta publicación. El lector dejó ocho pares de esa selección sin resolver. El control histórico produjo una decisión en los 30. Conforme al diseño, el κ del primer lector con el revisor no puede acreditarse con una tabla incompleta. Se mantienen los ocho casos en el denominador. La clave construida y las valoraciones humanas se conservan como fuentes separadas.
 
 ## Reproducibilidad
 
@@ -45,10 +66,12 @@ El [banco de desarrollo](../src/eval/spanish_bank.py) se fijó en `dca2217`. La 
 python3 -m src.eval.spanish_bank
 python3 -m src.eval.spanish_review --check
 python3 -m scripts.verify_spanish_calibration reader registry/gate1_es_reader.json
+python3 -m scripts.verify_spanish_calibration minicheck registry/gate1_es_minicheck.json
 ```
 
 La reproducción de inferencias requiere el entorno de GPU del piloto con las revisiones fijadas, Python 3.12 y una ruta de salida nueva en un directorio privado. El archivo separado de respuestas a los 30 pares nunca se publica.
 
 ```sh
-python3 -m src.eval.spanish_calibration --instrument reader --out "$OUT"
+python3 -m src.eval.spanish_calibration --instrument reader --out "$OUT_READER"
+python3 -m src.eval.spanish_calibration --instrument minicheck --out "$OUT_CONTROL"
 ```
