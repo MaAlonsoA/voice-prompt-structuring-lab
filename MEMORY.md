@@ -104,6 +104,8 @@ El [informe interactivo de Puerta 1](docs/resultados-puerta-1.html) contiene cif
 
 El [control de trazabilidad](scripts/check_registry.py) coteja los seis CSV con documentos versionados y revisiones alcanzables desde Git. La entrada de prerregistro EXP-000 es anterior a las corridas y se identifica por su marcador inicial. Los recuentos de filas del registro incluyen diagnósticos, inventarios y ejecuciones abortadas.
 
+Se amplió el [estado del arte](docs/fase-0-estado-del-arte.md) el 2027-01-01 con tres trabajos sobre la atribución de datos a objetos. Distinguir intercambio de valores, actualización del estado y omisión. Las comparaciones de orden no identifican un circuito interno.
+
 ## 7. Próxima acción
 
 Completar ADR-014 y las series pendientes de ADR-005 y ADR-008. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.

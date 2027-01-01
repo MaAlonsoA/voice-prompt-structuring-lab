@@ -8,6 +8,18 @@
 - La [ficha de Kirinki v2](https://huggingface.co/FeanorLabs/Kirinki-110M/tree/8ac5740cafdc1a3b3dbb1d7af26cead32ed9e716) ofrece un editor de 14 millones de parámetros con 16 etiquetas de edición por palabra además del reconocedor de voz. El etiquetado limita las sustituciones libres. Borrar una negación o conservar una cifra corregida puede cambiar el encargo sin introducir una palabra nueva. La ficha declara inglés. Es una arquitectura de interés para controles y carecemos de una medición propia de fidelidad en español.
 - [AudioAgentBench v1](https://arxiv.org/abs/2612.04598v1) y su [proyecto público](https://github.com/Design-Arena/audio-agent-bench) permiten seguir una rectificación a lo largo de una tarea con estado y acciones previstas. Seis guiones sostienen centenares de turnos. Las variantes de voz o repeticiones de una misma tarea permiten examinar sensibilidad de ejecución. Para medir contexto conviene informar el primer error y sus consecuencias posteriores por separado. El inventario de las [seis trazas](../scripts/count_audio_traces.py) usa los archivos de texto fijados por revisión, sin reproducir audio ni ejecutar acciones.
 
+### Vincular cada dato con su objeto · Consulta del 1 de enero de 2027
+
+Alguien que dicta una lista puede corregir el número de plazas de un turno y mantenerlo en otro. Recuperar las dos cifras deja todavía dos preguntas abiertas. ¿A qué turno corresponde cada cifra? ¿Cuál es la cantidad vigente después de la rectificación?
+
+| Investigación consultada | Qué examinó | Aplicación al laboratorio |
+|---|---|---|
+| [Mixing Mechanisms, ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/2eeff35664016c7f0f8aa704f0d9a83e-Abstract-Conference.html) | Nueve modelos en diez tareas de asociación. La posición resulta menos fiable al aumentar el número de entidades. | Variar por separado orden de mención, objeto consultado e identidad del que se puede modificar. |
+| [Seguimiento de entidades, EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1238/) | Estudia cómo cambia la asociación entre una entidad y su atributo cuando cambia el estado, con intervenciones en modelos Gemma y Llama. | Registrar tanto la relación que se retira como la relación final y comprobar si la anterior sigue vigente para otro objeto. |
+| [Liu y colaboradores, prepublicación v1 del 28 de diciembre de 2026](https://arxiv.org/abs/2612.44462v1) | Aísla errores en los que se recupera información presente en el documento y se atribuye a otra entidad. | Distinguir un intercambio de objetos de una invención o una omisión, incluso cuando coinciden todas las palabras relevantes. |
+
+Cada estudio examina tareas y modelos propios. Comparar dos órdenes de salida en [ADR-014](decisions/ADR-014-diagnostico-orden-lector.md) puede revelar un intercambio observable. Para explicar el mecanismo interno de un modelo haría falta una intervención distinta.
+
 ---
 
 ## 1. Síntesis ejecutiva: la brecha científica
