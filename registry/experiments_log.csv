@@ -1,0 +1,2 @@
+exp_id,date_utc,phase,gate,hypothesis_ids,architecture,structurer_model,target_agent_model,dataset_split,n_items,primary_metric,raw_baseline,structured_value,delta,ci95,p_value_holm,decision,git_commit,notes
+EXP-000,2027-01-01,PHASE_0,NONE,H1.1;H1.2;H1.3;H1.4;H2.1;H2.2;H2.3;H2.4;H2.5,NONE,NONE,NONE,NONE,0,PREREGISTRATION,NA,NA,NA,NA,NA,AWAITING_APPROVAL,INITIAL_COMMIT,"Investigacion SOTA en vivo (arXiv + HF API), protocolo cientifico congelado, sistema de memoria/agentes y registro de Colab 40GB VRAM completados. Cero codigo experimental ejecutado."

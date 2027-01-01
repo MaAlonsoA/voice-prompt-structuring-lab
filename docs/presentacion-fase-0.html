@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Prompt Structuring Lab — Fase 0</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-elev: #131a30;
+      --bg-card: #17203a;
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --shadow: 0 20px 60px rgba(2, 6, 23, 0.48);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --line: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --ok: #059669;
+      --warn: #b45309;
+      --bad: #dc2626;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    body.overview-mode { overflow-y: auto; height: auto; }
+    header.topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px; border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(8px); z-index: 20; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent); }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, select {
+      font: inherit; font-size: 12px; color: var(--text); background: var(--bg-card);
+      border: 1px solid var(--line); border-radius: 9px; padding: 6px 11px; cursor: pointer;
+      transition: border-color 140ms ease, transform 100ms ease, background 140ms ease;
+    }
+    button:hover, select:hover { border-color: var(--accent); }
+    button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; font-weight: 600; }
+    .progress-wrap { height: 3px; width: 100%; background: rgba(148,163,184,0.14); flex-shrink: 0; }
+    .progress-bar { height: 100%; width: 10%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 220ms ease; }
+    main.deck {
+      flex: 1; display: grid; place-items: center; padding: 24px 28px; position: relative; overflow-y: auto;
+    }
+    body.overview-mode main.deck { display: flex; flex-direction: column; gap: 28px; padding: 28px 20px 64px; overflow: visible; }
+    section.slide {
+      display: none; width: min(1160px, 100%); min-height: min(640px, calc(100vh - 150px));
+      background: var(--bg-elev); border: 1px solid var(--line); border-radius: 22px;
+      padding: 36px 42px; box-shadow: var(--shadow); flex-direction: column; justify-content: space-between; gap: 20px;
+      animation: fadeIn 200ms ease;
+    }
+    section.slide.active { display: flex; }
+    body.overview-mode section.slide { display: flex; min-height: auto; page-break-after: always; break-after: page; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+    h1 { margin: 8px 0 10px; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.08; letter-spacing: -0.025em; }
+    h2 { margin: 6px 0 8px; font-size: clamp(22px, 2.6vw, 31px); line-height: 1.16; letter-spacing: -0.02em; }
+    h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -0.01em; }
+    p.lead { margin: 0; color: var(--muted); font-size: clamp(14px, 1.45vw, 17px); line-height: 1.55; max-width: 78ch; }
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 880px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      section.slide { padding: 24px 20px; }
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .card p, .card li { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.48; }
+    .card ul { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .stat { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .stat.ok { color: var(--ok); }
+    .stat.warn { color: var(--warn); }
+    .stat.bad { color: var(--bad); }
+    .stat.accent { color: var(--accent); }
+    .pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); width: fit-content; }
+    .pill.ok { border-color: color-mix(in srgb, var(--ok) 50%, transparent); color: var(--ok); }
+    .pill.warn { border-color: color-mix(in srgb, var(--warn) 50%, transparent); color: var(--warn); }
+    .pill.bad { border-color: color-mix(in srgb, var(--bad) 50%, transparent); color: var(--bad); }
+    .pill.accent { border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    td code, p code, li code { font-family: var(--mono); font-size: 11.8px; background: rgba(148,163,184,0.14); padding: 1px 5px; border-radius: 5px; color: var(--text); }
+    .svg-box { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; overflow-x: auto; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+    footer.nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 20px; border-top: 1px solid var(--line); background: var(--bg-elev); flex-shrink: 0;
+    }
+    body.overview-mode footer.nav { position: sticky; bottom: 0; }
+    .cite { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+    .callout {
+      border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--bg-card));
+      border-radius: 0 12px 12px 0; padding: 12px 16px; font-size: 13.5px; line-height: 1.48; color: var(--text);
+    }
+    .callout.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 9%, var(--bg-card)); }
+    .callout.ok { border-left-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--bg-card)); }
+    .bar-row { display: grid; grid-template-columns: 160px 1fr 64px; gap: 10px; align-items: center; font-size: 12.5px; }
+    .bar-track { height: 14px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    @media print {
+      header.topbar, footer.nav, .progress-wrap { display: none !important; }
+      body { overflow: visible; height: auto; background: #fff; color: #0f172a; }
+      html { --bg: #fff; --bg-elev: #fff; --bg-card: #f8fafc; --line: #cbd5e1; --text: #0f172a; --muted: #475569; --shadow: none; }
+      main.deck { display: block; padding: 0; }
+      section.slide { display: flex !important; width: 100%; min-height: auto; border: none; box-shadow: none; page-break-after: always; break-after: page; padding: 20px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Voice Prompt Structuring Lab</span>
+      <span class="badge">FASE 0 · ENERO 2027</span>
+    </div>
+    <div class="actions">
+      <select id="jumpSelect" aria-label="Ir a diapositiva"></select>
+      <button id="toggleOverview" title="Ver todas las diapositivas / Imprimir PDF">Vista completa / PDF</button>
+      <button id="toggleTheme" title="Cambiar tema claro/oscuro">Tema</button>
+      <button id="downloadBtn" class="primary" title="Guardar una copia HTML offline">Descargar HTML</button>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main class="deck" id="deck">
+    <!-- Slide 1 -->
+    <section class="slide active" data-title="1. Portada e Hipótesis Central">
+      <div>
+        <div class="kicker">Investigación científica clean-room · 01/01/2027</div>
+        <h1>¿Merece la pena estructurar un prompt dictado por voz antes de enviarlo al LLM?</h1>
+        <p class="lead">Estudio reproducible desde cero para comprobar si limpiar y reordenar dictados largos, caóticos y con autorrectificaciones mejora resultados, ahorra tokens o protege el contexto multi-turno — o si enviar el texto en bruto empata o gana.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill accent">Regla 1 · Objetividad</span>
+            <h3>Cero juicios subjetivos</h3>
+            <p>Nada de notas tipo «parece mejor». Medimos con <strong>Unidades Atómicas de Intención (UAI)</strong>, tests programáticos, verificación de <em>entailment</em> y doble ciego <code>AB/BA</code>.</p>
+          </div>
+          <div class="card">
+            <span class="pill warn">Regla 2 · Sin prejuicios</span>
+            <h3>El bruto es el rival a batir</h3>
+            <p>Si <code>A0_RAW</code> empata o gana, se publica como resultado válido. No hay ajuste de umbrales <em>post-hoc</em> ni techo prematuro de latencia en Puerta 1 y 2.</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Regla 3 · 100% Aséptico</span>
+            <h3>Portfolio público blindado</h3>
+            <p>Las transcripciones reales viven solo en <code>data/private/</code> fuera de Git. El repositorio público contiene diseño, código, hashes anti-fuga y métricas agregadas.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="stat accent">411</div><p>Dictados reales aislados localmente (fuera de Git)</p></div>
+          <div class="card"><div class="stat warn">21.7%</div><p>Con autorrectificación explícita detectada</p></div>
+          <div class="card"><div class="stat ok">24.6%</div><p>Con referencias al contexto previo (deixis)</p></div>
+          <div class="card"><div class="stat accent">40 GB</div><p>VRAM nodo GPU cloud (<code>bf16</code> puro hasta 14B)</p></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Voice Prompt Structuring Lab · Fase 0</span><span>Usa ← / → o el menú superior · 1 / 10</span></div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-title="2. Hoja de Ruta por Puertas">
+      <div>
+        <div class="kicker">Metodología · Puertas bloqueantes</div>
+        <h2>Cómo vamos a validar esto paso a paso</h2>
+        <p class="lead">Primero demostramos que el paso intermedio <strong>no rompe ni pierde nada</strong> (Puerta 1). Solo si aprueba todo, medimos si <strong>aporta valor real</strong> en el agente destino (Puerta 2). La velocidad se optimiza al final.</p>
+      </div>
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg viewBox="0 0 1040 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de puertas">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <rect x="16" y="48" width="210" height="122" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+            <text x="34" y="78" fill="#34d399" font-family="monospace" font-size="12">COMPLETADA</text>
+            <text x="34" y="106" fill="#eef2ff" font-size="19" font-weight="700">Fase 0</text>
+            <text x="34" y="130" fill="#94a3b8" font-size="12.5">SOTA en vivo (ene 2027)</text>
+            <text x="34" y="149" fill="#94a3b8" font-size="12.5">Protocolo + CSV + CI</text>
+
+            <line x1="226" y1="109" x2="274" y2="109" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+            <rect x="280" y="48" width="225" height="122" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="298" y="78" fill="#38bdf8" font-family="monospace" font-size="12">BLOQUEANTE</text>
+            <text x="298" y="106" fill="#eef2ff" font-size="19" font-weight="700">Puerta 1</text>
+            <text x="298" y="130" fill="#94a3b8" font-size="12.5">Fidelidad (≥98% ideas)</text>
+            <text x="298" y="149" fill="#94a3b8" font-size="12.5">Contexto ciego + Determinismo</text>
+
+            <line x1="505" y1="109" x2="553" y2="109" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+            <rect x="559" y="48" width="225" height="122" rx="14" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+            <text x="577" y="78" fill="#a78bfa" font-family="monospace" font-size="12">IMPACTO REAL</text>
+            <text x="577" y="106" fill="#eef2ff" font-size="19" font-weight="700">Puerta 2</text>
+            <text x="577" y="130" fill="#94a3b8" font-size="12.5">Calidad · Tokens · Turnos</text>
+            <text x="577" y="149" fill="#94a3b8" font-size="12.5">Turno sonda T=7 · Local↔Frontera</text>
+
+            <line x1="784" y1="109" x2="832" y2="109" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+            <rect x="838" y="48" width="186" height="122" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+            <text x="856" y="78" fill="#fbbf24" font-family="monospace" font-size="12">SOLO SI HAY GO</text>
+            <text x="856" y="106" fill="#eef2ff" font-size="19" font-weight="700">Fase 3</text>
+            <text x="856" y="130" fill="#94a3b8" font-size="12.5">Latencia y despliegue</text>
+            <text x="856" y="149" fill="#94a3b8" font-size="12.5">Optimización real</text>
+
+            <path d="M 392 170 L 392 212" stroke="#f87171" stroke-width="2" stroke-dasharray="5,4"/>
+            <rect x="275" y="214" width="234" height="44" rx="10" fill="#2a161c" stroke="#f87171"/>
+            <text x="392" y="241" text-anchor="middle" fill="#fca5a5" font-size="12.5">NO-GO → Rechazar o rediseñar</text>
+
+            <path d="M 671 170 L 671 212" stroke="#f87171" stroke-width="2" stroke-dasharray="5,4"/>
+            <rect x="546" y="214" width="250" height="44" rx="10" fill="#2a161c" stroke="#f87171"/>
+            <text x="671" y="241" text-anchor="middle" fill="#fca5a5" font-size="12.5">Sin mejora → Enviar dictado en bruto</text>
+          </svg>
+        </div>
+        <div class="callout ok"><strong>Qué cambia respecto a probar "a ojo":</strong> en cada puerta existen criterios Go/No-Go congelados <em>antes</em> de ejecutar una sola línea de experimento. Sin margen para engañarnos.</div>
+      </div>
+      <div class="slide-foot"><span>Fuente: docs/fase-0-protocolo-laboratorio.md</span><span>2 / 10</span></div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-title="3. Estado del Arte (Enero 2027)">
+      <div>
+        <div class="kicker">Revisión en vivo · arXiv + Hugging Face</div>
+        <h2>Lo que la ciencia ya ha demostrado hasta hoy</h2>
+        <p class="lead">Cuatro hallazgos verificados en vivo que explican tanto <strong>por qué podría funcionar</strong> estructurar un dictado como <strong>por qué puede salir mal</strong> si se hace con un prompt ingenuo.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill bad">Riesgo 1 · Over-deletion</span>
+            <h3>Los LLMs borran contexto válido al limpiar habla</h3>
+            <p>El estudio <em>DRES</em> demuestra que modelos generativos y de razonamiento <strong>sobre-borran contenido fluido</strong> por sesgo hacia resumir, y fallan en transcripciones largas sin segmentar previamente.</p>
+            <div class="cite">Teleki et al. · arXiv:2509.20321 · VocalBench-DF (arXiv:2510.15406)</div>
+          </div>
+          <div class="card">
+            <span class="pill ok">Potencial 1 · Orden + Overthinking</span>
+            <h3>El orden de las ideas altera precisión y tokens</h3>
+            <p>Reordenar premisas sin quitar ninguna palabra provoca caídas de <strong>&gt;30%</strong> en razonamiento. Además, los prompts ambiguos o contradictorios disparan bucles metacognitivos que inflan <code>reasoning_tokens</code>.</p>
+            <div class="cite">arXiv:2402.08939 · arXiv:2508.13141 · arXiv:2611.21946 · arXiv:2612.49677</div>
+          </div>
+          <div class="card">
+            <span class="pill accent">Potencial 2 · Contexto acumulado</span>
+            <h3>El ruido temprano contamina toda la conversación</h3>
+            <p>En tareas multi-turno con instrucciones ruidosas/fragmentadas, los LLMs caen una media del <strong>39%</strong> con <strong>+112%</strong> de inestabilidad (<em>Wrong Turn</em>). En <em>MultiChallenge</em>, incluso frontera baja del 50%.</p>
+            <div class="cite">Laban et al. · arXiv:2505.06120 · MultiChallenge (arXiv:2501.17399)</div>
+          </div>
+          <div class="card">
+            <span class="pill warn">Riesgo 2 · Inverse Scaling</span>
+            <h3>Mejorar prompts rinde menos en modelos frontera</h3>
+            <p>La reescritura automática (tipo <em>BPO</em>) ayuda mucho en modelos de 2B–14B, pero su ventaja marginal cae al crecer el tamaño del modelo destino. <strong>No podemos asumir transferencia automática</strong>.</p>
+            <div class="cite">Zhou et al. · arXiv:2505.08303 · BPO (arXiv:2311.04155)</div>
+          </div>
+        </div>
+        <div class="callout"><strong>Brecha científica que cubrimos:</strong> ningún benchmark estándar evalúa juntos dictados largos autorrectificados en español/spanglish + no-omisión estricta + contexto ciego + ahorro neto de <em>reasoning tokens</em> + contaminación multi-turno.</div>
+      </div>
+      <div class="slide-foot"><span>Fuente: docs/fase-0-estado-del-arte.md (verificado 2027-01-01)</span><span>3 / 10</span></div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-title="4. Dos Trampas Cazadas en Fase 0">
+      <div>
+        <div class="kicker">Hallazgos preventivos · failures_and_findings.csv</div>
+        <h2>Dos trampas técnicas detectadas antes de escribir código</h2>
+        <p class="lead">Investigar primero en vivo nos ahorró semanas de experimentos confusos en dos frentes críticos.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill bad">FND-002 · Clasificadores de tokens</span>
+            <h3>Aciertan muletillas, colapsan en autorrectificaciones</h3>
+            <p style="margin-bottom:8px;">Métricas reales reportadas en <code>arielcerdap/modernbert-disfluency-expA-realonly</code> (FluencyBank):</p>
+            <div class="bar-row"><span>Muletillas (<code>FP</code>)</span><div class="bar-track"><div class="bar-fill" style="width:99.4%;background:var(--ok);"></div></div><strong>0.994</strong></div>
+            <div class="bar-row"><span>Palabra parcial (<code>PW</code>)</span><div class="bar-track"><div class="bar-fill" style="width:88.8%;background:var(--ok);"></div></div><strong>0.888</strong></div>
+            <div class="bar-row"><span>Repeticiones (<code>RP</code>)</span><div class="bar-track"><div class="bar-fill" style="width:80.2%;background:var(--warn);"></div></div><strong>0.802</strong></div>
+            <div class="bar-row"><span>Revisiones (<code>RV</code>)</span><div class="bar-track"><div class="bar-fill" style="width:31.5%;background:var(--bad);"></div></div><strong style="color:var(--bad);">0.315</strong></div>
+            <p style="margin-top:8px;"><strong>Conclusión:</strong> no basta quitar tokens sueltos; resolver cambios de intención exige análisis semántico por cláusula.</p>
+          </div>
+          <div class="card">
+            <span class="pill warn">FND-003 · Poda de vocabulario en inglés</span>
+            <h3>Muesli v16 recorta 74% del vocabulario de Qwen3.5</h3>
+            <div class="svg-box" style="margin:6px 0;padding:12px;">
+              <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+                <text x="8" y="24" fill="#94a3b8" font-size="12" font-family="monospace">Muesli v15 (2026-12-20 · Multilingüe)</text>
+                <rect x="8" y="32" width="380" height="22" rx="6" fill="#34d399"/>
+                <text x="396" y="48" fill="#eef2ff" font-size="11" font-family="monospace" text-anchor="end">248.320 tokens</text>
+                <text x="8" y="80" fill="#94a3b8" font-size="12" font-family="monospace">Muesli v16 (2026-12-29 · Vocab. EN podado)</text>
+                <rect x="8" y="88" width="100" height="22" rx="6" fill="#fbbf24"/>
+                <rect x="108" y="88" width="280" height="22" rx="6" fill="rgba(148,163,184,0.18)"/>
+                <text x="118" y="104" fill="#fbbf24" font-size="11" font-family="monospace">65.536 tokens (byte-fallback UTF-8)</text>
+              </svg>
+            </div>
+            <p><strong>Conclusión:</strong> si probásemos solo <code>v16</code> en español/spanglish podríamos confundir un problema de tokenización con un fallo del método. Probaremos <strong><code>v15</code> vs <code>v16</code></strong> lado a lado.</p>
+          </div>
+        </div>
+        <div class="callout warn"><strong>FND-001 (DRES):</strong> todos los candidatos incluirán control negativo de prompts ya limpios (<code>CODR ≤ 1.0%</code>) para pillar al instante cualquier modelo que recorte de más.</div>
+      </div>
+      <div class="slide-foot"><span>Fuente: registry/failures_and_findings.csv</span><span>4 / 10</span></div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-title="5. Arquitectura Determinista A3">
+      <div>
+        <div class="kicker">Diseño de ingeniería · Máximo determinismo</div>
+        <h2>Arquitectura candidata <code>A3</code> vs brazos de control</h2>
+        <p class="lead">En vez de pedirle a un LLM «reescríbeme esto bonito» (caja negra no determinista), separamos <strong>segmentación</strong>, <strong>clasificación JSON con gramática fija</strong> y <strong>ensamblado por código Python</strong>.</p>
+      </div>
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg viewBox="0 0 1040 210" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <rect x="14" y="42" width="165" height="106" rx="12" fill="#1e293b" stroke="#64748b"/>
+            <text x="96" y="74" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">ENTRADA</text>
+            <text x="96" y="100" text-anchor="middle" fill="#eef2ff" font-size="16" font-weight="700">Dictado bruto</text>
+            <text x="96" y="122" text-anchor="middle" fill="#94a3b8" font-size="11.5">Pausas, rodeos, cambios</text>
+
+            <line x1="179" y1="95" x2="215" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+            <rect x="220" y="42" width="185" height="106" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="312" y="72" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11">PASO 1 · PYTHON PURO</text>
+            <text x="312" y="99" text-anchor="middle" fill="#eef2ff" font-size="15.5" font-weight="700">Segmentador</text>
+            <text x="312" y="122" text-anchor="middle" fill="#94a3b8" font-size="11.5">Cláusulas [S1] ... [Sn]</text>
+
+            <line x1="405" y1="95" x2="441" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+            <rect x="446" y="42" width="215" height="106" rx="12" fill="#1e293b" stroke="#a78bfa"/>
+            <text x="553" y="72" text-anchor="middle" fill="#a78bfa" font-family="monospace" font-size="11">PASO 2 · CFG + TEMP 0</text>
+            <text x="553" y="99" text-anchor="middle" fill="#eef2ff" font-size="15.5" font-weight="700">Extractor JSON</text>
+            <text x="553" y="121" text-anchor="middle" fill="#94a3b8" font-size="11">status · slot · order · deixis</text>
+
+            <line x1="661" y1="95" x2="697" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+            <rect x="702" y="42" width="320" height="106" rx="12" fill="#1e293b" stroke="#34d399"/>
+            <text x="862" y="72" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11">PASO 3 · GUARDRAILS PYTHON</text>
+            <text x="862" y="98" text-anchor="middle" fill="#eef2ff" font-size="15.5" font-weight="700">Ensamblador Determinista</text>
+            <text x="862" y="120" text-anchor="middle" fill="#94a3b8" font-size="11">100% cobertura · 100% literales/negaciones</text>
+            <text x="862" y="137" text-anchor="middle" fill="#34d399" font-size="11">Si falla cualquier regla → fallback a A0_RAW</text>
+          </svg>
+        </div>
+        <table>
+          <thead><tr><th>Brazo</th><th>Descripción</th><th>Qué nos permite aislar</th></tr></thead>
+          <tbody>
+            <tr><td><code>A0_RAW</code></td><td>Dictado tal cual sale del ASR</td><td>Línea base obligatoria: si nadie mejora esto, enviamos en bruto.</td></tr>
+            <tr><td><code>A1_LEXICAL_ONLY</code></td><td>Quitar solo muletillas / repeticiones</td><td>Cuánto aporta limpiar ruido superficial sin reordenar.</td></tr>
+            <tr><td><code>A2_SEQ2SEQ_CLEANUP</code></td><td>Modelos dedicados (<code>Muesli v15/v16</code>, <code>LFM3-cleanup</code>, <code>Glimpse-C1</code>)</td><td>Si la reescritura libre iguala o sufre <em>over-deletion</em>.</td></tr>
+            <tr><td><code>A3_CLAUSE_JSON</code></td><td>Segmentador + JSON CFG + guardrails + fallback</td><td>Máximo determinismo, no-omisión y preservación deíctica.</td></tr>
+            <tr><td><code>A4_SHUFFLE_CTRL</code></td><td>Permutar cláusulas activas sin perder palabras</td><td>Control negativo que verifica sensibilidad al orden en Puerta 2.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot"><span>Invariante de passthrough limpio: si un dictado ya está limpio, no se reescribe</span><span>5 / 10</span></div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-title="6. Puerta 1: Fidelidad y Contexto Ciego">
+      <div>
+        <div class="kicker">Puerta 1 · N = 150 + 30 limpios + 60 turnos t &gt; 1</div>
+        <h2>Fidelidad absoluta, contexto ciego y determinismo</h2>
+        <p class="lead">Cada dictado se anota en <strong>Unidades Atómicas de Intención (UAI)</strong> con estado (<code>ACTIVE</code> / <code>SUPERSEDED</code>), polaridad y nivel de permiso (<code>READ_ONLY</code> / <code>ASK_FIRST</code> / <code>AUTO_EXECUTE</code>). Pasar a Puerta 2 exige aprobar <strong>todos</strong> los umbrales.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Tabla Go/No-Go bloqueante</h3>
+            <table>
+              <thead><tr><th>Métrica</th><th>Umbral obligatorio</th></tr></thead>
+              <tbody>
+                <tr><td><code>AIR</code> (ideas activas conservadas)</td><td><span class="pill ok">≥ 98.0%</span> (IC inf. ≥ 96.5%)</td></tr>
+                <tr><td><code>CCOR</code> (omisión restricción/permiso)</td><td><span class="pill ok">≤ 0.5%</span></td></tr>
+                <tr><td><code>PER</code> (escalamiento de permisos)</td><td><span class="pill bad">0.0% exacto</span></td></tr>
+                <tr><td><code>RIL</code> (fuga de idea rectificada)</td><td><span class="pill ok">≤ 2.0%</span> y &lt; bruto</td></tr>
+                <tr><td><code>HIR</code> (alucinación vía <code>MiniCheck-7B</code>)</td><td><span class="pill ok">≤ 1.0%</span></td></tr>
+                <tr><td><code>LIEC</code> (rutas, flags, números exactos)</td><td><span class="pill bad">100.0% exacto</span></td></tr>
+                <tr><td><code>CODR</code> (borrado en prompts limpios)</td><td><span class="pill ok">≤ 1.0%</span></td></tr>
+                <tr><td>Determinismo (<code>CSA</code> / <code>EOS</code>, R=10)</td><td><span class="pill accent">≥ 98% / ≥ 95%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <span class="pill accent">Puerta 1.2 · Hipótesis del contexto ciego</span>
+            <h3>¿Cuánto daña no ver el historial en turnos t &gt; 1?</h3>
+            <p>Probamos <strong>60 turnos de seguimiento</strong> con pronombres y referencias implícitas (<code>CANARD</code> + <code>MultiChallenge</code> + corpus privado), enviando al mismo agente destino con historial completo tres variantes:</p>
+            <ul>
+              <li><strong>1. <code>Direct-Raw</code>:</strong> historial + dictado bruto tal cual.</li>
+              <li><strong>2. <code>Blind-Struct-Guarded</code>:</strong> estructurador ciego al historial, pero obligado a conservar literales los pronombres deícticos («eso», «el de antes»).</li>
+              <li><strong>3. <code>LightCtx-Struct</code>:</strong> estructurador recibe solo el último turno + entidades activas.</li>
+            </ul>
+            <div class="callout warn" style="margin-top:8px;"><strong>Regla de corte:</strong> si el modo ciego cae <code>&gt; 1.0 pp</code> en resolución de referencias (<code>RRA</code>), queda <strong>rechazado</strong> para turnos <code>t &gt; 1</code>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Verificador local de entailment: bespokelabs/Bespoke-MiniCheck-7B (bf16 en 40 GB)</span><span>6 / 10</span></div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-title="7. Puerta 2 y Turno Sonda T=7">
+      <div>
+        <div class="kicker">Puerta 2 · N = 120 encargos + M = 25 sesiones multi-turno</div>
+        <h2>¿Aporta valor real? Calidad, tokens, turnos y contexto acumulado</h2>
+        <p class="lead">Evaluación pareada a doble ciego (<code>AB/BA</code>, calibración humana <strong>κ ≥ 0.80</strong>), tests McNemar/Wilcoxon + Bootstrap BCa y corrección Holm-Bonferroni (<code>α = 0.05</code>).</p>
+      </div>
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg viewBox="0 0 1040 185" xmlns="http://www.w3.org/2000/svg">
+            <text x="16" y="24" fill="#a78bfa" font-family="monospace" font-size="12">EXPERIMENTO CAUSAL DE LIMPIEZA DEL CONTEXTO ACUMULADO (H2.4)</text>
+            <rect x="16" y="42" width="600" height="48" rx="10" fill="#2a161c" stroke="#f87171"/>
+            <text x="34" y="71" fill="#fca5a5" font-size="13.5" font-weight="600">Rama sucia (Raw-History): Turnos 1 → 6 en dictado bruto largo y rectificado</text>
+
+            <rect x="16" y="106" width="600" height="48" rx="10" fill="#132a24" stroke="#34d399"/>
+            <text x="34" y="135" fill="#6ee7b7" font-size="13.5" font-weight="600">Rama limpia (Struct-History): mismos Turnos 1 → 6 estructurados (ganador P1)</text>
+
+            <line x1="616" y1="66" x2="672" y2="96" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="616" y1="130" x2="672" y2="100" stroke="#94a3b8" stroke-width="2"/>
+
+            <rect x="676" y="46" width="348" height="106" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="850" y="76" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11.5">CONTROL EXACTO · TURNO SONDA T = 7</text>
+            <text x="850" y="102" text-anchor="middle" fill="#eef2ff" font-size="15" font-weight="700">Mismo prompt limpio letra por letra</text>
+            <text x="850" y="124" text-anchor="middle" fill="#94a3b8" font-size="12">Mide DRFR@T7 · reasoning_tokens@T7</text>
+            <text x="850" y="141" text-anchor="middle" fill="#94a3b8" font-size="12">y contradicciones heredadas de T1..T6</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Criterio GO (al menos 1 con <code>p_adj &lt; 0.05</code>)</h3>
+            <ul>
+              <li><strong>+4.0 pp</strong> en <code>DRFR</code> / PassRate (<code>IFEval</code> + tests), <em>o</em></li>
+              <li><strong>−15%</strong> en tokens <strong>netos</strong> (descontando estructurador e incluyendo <code>reasoning_tokens</code>), <em>o</em></li>
+              <li><strong>−20%</strong> en turnos/aclaraciones (<code>CTR/TTR</code>) o <strong>+5.0 pp</strong> en <code>DRFR@T7</code>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Regla de no-daño</h3>
+            <p>Ninguna métrica primaria puede empeorar más de <strong>0.5 pp</strong>. Si un candidato ahorra tokens pero pierde exactitud, queda descartado.</p>
+          </div>
+          <div class="card">
+            <h3>Transferencia Local ↔ Frontera</h3>
+            <p>Repetimos sobre tier medio/grande abierto (<code>Qwen3.5-9B</code>, <code>Gemma-4-26B-A4B</code>, <code>Qwen4-35B-A3B</code>) y tier frontera/reasoning para comprobar <em>Inverse Scaling</em> (<code>H2.5</code>).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Si ningún criterio alcanza significación estadística → conclusión científica: enviar en bruto</span><span>7 / 10</span></div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-title="8. Modelos y Datasets en 40 GB">
+      <div>
+        <div class="kicker">Catálogo verificado en Hugging Face · 01/01/2027</div>
+        <h2>Arsenal listo para la GPU de 40 GB VRAM</h2>
+        <p class="lead">40 GB permiten evaluar 1.7B–14B en <strong><code>bf16</code> puro sin ruido de cuantización</strong>, ejecutar <code>Bespoke-MiniCheck-7B</code> en <code>bf16</code> y correr MoEs de 26B–35B en <code>FP8/QAT-4bit</code> con <code>vLLM + XGrammar</code>.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill accent">Especializados (P1)</span>
+            <ul>
+              <li><code>Muesli-HQ/qwen35-2b-muesli-cleanup-v15-bf16</code> (ES/EN completo)</li>
+              <li><code>Muesli-HQ/qwen35-2b-muesli-cleanup-v16-mlx-8bit</code> (ablación poda EN)</li>
+              <li><code>Muesli-HQ/lfm3-1.7b-muesli-cleanup-v15-bf16</code></li>
+              <li><code>Glimpse-Dictation/Glimpse-C1-2B</code></li>
+              <li><code>addyo07/disfluency-cleanup-en</code> (<code>A1</code>)</li>
+              <li><code>bespokelabs/Bespoke-MiniCheck-7B</code> (verificador <code>HIR</code>)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill ok">Abiertos recientes (bf16 &amp; MoE)</span>
+            <ul>
+              <li><strong>1.7B–4B (bf16):</strong> <code>LFM3-1.7B</code>, <code>Qwen3.5-2B/4B</code>, <code>Gemma-4-E2B/E4B-it</code>, <code>SmolLM3-3B</code>, <code>Ministral-3-3B</code>, <code>Phi-4-mini</code></li>
+              <li><strong>8B–14B (bf16):</strong> <code>Qwen3.5-9B</code>, <code>Ministral-3-8B</code>, <code>Gemma-4-12B-it</code></li>
+              <li><strong>26B–35B MoE (FP8/QAT-4bit):</strong> <code>Gemma-4-26B-A4B-it</code> (4B act.), <code>Qwen3.6-35B-A3B</code> y <code>Qwen4-35B-A3B</code> (3B act.), <code>Qwen3.6-27B</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill warn">Datasets públicos (10)</span>
+            <ul>
+              <li><code>dictation-disfluency-english</code> (incluye <code>CODR</code>)</li>
+              <li><code>disfl_qa</code> (autorrectificaciones / <code>RIL</code>)</li>
+              <li><code>basis-conversations-1500</code> (ES <code>es-ES</code>, token HF)</li>
+              <li><code>VocalBench-DF</code> &amp; <code>DisfluencySpeech</code></li>
+              <li><code>IFEval</code> &amp; <code>multi-ifeval</code> (ES/EN verificable)</li>
+              <li><code>MultiChallenge</code> (<code>T=7</code>) &amp; <code>canard</code> (deixis)</li>
+              <li><em>+ corpus privado solo en <code>data/private/</code></em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout ok"><strong>Coste de cuota API cero:</strong> toda la Puerta 1 y la parte local/abierta de Puerta 2 corren en la GPU cloud de 40 GB sin consumir cuota ni ocupar la estación externa de 32 GB.</div>
+      </div>
+      <div class="slide-foot"><span>Listas completas con licencias y VRAM estimada en registry/models_candidates.csv</span><span>8 / 10</span></div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-title="9. Memoria y Blindaje Público">
+      <div>
+        <div class="kicker">Calidad de portfolio · Seguridad de 4 capas</div>
+        <h2>Anti-amnesia entre sesiones y validación anti-fugas</h2>
+        <p class="lead">El repositorio es público como portfolio científico reproducible: guarda todo el rigor, pero garantiza técnicamente que <strong>ninguna transcripción ni nombre de proyecto externo</strong> se filtre jamás.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill accent">Memoria persistente</span>
+            <h3>Nada vive solo en el chat</h3>
+            <ul>
+              <li><code>AGENTS.md</code> &amp; <code>CLAUDE.md</code>: reglas permanentes y ritual de inicio/cierre.</li>
+              <li><code>MEMORY.md</code>: estado vivo de puertas, bloqueos y siguiente acción exacta.</li>
+              <li><code>registry/*.csv</code>: 5 tablas vivas (hipótesis, modelos, datasets, corridas y hallazgos/fallos).</li>
+              <li><code>docs/decisions/ADR-*.md</code>: cada decisión metodológica versionada.</li>
+              <li><code>.agents/agents/</code>: 4 roles (<code>sota-scout</code>, <code>protocol-auditor</code>, <code>blind-judge</code>, <code>lab-chronicler</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill ok">4 capas automáticas anti-fugas</span>
+            <h3>Cómo verificamos que el repo es aséptico</h3>
+            <ul>
+              <li><strong>Capa 1 · <code>.gitignore</code>:</strong> excluye <code>.local/</code>, <code>data/private/</code>, audios y <code>.jsonl</code> privados.</li>
+              <li><strong>Capa 2 · <code>scripts/aseptic_audit.py</code>:</strong> compara tokens contra <strong>hashes SHA-256 irreversibles</strong> (sin escribir términos protegidos en el código público), bloquea rutas absolutas, URLs privadas de Colab/Drive, emails personales y tokens API, y valida los CSVs.</li>
+              <li><strong>Capa 3 · Hooks Git:</strong> <code>pre-commit</code> audita lo staged; <code>pre-push</code> audita toda la historia.</li>
+              <li><strong>Capa 4 · GitHub Actions CI:</strong> re-audita <code>--all-history</code> en cada push y PR.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout"><strong>Higiene adicional aplicada:</strong> antes de abrir el repositorio a público se reescribió la historia Git desde un commit raíz huérfano con email <code>noreply</code>, eliminando cualquier rastro previo.</div>
+      </div>
+      <div class="slide-foot"><span>Ver política completa en SECURITY_AND_PRIVACY.md</span><span>9 / 10</span></div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide" data-title="10. Cómo Empezamos">
+      <div>
+        <div class="kicker">Próximos pasos inmediatos · Checklist de arranque</div>
+        <h2>Cómo empezamos hoy mismo</h2>
+        <p class="lead">Todo el diseño, los registros y el blindaje están listos. Solo hacen falta 3 pasos cortos para arrancar Puerta 1 en la GPU de 40 GB.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat accent">01</div>
+            <h3>Confirmar protocolo + keep-alive</h3>
+            <p>Dar luz verde a los umbrales de Puerta 1 y 2 (o indicar ajustes) y dejar corriendo la celda Python de latido GPU en tu pestaña de Colab para conservar los 40 GB VRAM.</p>
+          </div>
+          <div class="card">
+            <div class="stat ok">02</div>
+            <h3>Corpus real ya listo (N = 411)</h3>
+            <p>Ya está aislado localmente fuera de Git (<code>52.6%</code> &lt;30 palabras, <code>21.7%</code> con autorrectificación, <code>24.6%</code> con deixis). Solo se publicarán métricas agregadas e IDs opacos.</p>
+          </div>
+          <div class="card">
+            <div class="stat warn">03</div>
+            <h3>Lanzar Puerta 1 en bf16</h3>
+            <p>Implementar el segmentador <code>[S1..Sn]</code> + esquema JSON CFG + guardrails Python y ejecutar smoke test (<code>Muesli v15 vs v16</code>, <code>Qwen3.5-4B/9B</code>, <code>MiniCheck-7B</code>) en la GPU de 40 GB.</p>
+          </div>
+        </div>
+        <div class="callout ok"><strong>Entrega posterior:</strong> cada corrida alimentará <code>registry/experiments_log.csv</code> y <code>registry/failures_and_findings.csv</code> (éxitos, nulos y fallos por igual) con gráficas agregadas sin exponer jamás textos privados.</div>
+      </div>
+      <div class="slide-foot"><span>Voice Prompt Structuring Lab · Listo para ejecutar Puerta 1 tras aprobación</span><span>10 / 10</span></div>
+    </section>
+  </main>
+
+  <footer class="nav">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="prevBtn">← Anterior</button>
+      <button id="nextBtn" class="primary">Siguiente →</button>
+    </div>
+    <span class="badge" id="counter">1 / 10</span>
+    <span style="font-size:12px;color:var(--muted);">Atajos: ← → mover · O vista completa · T tema</span>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('section.slide'));
+      const jumpSelect = document.getElementById('jumpSelect');
+      const progressBar = document.getElementById('progressBar');
+      const counter = document.getElementById('counter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const toggleOverview = document.getElementById('toggleOverview');
+      const toggleTheme = document.getElementById('toggleTheme');
+      const downloadBtn = document.getElementById('downloadBtn');
+      let current = 0;
+
+      slides.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = s.dataset.title || `Diapositiva ${idx + 1}`;
+        jumpSelect.appendChild(opt);
+      });
+
+      function show(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        jumpSelect.value = String(current);
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      prevBtn.addEventListener('click', () => show(current - 1));
+      nextBtn.addEventListener('click', () => show(current + 1));
+      jumpSelect.addEventListener('change', (e) => {
+        document.body.classList.remove('overview-mode');
+        show(Number(e.target.value));
+      });
+      toggleOverview.addEventListener('click', () => {
+        const active = document.body.classList.toggle('overview-mode');
+        toggleOverview.textContent = active ? 'Modo diapositivas' : 'Vista completa / PDF';
+      });
+      toggleTheme.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      });
+      downloadBtn.addEventListener('click', () => {
+        const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'voice-prompt-structuring-lab-fase-0.html';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target && e.target.tagName) || '')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); show(current + 1); }
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); show(current - 1); }
+        } else if (e.key.toLowerCase() === 'o') {
+          toggleOverview.click();
+        } else if (e.key.toLowerCase() === 't') {
+          toggleTheme.click();
+        }
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

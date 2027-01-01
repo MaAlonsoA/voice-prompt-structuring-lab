@@ -1,0 +1,37 @@
+# Contexto privado local (EXCLUIDO DE GIT — nunca subir al repositorio público)
+.local/
+.privacy-denylist.local
+data/private/
+data/raw_private/
+data/local/
+*transcrip*
+*dictado*.jsonl
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.opus
+
+# Secretos y entorno
+.env
+.env.*
+*.pem
+*.key
+
+# Entornos y artefactos temporales Python / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

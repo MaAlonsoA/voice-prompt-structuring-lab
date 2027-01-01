@@ -1,0 +1,39 @@
+# MEMORY.md — Estado vivo del proyecto
+
+> **Última actualización:** `2027-01-01`
+> **Fase actual:** **Fase 0 COMPLETADA — Repositorio sanitizado como portfolio público con auditoría automática anti-fugas; esperando aprobación del protocolo antes de iniciar Puerta 1.**
+
+## 1. Estado de las puertas
+| Fase / Puerta | Estado | Criterio / Nota |
+|---|---|---|
+| **Fase 0** (Investigación SOTA en vivo + Protocolo + Memoria + Blindaje Público) | `DONE` | Completada el `2027-01-01`. Presentación HTML descargable disponible en `docs/presentacion-fase-0.html`. |
+| **Puerta 1** (Fidelidad, Contexto Ciego, Determinismo) | `PENDING_APPROVAL` | Corpus privado (`N = 411`) disponible localmente fuera de Git; solo falta aprobación del protocolo para iniciar código. |
+| **Puerta 2** (Impacto real, Ahorro tokens/turnos, Contexto acumulado, Local↔Frontera) | `BLOCKED_BY_GATE_1` | Solo se ejecuta con candidatos que superen TODOS los umbrales Go/No-Go de Puerta 1. |
+| **Fase Posterior** (Latencia y Despliegue en producción) | `DEFERRED` | No restringir latencia hasta demostrar valor real en Puerta 2. |
+
+## 2. Recursos e infraestructura registrada
+- **Repositorio GitHub (público, aséptico):** `https://github.com/MaAlonsoA/voice-prompt-structuring-lab`
+- **Nodo primario de experimentación (`Cloud_GPU_40GB`):** GPU en la nube de **40 GB VRAM** (clase A100-40GB). Puntero privado de sesión almacenado únicamente en `.local/CONTEXT_PRIVATE.md` (ignorado por Git).
+  - Capacidad prevista para Puerta 1/2: 1.7B–14B en `bf16` puro sin ruido de cuantización; `bespokelabs/Bespoke-MiniCheck-7B` en `bf16` (~15 GB VRAM); MoEs/grandes `Qwen4-35B-A3B-FP8`, `Qwen3.6-35B-A3B-FP8`, `Qwen3.6-27B-FP8`, `google/gemma-4-26B-A4B-it` y `google/gemma-4-31B-it` en `FP8`/`QAT-4bit` con `vLLM` + `XGrammar`/`Outlines`.
+- **Nodo local (`Local_Apple_Silicon_16GB`):** Apple M4, 16 GB RAM unificada (Git, auditoría aséptica, validaciones deterministas Python, smoke tests ligeros MLX).
+- **Nodo reserva (`External_GPU_32GB`):** estación dedicada externa reservada para otras cargas de producción; no utilizada en este estudio salvo respaldo excepcional.
+
+## 3. Decisiones cerradas (`ADR-001`)
+1. Arranque *clean-room* desde cero sin leer ni reutilizar prototipos locales previos externos al repositorio.
+2. Evaluación objetiva basada en grafo de **Unidades Atómicas de Intención (`UAI`)**, métrica **DRFR**, verificación de entailment (`Bespoke-MiniCheck-7B`), pruebas deterministas programáticas y evaluación pareada a doble ciego **AB/BA** (calibración humana $\kappa \ge 0.80$).
+3. Arquitectura candidata principal de máximo determinismo (`A3_CLAUSE_JSON_DETERMINISTIC`): segmentación determinista `[S1..Sn]` + extracción con Constrained Decoding (`CFG` / `JSON Schema`, `temp=0.0`) + guardrails de cobertura, literales (`LIEC`) y preservación deíctica + ensamblador Python con fallback seguro a `A0_RAW`.
+4. Blindaje de privacidad en 4 capas para publicación abierta (`SECURITY_AND_PRIVACY.md`): `.gitignore` + `scripts/aseptic_audit.py` (hashes SHA-256 Zero-Knowledge + regex + validación CSV) + hooks `pre-commit`/`pre-push` + plantilla CI (`ci/aseptic-audit.yml`, pendiente de mover a `.github/workflows/` con scope `workflow`).
+
+## 4. Hallazgos críticos heredados de Fase 0 (evitan errores antes de programar)
+- **`FND-001` (`arXiv:2509.20321`):** Modelos generativos y de razonamiento sufren *over-deletion* sistemático al limpiar habla y pierden estabilidad en transcripciones largas sin segmentación previa $\to$ obliga a incluir control `CODR` y segmentación `[S1..Sn]`.
+- **`FND-002` (`ModernBERT-disfluency`):** Clasificadores ligeros de tokens aciertan en muletillas (`FP F1 = 0.994`), pero colapsan en autorrectificaciones (`RV F1 = 0.315`) $\to$ no bastan por sí solos para resolver cambios de intención.
+- **`FND-003` (`Muesli v16` vs `v15`):** `Muesli-HQ/qwen35-2b-muesli-cleanup-v16-mlx-8bit` poda el vocabulario de Qwen3.5 de `248,320 -> 65,536` tokens en inglés (con byte-fallback UTF-8). Obliga a comparar `v15` (multilingüe completo) frente a `v16` en español/spanglish para no confundir poda de vocabulario con fallo del enfoque.
+- **`FND-004` (`PRIVATE-SPOKEN-CORPUS`, `N = 411`):** El corpus hablado real está disponible localmente fuera de Git (mediana `28` palabras, media `38.2`, p90 `81`, máx `223`; `52.6% <30` palabras, `36.5%` `30–79`, `10.9%` `80–223`). **`21.7%` (89/411)** incluyen marcadores explícitos de autorrectificación y **`24.6%` (101/411)** incluyen anclas deícticas al contexto previo, confirmando la criticidad de Puerta 1.2 (Contexto Ciego) y de un *passthrough* limpio para dictados cortos.
+
+## 5. Bloqueos e inputs pendientes antes de código experimental
+1. **Aprobación del protocolo y umbrales Go/No-Go:** revisar `docs/presentacion-fase-0.html` o `docs/fase-0-protocolo-laboratorio.md` y confirmar el «adelante».
+
+## 6. Próxima acción exacta tras aprobación
+1. Congelar los splits de datasets públicos en `Cloud_GPU_40GB` y muestrear de forma estratificada `PRIVATE-SPOKEN-CORPUS` (`N = 411`, montado fuera de Git).
+2. Implementar el esquema JSON `UAI`, el segmentador determinista `[S1..Sn]`, el ensamblador Python con guardrails/fallback y smoke test en `bf16`.
+3. Ejecutar **Puerta 1** en `Cloud_GPU_40GB` (`bf16` puro + `Bespoke-MiniCheck-7B`) comenzando por `H1.1`, `H1.3`, `H1.4` y `H1.2` (contexto ciego).
