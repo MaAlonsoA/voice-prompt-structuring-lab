@@ -14,7 +14,7 @@ Para eliminar juicios subjetivos ("parece mejor"), todo dictado $X$ del banco de
 {
   "uai_id": "U03",
   "source_char_span": [142, 219],
-  "type": "GOAL | HARD_CONSTRAINT | PROHIBITION_PERMISSION | ENTITY_LITERAL | NUANCE_PREFERENCE | CONTEXT_ANCHOR",
+  "type": "GOAL | SUBTASK | HARD_CONSTRAINT | PROHIBITION_PERMISSION | IDEA | HYPOTHESIS | ARGUMENT_EVIDENCE | OPEN_QUESTION | ENTITY_LITERAL | NUANCE_PREFERENCE | CONTEXT_ANCHOR",
   "polarity": "AFFIRMATIVE | NEGATIVE",
   "authority_level": "READ_ONLY | ASK_FIRST | AUTO_EXECUTE | UNSPECIFIED",
   "final_state": "ACTIVE | SUPERSEDED",
@@ -45,17 +45,27 @@ Para eliminar juicios subjetivos ("parece mejor"), todo dictado $X$ del banco de
    - `source_ids: [int, ...]`
    - `status: "ACTIVE" | "SUPERSEDED" | "FILLER"`
    - `superseded_by: [int, ...] | null`
-   - `slot: "OBJETIVO" | "CONTEXTO" | "RESTRICCION" | "PROHIBICION_PERMISO" | "DUDA_ABIERTA"`
+   - `slot: "OBJETIVO" | "SUBTAREA" | "CONTEXTO" | "IDEA" | "HIPOTESIS" | "ARGUMENTO_EVIDENCIA" | "RESTRICCION" | "PROHIBICION_PERMISO" | "DUDA_ABIERTA"`
+   - `links: [{rel: "supports" | "depends_on", target_id: int}]`
+   - `speech_act_global: "TASK_EXECUTION" | "ANALYTICAL_IDEATION" | "FOLLOWUP_EDIT" | "MIXED"`
    - `order_key: int`
    - `deictic_anchors: [str, ...]`
    - `clean_clause: str`
-3. **Guardrails programáticos en Python + Ensamblador determinista:**
+3. **Guardrails programáticos en Python + Compilador Determinista Multi-Formato (`ADR-002`):**
    - **Invariante de Cobertura Total:** $\bigcup \text{source\_ids} = \{S_1, \dots, S_n\}$ (prohibido dejar una cláusula huérfana).
    - **Invariante de Conservación Exacta de Literales y Negaciones (`LIEC`):** todo path, identificador (`snake_case`, `camelCase`, flags CLI), número y marcador de prohibición/permiso (`no`, `nunca`, `solo lectura`, `pregúntame antes`, `sin`) presente en cláusulas `ACTIVE` debe persistir en el ensamblado; si falla, **reparación determinista o fallback inmediato a `A0_RAW`** (*primum non nocere*).
    - **Invariante de Preservación Deíctica:** todo `CONTEXT_ANCHOR` (*"eso"*, *"el archivo anterior"*, *"como antes"*) se conserva literal sin inventar referentes.
-   - **Invariante de Passthrough Limpio:** si no existen cláusulas `SUPERSEDED`/`FILLER` ni desorden relevante, pasa sin reescritura innecesaria.
+   - **Invariante de Passthrough Limpio:** si no existen cláusulas `SUPERSEDED`/`FILLER` ni desorden relevante (especialmente en dictados cortos `<30` palabras), pasa sin reescritura innecesaria.
 
-*(Se evaluará además como ablación controlada el formato de ensamblado: Markdown estructurado con cabeceras por `slot` vs prosa ordenada limpia, dada la sensibilidad reportada en `arXiv:2411.10541`.)*
+### Compilador Determinista de Formatos (`F1`–`F4`, `ADR-002`)
+A partir **exactamente del mismo IR JSON validado en Puerta 1** (sin volver a llamar a un LLM), código Python determinista compila 4 representaciones para aislar causalmente en Puerta 2 cuánto aporta **reconstruir en formato óptimo** frente a **solo reordenar el texto** (`arXiv:2411.10541`):
+
+| ID formato | Representación generada | Propósito experimental |
+|---|---|---|
+| `F1_CLEAN_PROSE` | Prosa limpia y reordenada sin cabeceras ni etiquetas | Control que aísla *solo reordenar* frente a reconstruir |
+| `F2_TYPED_MARKDOWN` | Bloques adaptativos numerados (`Idea 1..k`, `Hipótesis 1..k`, `Argumento / Evidencia`, `Objetivo`, `Subtareas`, `Restricciones / Prohibiciones`, `Preguntas abiertas`), omitiendo secciones vacías | Formato legible para humanos y chats estándar |
+| `F3_XML_SEMANTIC` | Etiquetas semánticas explícitas (`<goal>`, `<idea id="I1">`, `<hypothesis id="H1">`, `<argument for="H1">`, `<constraint>`, `<prohibition>`) | Formato óptimo para agentes y modelos frontera |
+| `F4_COMPACT_SPEC` | Ficha ultracompacta (`[OBJ]`, `[IDEA-1]`, `[HIP-1]`, `[ARG-1->H1]`, `[RESTR]`, `[NO]`) | Minimiza tokens de entrada preservando jerarquía explícita |
 
 ---
 
@@ -133,6 +143,8 @@ Solo participan los candidatos que hayan superado Puerta 1, comparados en diseñ
      - *Tier Local/Medio (`Cloud_GPU_40GB`):* `Qwen/Qwen3.5-9B` (`bf16`) y `google/gemma-4-26B-A4B-it` (`QAT-int4` / `FP8`).
      - *Tier Grande/MoE abierto (`Cloud_GPU_40GB`):* `Qwen/Qwen4-35B-A3B-FP8` o `Qwen/Qwen3.6-27B-FP8` (según margen VRAM/KV-cache).
      - *Tier Frontera / Reasoning (muestra controlada vía API o modelo reasoning):* para contrastar empíricamente la hipótesis de *Inverse Scaling* (`arXiv:2505.08303`).
+6. **Reconstrucción en formato óptimo vs simple reordenación (`H2.6`, `ADR-002`):**
+   - Comparar de forma pareada **`F2_TYPED_MARKDOWN`, `F3_XML_SEMANTIC` y `F4_COMPACT_SPEC` frente a `F1_CLEAN_PROSE`** (todos compilados desde el **mismo** IR JSON validado en Puerta 1) y frente a `A0_RAW`, reportando el formato ganador por tier de modelo (local vs frontera) y por `speech_act_global`.
 
 ### 4.2 Análisis estadístico y umbrales Go/No-Go de Puerta 2
 - **Tests pareados:** McNemar exacto (métricas binarias), Wilcoxon signed-rank + IC 95% bootstrap BCa (10.000 iteraciones) para continuas/tokens.

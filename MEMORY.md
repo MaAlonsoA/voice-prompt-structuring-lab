@@ -18,10 +18,10 @@
 - **Nodo local (`Local_Apple_Silicon_16GB`):** Apple M4, 16 GB RAM unificada (Git, auditoría aséptica, validaciones deterministas Python, smoke tests ligeros MLX).
 - **Nodo reserva (`External_GPU_32GB`):** estación dedicada externa reservada para otras cargas de producción; no utilizada en este estudio salvo respaldo excepcional.
 
-## 3. Decisiones cerradas (`ADR-001`)
+## 3. Decisiones cerradas (`ADR-001` y `ADR-002`)
 1. Arranque *clean-room* desde cero sin leer ni reutilizar prototipos locales previos externos al repositorio.
 2. Evaluación objetiva basada en grafo de **Unidades Atómicas de Intención (`UAI`)**, métrica **DRFR**, verificación de entailment (`Bespoke-MiniCheck-7B`), pruebas deterministas programáticas y evaluación pareada a doble ciego **AB/BA** (calibración humana $\kappa \ge 0.80$).
-3. Arquitectura candidata principal de máximo determinismo (`A3_CLAUSE_JSON_DETERMINISTIC`): segmentación determinista `[S1..Sn]` + extracción con Constrained Decoding (`CFG` / `JSON Schema`, `temp=0.0`) + guardrails de cobertura, literales (`LIEC`) y preservación deíctica + ensamblador Python con fallback seguro a `A0_RAW`.
+3. Arquitectura candidata principal de máximo determinismo (`A3_CLAUSE_JSON_DETERMINISTIC`): segmentación determinista `[S1..Sn]` + extracción con Constrained Decoding (`CFG` / `JSON Schema`, `temp=0.0`) a **IR semántico tipado** (`Objetivo`, `Subtarea`, `Idea`, `Hipótesis`, `Argumento/Evidencia`, `Restricción`, `Prohibición`, `Duda abierta` + enlaces `supports`/`depends_on`) + guardrails + **Compilador Determinista Multi-Formato** (`F1_CLEAN_PROSE`, `F2_TYPED_MARKDOWN`, `F3_XML_SEMANTIC`, `F4_COMPACT_SPEC`, **`ADR-002`**, hipótesis **`H2.6`**). Total: **10 hipótesis pre-registradas (`H1.1`–`H2.6`)**.
 4. Blindaje de privacidad en 4 capas para publicación abierta (`SECURITY_AND_PRIVACY.md`): `.gitignore` + `scripts/aseptic_audit.py` (hashes SHA-256 Zero-Knowledge + regex + validación CSV) + hooks `pre-commit`/`pre-push` + plantilla CI (`ci/aseptic-audit.yml`, pendiente de mover a `.github/workflows/` con scope `workflow`).
 
 ## 4. Hallazgos críticos heredados de Fase 0 (evitan errores antes de programar)
