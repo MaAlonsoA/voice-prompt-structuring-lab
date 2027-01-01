@@ -126,6 +126,8 @@ Tras las respuestas HTTP 503 en cuatro clases de GPU, la versión v2m quedó fij
 
 Se prepararon las formas y los escenarios del [segundo banco](docs/puerta-1-lector-por-objeto.md) antes de ver los resultados del primero. Los controles de redacción utilizan objetos de prueba ajenos a ambos. El [ejecutor de transferencia](src/eval/transfer_runner.py) exige la regresión publicada y favorable y verifica el código congelado. Los 600 textos de partida todavía no se han generado ni puntuado.
 
+[ADR-017](docs/decisions/ADR-017-inventario-pares-contexto.md) fija el recuento de preguntas públicas con dos alternativas en español, con un único autor de pregunta por raíz seleccionada y sin textos idénticos entre ternas. Es un inventario de disponibilidad. El contraste de contextos permanece condicionado a la validez de la medición.
+
 ## 7. Próxima acción
 
 El investigador autorizó seguir con el evaluador y probar las hipótesis en muestras más grandes cuando funcione. Terminar la serie local y cotejar ambos recuentos de [ADR-015](docs/decisions/ADR-015-lectura-por-objeto.md) con una consulta por ficha sobre los 300 casos de desarrollo. Requerir la máscara y el estado completo. Solo si supera todos los mínimos medir la transferencia en 600 situaciones nuevas antes de comparar candidatos. Sigue bloqueada la comparación original con el lector de EXP-P33. Aplicar [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) para dimensionar antes de una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
