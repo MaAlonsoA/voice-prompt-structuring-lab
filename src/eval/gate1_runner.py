@@ -58,7 +58,8 @@ from src.structurer import (
     should_passthrough,
     verify_and_repair_ir,
 )
-from src.structurer.invariants import literal_present, normalize_for_match, prohibition_label_present
+from src.structurer.invariants import literal_present, normalize_for_match
+from src.eval.pilot_guard_metrics import _deterministic_liec_and_per, _deterministic_dcr
 from src.structurer.segmenter import format_clauses_for_prompt
 from src.eval.metrics import bootstrap_ci, exact_mcnemar_pvalue, holm_bonferroni, slot_agreement_f1
 
@@ -1080,33 +1081,6 @@ def _score_minicheck_batch(tok, model, pairs: list[tuple[str, str]], batch_size:
                 probs[valid_indices[start + j]] = (p_yes / denom) if denom > 1e-8 else p_yes
             del inputs, logits, lprobs
     return probs
-
-
-def _deterministic_liec_and_per(raw_text: str, out_text: str) -> tuple[float, int]:
-    inv = extract_invariants(raw_text)
-    if not inv.literals:
-        liec = 1.0
-    else:
-        hits = sum(1 for lit in inv.literals if literal_present(lit, out_text))
-        liec = hits / len(inv.literals)
-    per = 0
-    for cue in inv.prohibition_cues:
-        if cue in ("no_modifiques", "no_subas", "solo_lectura", "preguntame_antes", "prohibido", "nunca_jamas", "do_not"):
-            if not prohibition_label_present(cue, out_text):
-                per = 1
-                break
-    return liec, per
-
-
-def _deterministic_dcr(raw_text: str, out_text: str) -> int:
-    inv = extract_invariants(raw_text)
-    if not inv.deictic_anchors:
-        return 0
-    out_norm = normalize_for_match(out_text)
-    for d in inv.deictic_anchors:
-        if normalize_for_match(d) not in out_norm:
-            return 1
-    return 0
 
 
 def _valid_cached_arm(entry: Any, n_primary: int, n_clean: int, *, check_unclosed_think: bool = False) -> bool:

@@ -56,7 +56,7 @@ La comprobación de H1.3 se inició con Qwen 4 en la revisión `f1e6ab8` sobre 1
 
 Se verificaron los archivos públicos de [Multi-IF](https://huggingface.co/datasets/facebook/Multi-IF), [IFEval](https://huggingface.co/datasets/google/IFEval), [Audio MultiChallenge](https://huggingface.co/datasets/ScaleAI/audiomc) y [RECAP](https://huggingface.co/datasets/megagonlabs/recap) el 2027-01-01. El [inventario reproducible](scripts/count_public_banks.py) cuenta 516 filas españolas de Multi-IF relacionadas con 287 claves de IFEval. Al cruzar las 35 tareas IFEval del piloto se detectaron 18 claves compartidas. Quedan 269 claves candidatas. Ver [inventario de seis fuentes](docs/fuentes-y-tamano-efectivo.md) y [recuentos](registry/public_bank_counts.json). No se han utilizado estas fuentes adicionales para generar nuevas respuestas.
 
-[ADR-006](docs/decisions/ADR-006-pruebas-de-los-indicadores.md) fija comprobaciones unitarias sobre los indicadores de permisos, literales y referencias del piloto. Contrastar las reglas sin alterar las puntuaciones previas.
+[ADR-006](docs/decisions/ADR-006-pruebas-de-los-indicadores.md) fija comprobaciones unitarias sobre los indicadores de permisos, literales y referencias del piloto. Se extrajeron las funciones originales a un módulo sin GPU comprobando que su cuerpo es idéntico al de la revisión del piloto. Queda ejecutar los casos de software y registrar sus límites.
 
 ## 7. Próxima acción
 
