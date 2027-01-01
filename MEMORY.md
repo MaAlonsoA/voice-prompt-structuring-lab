@@ -50,6 +50,8 @@
 
 [ADR-005](docs/decisions/ADR-005-diagnosticos-puerta-1.md) fija la auditoría de identidad del verificador, la prueba de repetibilidad completa y el estrés de puntuación de H1.3 antes de obtener los desgloses. Se conserva el banco del piloto y se mantienen sus umbrales. La autorización se limita a Puerta 1.
 
+Se ha preparado la reproducción de las alarmas en los textos limpios, el bruto y la referencia de los seguimientos. Se registrará cualquier diferencia de recuentos en vez de reemplazar las cifras publicadas.
+
 ## 7. Próxima acción
 
 Completar los diagnósticos de ADR-005. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
