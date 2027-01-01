@@ -189,14 +189,23 @@ def verify_files(root, ver):
     return conf
 
 
+def turn_end(encode, model_eos):
+    # En ambos ficheros de pesos, eos_token_id designa fin de documento.
+    # La ficha y tokenizer_config.json especifican fin de turno para la respuesta.
+    end = encode("<|im_end|>")
+    start = encode("<|im_start|>")
+    if (len(start) != 1 or len(end) != 1 or encode("<|endoftext|>") != [model_eos]
+            or len({start[0], end[0], model_eos}) != 3):
+        raise ValueError("Tokens de plantilla incompatibles")
+    return end[0]
+
+
 def tokenize(root, version, rows):
     from tokenizers import Tokenizer
     conf = verify_files(root, version)
     tok = Tokenizer.from_file(str(root/"tokenizer.json"))
     encode = lambda s: tok.encode(s, add_special_tokens=False).ids
-    eos = conf["eos_token_id"]
-    if encode("<|im_end|>") != [eos] or len(encode("<|im_start|>")) != 1:
-        raise ValueError("Tokens de plantilla incompatibles")
+    eos = turn_end(encode, conf["eos_token_id"])
     n_tokens, prompts = [], []
     for row in rows:
         prompt = build_muesli_v15_prompt(row.text)

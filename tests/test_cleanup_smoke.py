@@ -2,10 +2,20 @@
 from collections import Counter
 import unittest
 
-from src.eval.cleanup_smoke import VERSIONS, cases, schedule, digits, measure, aggregate
+from src.eval.cleanup_smoke import VERSIONS, cases, schedule, digits, measure, aggregate, turn_end
 
 
 class CleanupSmokeTests(unittest.TestCase):
+    def test_end_of_turn_is_distinct_from_end_of_document(self):
+        for doc, start, end in [(248044,248045,248046),(65503,65504,65505)]:
+            ids = {"<|im_start|>":[start],"<|im_end|>":[end],"<|endoftext|>":[doc]}
+            self.assertEqual(turn_end(ids.get, doc), end)
+            with self.assertRaises(ValueError):
+                turn_end(ids.get, end)
+            ids["<|im_end|>"] = [end,doc]
+            with self.assertRaises(ValueError):
+                turn_end(ids.get, doc)
+
     def test_numeric_boundaries(self):
         self.assertEqual(digits("7, 17 y 32."), (7,17,32))
         self.assertEqual(digits("17.5, 1,2 y X32."), ())

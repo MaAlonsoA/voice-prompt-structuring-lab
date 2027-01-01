@@ -62,7 +62,7 @@ En EXP-P27 no se observaron discrepancias de límites en los literales aceptados
 
 El bloque de puntuación de reescritura libre con Qwen 4 tiene 82/96 controles inestables en palabras y cero cambios atribuibles bajo la definición estricta. La inestabilidad limita la interpretación de ese cero. El [cruce de concurrencia](src/eval/concurrency_replay.py) está implementado para una misma instancia del motor. El nodo en la nube consume unidades de cómputo mientras está activo, aunque no use API de inferencia. Ejecutar los trabajos por separado.
 
-[ADR-009](docs/decisions/ADR-009-muesli-es-en.md) especifica la prueba local pendiente de compatibilidad MLX v15/v16 prevista en el protocolo. Se han verificado las huellas de los pesos de ambas versiones. El programa usa una plantilla numérica con rectificaciones y menciones anteriores en español e inglés. Mantener el ejercicio separado de la confirmación.
+[ADR-009](docs/decisions/ADR-009-muesli-es-en.md) especifica la prueba local pendiente de compatibilidad MLX v15/v16 prevista en el protocolo. Se han verificado las huellas de los pesos de ambas versiones. El programa usa una plantilla numérica con rectificaciones y menciones anteriores en español e inglés. EXP-P28 se detuvo antes de generar. Se corrigió la comprobación previa para distinguir fin de turno y fin de documento según la ficha. Mantener el ejercicio separado de la confirmación.
 
 ## 7. Próxima acción
 
