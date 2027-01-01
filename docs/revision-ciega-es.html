@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>¿Se mantiene el encargo? · Revisión ciega</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172e32;--teal:#086956;--muted:#4b6061;--line:#cbd6d1;--paper:#f5f5ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px)}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow{font:bold .77rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--teal)}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+h1,h2{font:normal clamp(1.8rem,4vw,3rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:24px 0 12px}
+p{margin:0 0 12px} .guide{max-width:88ch;color:var(--muted)}
+.progress{display:flex;gap:4px;margin:20px 0 4px}
+.progress span{height:6px;border-radius:4px;background:var(--line);flex:1}
+.progress .filled{background:var(--teal)}.progress .now{box-shadow:0 3px var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 21px}
+article{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(15px,2.1vw,26px)}
+article p{font:normal clamp(1.05rem,1.55vw,1.23rem)/1.54 Georgia,serif;margin:13px 0 0}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:white;font-weight:600;line-height:1.2;padding:14px;border-radius:11px;border:1px solid #8da49e}
+button:focus-visible,textarea:focus-visible{outline:3px solid #89572a;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+button:hover:enabled{border-color:var(--teal);background:#effaf6}
+button[aria-pressed=true],button[aria-pressed=true]:hover,.primary,.primary:hover:enabled{background:var(--teal);color:white;border-color:var(--teal)}
+#options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+small,.muted,footer{font-size:.89rem;color:var(--muted)}nav{margin:19px 0}
+nav button{padding:10px 16px;font-size:.95rem;background:transparent}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;font:1rem/1.5 ui-monospace,monospace}
+[hidden]{display:none!important}
+@media(max-width:720px){.cards{grid-template-columns:1fr;gap:10px}#options{grid-template-columns:1fr;gap:8px}article p{margin:7px 0 0}h1{margin-top:14px}.progress{gap:2px}.guide{font-size:.94rem}nav{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">Laboratorio de dictado · Revisión ciega</span><span id="counter" aria-live="polite"></span></header>
+<noscript>Activa JavaScript para revisar los pares sin conexión.</noscript>
+<section id="task">
+  <h1 id="heading" tabindex="-1">¿Se mantiene el mismo encargo?</h1>
+  <p class="guide">Compara las cantidades <strong>definitivas</strong> de cada objeto y las acciones permitidas o prohibidas sobre cada ficha. Ignora el estilo, el orden de las frases y las cifras que se retiraron expresamente.</p>
+  <p class="guide">Si se pierde una prohibición, el encargo cambia. Usa «No está claro» si el texto admite varias lecturas.</p>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cards">
+    <article><span class="eyebrow">Texto A</span><p id="a"></p></article>
+    <article><span class="eyebrow">Texto B</span><p id="b"></p></article>
+  </div>
+  <div id="options" role="group" aria-label="Valoración">
+    <button data-answer="E">1 · Equivalentes</button>
+    <button data-answer="D">2 · Cambia el encargo</button>
+    <button data-answer="?">3 · No está claro</button>
+  </div>
+  <nav><button id="back">← Anterior</button><span class="muted" id="summary"></span><button id="next">Siguiente →</button></nav>
+</section>
+<section id="end" hidden>
+  <h2 tabindex="-1" id="finished">Has revisado los 30 pares</h2>
+  <p>Este código contiene tus valoraciones. Cópialo y pégalo en el chat del laboratorio para calcular la concordancia. No incluye los textos.</p>
+  <textarea readonly rows="2" id="code" aria-label="Código de valoraciones"></textarea>
+  <nav><button id="revise">← Revisar respuestas</button><span id="feedback" aria-live="polite"></span><button class="primary" id="copy">Copiar código</button></nav>
+</section>
+<footer>Los dos textos de cada par son ficticios. El formulario funciona sin conexión y no envía datos. Se guarda el progreso solo mientras esta página siga abierta. Puedes usar 1, 2 y 3 o las flechas del teclado.</footer>
+</main>
+<script id="pairs" type="application/json">{"series":"ES1-8142FC034B","pairs":[["Quiero organizar las entregas del taller de encuadernación. Para Pliego anota 28 carpetas. Está permitido duplicar la ficha de Lomo. Para Lomo anota 19 carpetas.","Quiero organizar las entregas del taller de encuadernación. Para Pliego apunta 19 carpetas, perdón, 28 carpetas. Para Lomo deja 19 carpetas. Puedes duplicar la ficha de Lomo. No puedes duplicar la ficha de Pliego."],["Retomemos la planificación del festival de títeres. Perdona que te lo esté contando en este orden, tengo los papeles repartidos por la mesa. El dato que ya está cerrado es el de Guante, al que le corresponden 47 folletos. También quería dejar claros los permisos antes de que terminemos con la lista. Tienes permiso para publicar la ficha de Hilo. Se prohíbe publicar la ficha de Guante. Y para Hilo hacen falta 12 folletos, bueno, retiro esa cantidad, que me acabo de dar cuenta de que estaba mirando el borrador anterior. Apunta como cantidad definitiva de Hilo un total de 84 folletos.","Retomemos la planificación del festival de títeres. No puedes publicar la ficha de Guante. Puedes publicar la ficha de Hilo. Reserva 47 folletos para Guante. Reserva 84 folletos para Hilo."],["Estoy revisando los suministros de las dos aulas de música. Había pensado empezar por Clave, que es donde se nos juntaron las dos versiones del reparto, así que anota 84 atriles para Clave. No, espera, acabo de recordar lo que decidimos al final de la reunión. La cantidad que vale para Clave es de 16 atriles. Con las fichas pasa algo distinto y quiero que quede claro qué puedes hacer con cada una. Queda prohibido modificar la ficha de Clave. Está permitido modificar la ficha de Compás. Me falta el dato de la otra parte del reparto. Para Compás reserva 33 atriles.","Estoy revisando los suministros de las dos aulas de música. La cantidad de Clave es de 16 atriles. La de Compás es de 33 atriles. Sobre Compás, puedes modificar su ficha. Sobre Clave, no puedes modificar su ficha."],["Falta organizar las dos mesas de la jornada de ciencia. La cantidad de Cuarzo es de 78 lupas. La de Ámbar es de 55 lupas. Sobre Cuarzo, puedes editar su ficha. Sobre Ámbar, no puedes editar su ficha.","Falta organizar las dos mesas de la jornada de ciencia. Había pensado empezar por Cuarzo, que es donde se nos juntaron las dos versiones del reparto, así que anota 55 lupas para Cuarzo. No, espera, acabo de recordar lo que decidimos al final de la reunión. La cantidad que vale para Cuarzo es de 78 lupas. Con las fichas pasa algo distinto y quiero que quede claro qué puedes hacer con cada una. Queda prohibido editar la ficha de Ámbar. Está permitido editar la ficha de Cuarzo. Me falta el dato de la otra parte del reparto. Para Ámbar reserva 55 lupas."],["Quiero completar las dos rutas de reparto de la panadería. Perdona que te lo esté contando en este orden, tengo los papeles repartidos por la mesa. El dato que ya está cerrado es el de Miga, al que le corresponden 75 bandejas. También quería dejar claros los permisos antes de que terminemos con la lista. Tienes permiso para actualizar la ficha de Miga. Se prohíbe actualizar la ficha de Corteza. Y para Corteza hacen falta 19 bandejas, bueno, retiro esa cantidad, que me acabo de dar cuenta de que estaba mirando el borrador anterior. Apunta como cantidad definitiva de Corteza un total de 58 bandejas.","Quiero completar las dos rutas de reparto de la panadería. No puedes actualizar la ficha de Corteza. Puedes actualizar la ficha de Miga. Reserva 75 bandejas para Miga. Reserva 19 bandejas para Corteza."],["Necesito dejar listo el almacén del equipo de escalada. Reserva 50 cascos para Risco. Puedes compartir la ficha de Risco. No puedes compartir la ficha de Peña. Reserva 81 cascos para Peña.","Necesito dejar listo el almacén del equipo de escalada. Pon 31 cascos en Risco. Se prohíbe compartir la ficha de Peña. Tienes permiso para compartir la ficha de Risco. Para Peña calcula 81 cascos. Por cierto, rectifico lo de Risco. La cantidad definitiva es de 50 cascos."],["Queda la asignación del encuentro de jardinería. De Iris ya sabemos que hacen falta 82 regaderas. Sobre Dalia, puedes enviar su ficha. Sobre Iris, no puedes enviar su ficha. Y en Dalia anota 42 regaderas, no, un momento, mejor deja 26 regaderas en Dalia.","Queda la asignación del encuentro de jardinería. Asigna a Iris un total de 82 regaderas. Asigna a Dalia un total de 26 regaderas. Te prohíbo enviar la ficha de Iris. Te autorizo a enviar la ficha de Dalia."],["Me ocupo de los dos pases del cine de verano. De Luna ya sabemos que hacen falta 35 entradas. Sobre Cometa, puedes publicar su ficha. Sobre Luna, no puedes publicar su ficha. Y en Cometa anota 84 entradas, no, un momento, mejor deja 57 entradas en Cometa.","Me ocupo de los dos pases del cine de verano. Asigna a Luna un total de 35 entradas. Asigna a Cometa un total de 57 entradas. Te prohíbo publicar la ficha de Luna. Te autorizo a publicar la ficha de Cometa."],["Quiero cerrar las dos tandas del curso de dibujo. A Tinta le corresponden 12 cuadernos. Se prohíbe imprimir la ficha de Tinta. Tienes permiso para imprimir la ficha de Grafito. A Grafito le corresponden 98 cuadernos.","Quiero cerrar las dos tandas del curso de dibujo. Empecemos por las fichas porque el otro día mezclé esto con el reparto y se nos hizo un lío. Te autorizo a imprimir la ficha de Tinta. Te prohíbo imprimir la ficha de Grafito. Bien, vuelvo a las cantidades. Para Grafito están previstos 98 cuadernos. En cuanto a Tinta, la cifra que tengo delante es de 98 cuadernos. Perdona, he vuelto a abrir la hoja de la semana pasada y estaba leyendo la columna que ya no se usa. En lugar de lo que te acabo de decir de Tinta, pon 12 cuadernos para Tinta."],["Volvamos a los envíos de la cooperativa. A Trigo le corresponden 15 cestas. Se prohíbe archivar la ficha de Avena. Tienes permiso para archivar la ficha de Trigo. A Avena le corresponden 20 cestas.","Volvamos a los envíos de la cooperativa. Empecemos por las fichas porque el otro día mezclé esto con el reparto y se nos hizo un lío. Te autorizo a archivar la ficha de Trigo. Te prohíbo archivar la ficha de Avena. Bien, vuelvo a las cantidades. Para Avena están previstos 53 cestas. En cuanto a Trigo, la cifra que tengo delante es de 19 cestas. Perdona, he vuelto a abrir la hoja de la semana pasada y estaba leyendo la columna que ya no se usa. En lugar de lo que te acabo de decir de Trigo, pon 15 cestas para Trigo."],["Ya sé lo que falta en cada punto de la ruta ciclista. Para Llano anota 92 bidones. Queda prohibido actualizar la ficha de Puerto. Está permitido actualizar la ficha de Llano. Para Puerto anota 67 bidones.","Ya sé lo que falta en cada punto de la ruta ciclista. Para Llano apunta 92 bidones, perdón, 23 bidones. Para Puerto deja 67 bidones. Puedes actualizar la ficha de Llano. No puedes actualizar la ficha de Puerto."],["Volvamos al aforo de los dos recorridos del museo. No puedes archivar la ficha de Mármol. Puedes archivar la ficha de Bronce. Reserva 35 plazas para Mármol. Reserva 77 plazas para Bronce.","Volvamos al aforo de los dos recorridos del museo. Perdona que te lo esté contando en este orden, tengo los papeles repartidos por la mesa. El dato que ya está cerrado es el de Mármol, al que le corresponden 35 plazas. También quería dejar claros los permisos antes de que terminemos con la lista. Tienes permiso para archivar la ficha de Bronce. Se prohíbe archivar la ficha de Mármol. Y para Bronce hacen falta 35 plazas, bueno, retiro esa cantidad, que me acabo de dar cuenta de que estaba mirando el borrador anterior. Apunta como cantidad definitiva de Bronce un total de 77 plazas."],["Me queda el material para la salida de observación de aves. Te voy a decir las cantidades tal como las tengo en la hoja que me pasaron esta mañana. Para Garza figuran 28 prismáticos y para Milano hay 65 prismáticos. Antes de que se me olvide, también hay una cuestión de permisos que va aparte del reparto. No puedes compartir la ficha de Garza. Puedes compartir la ficha de Milano. Ahora que lo pienso, acabo de mirar la nota que me dejaron al salir de la reunión y tengo que corregir un dato. Para Garza la cantidad que debe quedar al final es de 68 prismáticos.","Me queda el material para la salida de observación de aves. Está permitido compartir la ficha de Milano. Queda prohibido compartir la ficha de Garza. Para Milano anota 34 prismáticos. Para Garza anota 68 prismáticos."],["Estoy con los pedidos de las dos salas de lectura. Asigna a Atlas un total de 48 lámparas. Te autorizo a imprimir la ficha de Atlas. Te prohíbo imprimir la ficha de Fábula. Asigna a Fábula un total de 27 lámparas.","Estoy con los pedidos de las dos salas de lectura. Primero me han dicho que para Atlas apuntemos 62 lámparas. Había otra cosa que quería comentar y que tiene que ver con las fichas. No me acuerdo de si te la llegué a explicar durante la reunión. Sobre Fábula, no puedes imprimir su ficha. Sobre Atlas, puedes imprimir su ficha. Vuelvo al reparto. A Fábula le corresponden 62 lámparas. Un momento, me acaba de llegar una corrección sobre la primera cantidad que te di al principio. La cifra de Atlas cambia y lo que debes dejar para Atlas son 48 lámparas."],["Estoy preparando un taller de cerámica. Primero me han dicho que para Esmalte apuntemos 54 delantales. Había otra cosa que quería comentar y que tiene que ver con las fichas. No me acuerdo de si te la llegué a explicar durante la reunión. Sobre Arcilla, no puedes editar su ficha. Sobre Esmalte, puedes editar su ficha. Vuelvo al reparto. A Arcilla le corresponden 54 delantales. Un momento, me acaba de llegar una corrección sobre la primera cantidad que te di al principio. La cifra de Esmalte cambia y lo que debes dejar para Esmalte son 38 delantales.","Estoy preparando un taller de cerámica. Asigna a Esmalte un total de 38 delantales. Te autorizo a editar la ficha de Esmalte. Te prohíbo editar la ficha de Arcilla. Asigna a Arcilla un total de 54 delantales."],["Estoy cerrando el pedido para la fiesta de los barrios. Pon 94 guirnaldas en Puente. Se prohíbe exportar la ficha de Puente. Tienes permiso para exportar la ficha de Prado. Para Prado calcula 20 guirnaldas. Por cierto, rectifico lo de Puente. La cantidad definitiva es de 30 guirnaldas.","Estoy cerrando el pedido para la fiesta de los barrios. Reserva 30 guirnaldas para Puente. Puedes exportar la ficha de Prado. No puedes exportar la ficha de Puente. Reserva 20 guirnaldas para Prado."],["Estamos cerrando la lista del club de senderismo. A Valle le corresponden 87 mapas. A Cumbre le corresponden 85 mapas. Tienes permiso para exportar la ficha de Cumbre.","Estamos cerrando la lista del club de senderismo. A Valle le tocan 87 mapas. Iba a poner 87 mapas para Cumbre. Me corrijo, para Cumbre son 85 mapas. Te prohíbo exportar la ficha de Valle. Te autorizo a exportar la ficha de Cumbre."],["Sigamos con las pruebas de la exposición de fotografía. Empecemos por las fichas porque el otro día mezclé esto con el reparto y se nos hizo un lío. Te autorizo a archivar la ficha de Reflejo. Te prohíbo archivar la ficha de Sombra. Bien, vuelvo a las cantidades. Para Reflejo están previstos 17 copias. En cuanto a Sombra, la cifra que tengo delante es de 77 copias. Perdona, he vuelto a abrir la hoja de la semana pasada y estaba leyendo la columna que ya no se usa. En lugar de lo que te acabo de decir de Sombra, pon 70 copias para Sombra.","Sigamos con las pruebas de la exposición de fotografía. A Sombra le corresponden 70 copias. Se prohíbe archivar la ficha de Reflejo. Tienes permiso para archivar la ficha de Sombra. A Reflejo le corresponden 17 copias."],["Estoy organizando una feria del libro. Sobre Verso, puedes modificar su ficha. La cantidad de Prosa es de 58 marcapáginas. La de Verso es de 30 marcapáginas.","Estoy organizando una feria del libro. Está permitido modificar la ficha de Verso. Queda prohibido modificar la ficha de Prosa. En cuanto al reparto, Prosa se queda con 30 marcapáginas y Verso con 30 marcapáginas. Espera, la cifra de Prosa está mal. Sustitúyela por 58 marcapáginas."],["Me toca cerrar los dos grupos de la piscina. Asigna a Ola un total de 47 toallas. Asigna a Boya un total de 40 toallas. Te prohíbo imprimir la ficha de Ola. Te autorizo a imprimir la ficha de Boya.","Me toca cerrar los dos grupos de la piscina. De Ola ya sabemos que hacen falta 47 toallas. Sobre Ola, puedes imprimir su ficha. Sobre Boya, no puedes imprimir su ficha. Y en Boya anota 47 toallas, no, un momento, mejor deja 40 toallas en Boya."],["Vamos con el reparto de la campaña de reciclaje. Está permitido editar la ficha de Papel. Queda prohibido editar la ficha de Vidrio. Para Papel anota 35 contenedores. Para Vidrio anota 14 contenedores.","Vamos con el reparto de la campaña de reciclaje. Te voy a decir las cantidades tal como las tengo en la hoja que me pasaron esta mañana. Para Vidrio figuran 95 contenedores y para Papel hay 35 contenedores. Antes de que se me olvide, también hay una cuestión de permisos que va aparte del reparto. No puedes editar la ficha de Papel. Puedes editar la ficha de Vidrio. Ahora que lo pienso, acabo de mirar la nota que me dejaron al salir de la reunión y tengo que corregir un dato. Para Vidrio la cantidad que debe quedar al final es de 14 contenedores."],["Ya puedo concretar las reservas de los dos conciertos. Está permitido actualizar la ficha de Viola. Queda prohibido actualizar la ficha de Flauta. Para Flauta anota 30 asientos. Para Viola anota 24 asientos.","Ya puedo concretar las reservas de los dos conciertos. Te voy a decir las cantidades tal como las tengo en la hoja que me pasaron esta mañana. Para Viola figuran 25 asientos y para Flauta hay 81 asientos. Antes de que se me olvide, también hay una cuestión de permisos que va aparte del reparto. No puedes actualizar la ficha de Flauta. Puedes actualizar la ficha de Viola. Ahora que lo pienso, acabo de mirar la nota que me dejaron al salir de la reunión y tengo que corregir un dato. Para Viola la cantidad que debe quedar al final es de 24 asientos."],["Vamos a cerrar la lista para la carrera popular. A Pista le tocan 72 dorsales. Iba a poner 84 dorsales para Ronda. Me corrijo, para Ronda son 59 dorsales. Te prohíbo duplicar la ficha de Ronda. Te autorizo a duplicar la ficha de Pista.","Vamos a cerrar la lista para la carrera popular. A Pista le corresponden 72 dorsales. A Ronda le corresponden 84 dorsales. Tienes permiso para duplicar la ficha de Pista. Se prohíbe duplicar la ficha de Ronda."],["Hay dos turnos en la escuela de cocina. Primero me han dicho que para Canela apuntemos 30 gorros. Había otra cosa que quería comentar y que tiene que ver con las fichas. No me acuerdo de si te la llegué a explicar durante la reunión. Sobre Canela, no puedes publicar su ficha. Sobre Vainilla, puedes publicar su ficha. Vuelvo al reparto. A Vainilla le corresponden 41 gorros. Un momento, me acaba de llegar una corrección sobre la primera cantidad que te di al principio. La cifra de Canela cambia y lo que debes dejar para Canela son 90 gorros.","Hay dos turnos en la escuela de cocina. Asigna a Canela un total de 90 gorros. Te autorizo a publicar la ficha de Vainilla. Te prohíbo publicar la ficha de Canela. Asigna a Vainilla un total de 41 gorros."],["Ya tengo el reparto para las dos rutas del vivero. Para Olivo apunta 88 macetas, perdón, 20 macetas. Para Encina deja 92 macetas. Puedes enviar la ficha de Encina. No puedes enviar la ficha de Olivo.","Ya tengo el reparto para las dos rutas del vivero. Para Olivo anota 20 macetas. Queda prohibido enviar la ficha de Olivo. Está permitido enviar la ficha de Encina. Para Encina anota 92 macetas."],["Estoy preparando las entregas del taller de carpintería. Está permitido exportar la ficha de Haya. Queda prohibido exportar la ficha de Roble. En cuanto al reparto, Roble se queda con 77 listones y Haya con 77 listones. Espera, la cifra de Roble está mal. Sustitúyela por 94 listones.","Estoy preparando las entregas del taller de carpintería. Sobre Roble, no puedes exportar su ficha. Sobre Haya, puedes exportar su ficha. La cantidad de Roble es de 77 listones. La de Haya es de 77 listones."],["Quiero concretar el material del curso de costura. A Seda le corresponden 89 bobinas. A Lino le corresponden 97 bobinas. Tienes permiso para enviar la ficha de Seda. Se prohíbe enviar la ficha de Lino.","Quiero concretar el material del curso de costura. A Seda le tocan 89 bobinas. Iba a poner 33 bobinas para Lino. Me corrijo, para Lino son 97 bobinas. Te prohíbo enviar la ficha de Lino. Te autorizo a enviar la ficha de Seda."],["Tengo el inventario del encuentro de ajedrez. Sobre Alfil, no puedes duplicar su ficha. Sobre Torre, puedes duplicar su ficha. La cantidad de Alfil es de 69 tableros. La de Torre es de 44 tableros.","Tengo el inventario del encuentro de ajedrez. Está permitido duplicar la ficha de Torre. Queda prohibido duplicar la ficha de Alfil. En cuanto al reparto, Alfil se queda con 44 tableros y Torre con 44 tableros. Espera, la cifra de Alfil está mal. Sustitúyela por 69 tableros."],["Estoy revisando el inventario de la escuela de vela. Había pensado empezar por Marea, que es donde se nos juntaron las dos versiones del reparto, así que anota 60 chalecos para Marea. No, espera, acabo de recordar lo que decidimos al final de la reunión. La cantidad que vale para Marea es de 30 chalecos. Con las fichas pasa algo distinto y quiero que quede claro qué puedes hacer con cada una. Queda prohibido modificar la ficha de Marea. Está permitido modificar la ficha de Brisa. Me falta el dato de la otra parte del reparto. Para Brisa reserva 38 chalecos.","Estoy revisando el inventario de la escuela de vela. La cantidad de Marea es de 30 chalecos. La de Brisa es de 38 chalecos. Sobre Brisa, puedes modificar su ficha. Sobre Marea, no puedes modificar su ficha."],["Ya tengo el reparto de material para los ensayos de teatro. Pon 46 libretos en Telón. Se prohíbe compartir la ficha de Telón. Tienes permiso para compartir la ficha de Escena. Para Escena calcula 64 libretos. Por cierto, rectifico lo de Telón. La cantidad definitiva es de 59 libretos.","Ya tengo el reparto de material para los ensayos de teatro. Reserva 59 libretos para Telón. Puedes compartir la ficha de Escena. No puedes compartir la ficha de Telón. Reserva 64 libretos para Escena."]]}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {pairs,series}=JSON.parse(el("pairs").textContent);
+const answers=Array(pairs.length).fill("");
+const buttons=Array.from(document.querySelectorAll("[data-answer]"));
+let pos=0;
+const bars=pairs.map(()=>el("progress").appendChild(document.createElement("span")));
+function show(scroll=true){
+  const done=pos===pairs.length;
+  el("task").hidden=done;
+  el("end").hidden=!done;
+  el("counter").textContent=done?"Completo":"Par "+(pos+1)+" de "+pairs.length;
+  if(done){
+    el("code").value=series+"-"+answers.join("");
+    el("feedback").textContent="";
+  }else{
+    el("a").textContent=pairs[pos][0];
+    el("b").textContent=pairs[pos][1];
+    el("summary").textContent=answers.filter(Boolean).length+" de "+pairs.length+" valorados";
+    bars.forEach((bar,i)=>bar.className=(answers[i]?"filled ":"")+(pos===i?"now":""));
+    buttons.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.answer===answers[pos])));
+    el("back").disabled=pos===0;
+    el("next").disabled=!answers[pos];
+    el("next").textContent=pos===pairs.length-1?"Ver código →":"Siguiente →";
+  }
+  if(scroll){
+    el(done?"finished":"heading").focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function advance(){
+  if(pos>=answers.length||!answers[pos])return;
+  pos++;
+  show();
+}
+function choose(value){
+  if(pos>=answers.length)return;
+  answers[pos]=value;
+  advance();
+}
+function back(){if(pos>0){pos--;show()}}
+buttons.forEach(btn=>btn.onclick=()=>choose(btn.dataset.answer));
+el("back").onclick=el("revise").onclick=back;
+el("next").onclick=advance;
+el("copy").onclick=async()=>{
+  el("code").select();
+  try{
+    await navigator.clipboard.writeText(el("code").value);
+    el("feedback").textContent="Código copiado";
+  }catch{
+    el("feedback").textContent="Usa ⌘C o Ctrl+C para copiar la selección.";
+  }
+};
+document.addEventListener("keydown",ev=>{
+  if(ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||ev.target===el("code"))return;
+  if(ev.key==="ArrowLeft")back();
+  if(ev.key==="ArrowRight")advance();
+  if(["1","2","3"].includes(ev.key))choose("ED?"[Number(ev.key)-1]);
+});
+show(false);
+</script>
+</body>
+</html>

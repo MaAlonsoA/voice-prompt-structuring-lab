@@ -5,6 +5,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 > **Estado al 2027-01-01** · **Piloto de Puerta 1 terminado. Resultado inconcluso.** El evaluador señaló 10 pérdidas entre 59 unidades de texto intactas. En la prueba de contexto, Qwen 4 modificó 18 de 60 turnos. Mantenemos el dictado en bruto por defecto. Puerta 2 sigue bloqueada hasta validar la medición y acreditar todos los requisitos.
 
 - [Cinco hipótesis nuevas y cómo refutarlas](docs/decisions/ADR-010-nuevas-hipotesis.md)
+- [Calibración en 300 situaciones de desarrollo](docs/decisions/ADR-012-calibracion-es.md) · [Formulario offline para la revisión ciega](docs/revision-ciega-es.html)
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
 - [Qué ocurre cuando el evaluador compara una frase consigo misma](docs/puerta-1-auditoria-identidad.md)
 - [Límites de las reglas de permisos, literales y referencias](docs/puerta-1-limites-de-las-reglas.md)
