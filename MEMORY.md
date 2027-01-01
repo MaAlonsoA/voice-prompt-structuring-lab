@@ -120,6 +120,8 @@ El [informe interactivo](docs/resultados-puerta-1.html) permite examinar el cruc
 
 El [ejecutor local](src/eval/local_reader.py) verifica las huellas de los pesos y del banco antes de actuar. Los bloques de 20 presentaciones se guardan bajo el directorio ignorado con la identidad del código. No se exportan los bloques ni la serie de revisión. Probar primero los controles técnicos de equivalencia de prefijo y de orden. Los datos del banco no se usan en ese control.
 
+EXP-P38 se detuvo en la creación de la segunda presentación técnica. La versión fijada de MLX-LM requiere restaurar las capas con un único argumento de estado. Se corrigió esa llamada antes de acceder al banco.
+
 ## 7. Próxima acción
 
 El investigador autorizó seguir con el evaluador y probar las hipótesis en muestras más grandes cuando funcione. Ejecutar [ADR-015](docs/decisions/ADR-015-lectura-por-objeto.md) con una consulta por ficha sobre los 300 casos de desarrollo. Requerir la máscara y el estado completo. Solo si supera todos los mínimos medir la transferencia en 600 situaciones nuevas antes de comparar candidatos. Sigue bloqueada la comparación original con el lector de EXP-P33. Aplicar [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) para dimensionar antes de una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.

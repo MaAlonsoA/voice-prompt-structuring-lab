@@ -111,7 +111,7 @@ class LocalReader:
                 raise ValueError("El prefijo no es común a todas las consultas")
             ids = [row[n:] for row in ids]
             # Las clases de caché crean una nueva matriz al formar el lote.
-            caches = [[type(c).from_state(c.state,c.meta_state) for c in self.base] for _ in queries]
+            caches = [[type(c).from_state(c.state) for c in self.base] for _ in queries]
         out = batch_generate(self.model, self.tok, ids, prompt_caches=caches,
                              prefill_batch_size=READER_BATCH, completion_batch_size=READER_BATCH,
                              prefill_step_size=256, max_tokens=LIMIT, return_token_ids=True)
