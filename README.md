@@ -7,6 +7,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 - [Cinco hipótesis nuevas y cómo refutarlas](docs/decisions/ADR-010-nuevas-hipotesis.md)
 - [Calibración en 300 situaciones de desarrollo](docs/decisions/ADR-012-calibracion-es.md) · [Formulario offline para la revisión ciega](docs/revision-ciega-es.html)
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
+- [Repetibilidad en diez rondas y efecto de cambiar una coma](docs/puerta-1-estabilidad.md)
 - [Qué ocurre cuando el evaluador compara una frase consigo misma](docs/puerta-1-auditoria-identidad.md)
 - [Límites de las reglas de permisos, literales y referencias](docs/puerta-1-limites-de-las-reglas.md)
 - [Cómo distinguieron dos limpiadores una corrección de una mención histórica](docs/puerta-1-rectificaciones-mlx.md)
