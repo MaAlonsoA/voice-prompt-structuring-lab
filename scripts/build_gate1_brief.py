@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts.plan_sample_size import paired_ni_n
 from scripts.verify_gate1_reports import load_report
 from scripts.verify_spanish_calibration import MINIMUM, verify as calibration
+from scripts.verify_reader_order import verify as order_check
 from scripts.verify_stability_report import verify as stability
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,11 @@ def payload():
     control = published("gate1_es_minicheck")
     calibration(reader, True)
     calibration(control, False)
+    order = published("gate1_es_reader_order")
+    order_check(order, reader)
+    order_summary = {pair:{group:{key:d[key] for key in ("n","changed","rules_only","amounts_only","both_changed")}
+                             for group,d in categories.items()}
+                     for pair,categories in order["pairs"].items() if not pair.startswith("first_")}
     metric_names = ("n", "exact", "alarm", "disagreed", "accepted", "unresolved", "false_accept")
     instruments = {}
     for tag, source in [("reader", reader),("control",control)]:
@@ -57,6 +63,7 @@ def payload():
     ni = {f"{m}_{p}": [paired_ni_n(q/100, margin=m/1000, power=p/100) for q in range(1,21)]
           for m in (5,10) for p in (80,90)}
     return {
+        "order":order_summary, "silent":order["omission_table"],
         "readers": instruments, "criteria": MINIMUM, "checks": sum(reader["criteria"].values()),
         "ambiguous": reader["total"]["unresolved"], "valid_omission":reader["by_kind"]["omission"]["state_exact"],
         "series":series, "ni":ni, "context":context, "n":public["items"]+private["items"],

@@ -17,6 +17,10 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(data["series"][0]["lines"][0]["groups"]["a3_called"]["n"], 98)
         self.assertEqual(data["readers"]["reader"]["all"]["omission"]["exact"], 99)
         self.assertEqual(data["readers"]["control"]["all"]["reactivation"]["false_accept"], 12)
+        self.assertEqual(data["order"]["AP_BP"]["all"]["changed"], 502)
+        self.assertEqual(data["order"]["AP_AQ"]["all"]["changed"], 11)
+        self.assertEqual(data["silent"]["PP"], 58)
+        self.assertEqual(sum(data["silent"].values()), 300)
         self.assertEqual((data["context"], data["modified"], data["long"]), (60, 18, 21))
 
     def test_no_external_dependencies(self):

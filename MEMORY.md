@@ -112,7 +112,9 @@ EXP-P37, el intento de cruce de concurrencia de ADR-008, terminó sin dejar resu
 
 La [implementación v2](src/eval/object_reader.py) aísla consultas y agrega cuatro campos. El [control independiente de su informe](scripts/verify_object_reader.py) distingue una máscara correcta de un estado equivocado. Una prueba unitaria sustituye todos los silencios por permisos. Los siete controles de máscara admiten ese ejemplo artificial y el requisito de estado lo rechaza.
 
-La primera reserva de A100 para ADR-015 devolvió HTTP 503 antes de iniciar inferencias. Se intenta otra GPU en la nube con los mismos pesos y precisión. La preparación de la [puntuación](src/eval/transfer_score.py) y el [control de recuentos](scripts/verify_transfer.py) de 600 casos se verificó con duplicados artificiales del banco antiguo. No se ha abierto la transferencia.
+Las primeras reservas de A100 y L4 para ADR-015 devolvieron HTTP 503 antes de iniciar inferencias. Se intenta otra GPU en la nube con los mismos pesos y precisión. La preparación de la [puntuación](src/eval/transfer_score.py) y el [control de recuentos](scripts/verify_transfer.py) de 600 casos se verificó con duplicados artificiales del banco antiguo. No se ha abierto la transferencia.
+
+El [informe interactivo](docs/resultados-puerta-1.html) permite examinar el cruce de orden y lotes por variante y tipo de discrepancia. Las dos parejas de cada fila reutilizan los mismos textos.
 
 ## 7. Próxima acción
 
