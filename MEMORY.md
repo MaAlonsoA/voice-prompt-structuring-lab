@@ -88,6 +88,8 @@ En EXP-P32 las dos representaciones públicas de OpenAssistant 2 coinciden. Hay 
 
 [EXP-P33](docs/puerta-1-calibracion-es.md) bloquea R1. En las 1.800 versiones del piloto de desarrollo hubo 507 desacuerdos, sin respuestas inválidas ni truncadas. La localización exacta de prohibiciones omitidas fue de 99/300, con estado exacto en 44. El lector incumple los siete requisitos de ADR-012 y deja ocho de los 30 pares de revisión sin resolver. No ejecutar el segundo banco de ADR-013. No modificar los criterios ni sustituir al lector principal por el control histórico.
 
+[ADR-014](docs/decisions/ADR-014-diagnostico-orden-lector.md) fija el diagnóstico de los 507 desacuerdos con el mismo lector y los mismos 300 casos. Separar el orden de los objetos de la colocación en lotes. Conservar la decisión de EXP-P33 cualquiera que sea el resultado.
+
 ## 7. Próxima acción
 
 Completar ADR-005 y ADR-008 y publicar el control histórico de ADR-012. R1 está bloqueada por la calibración. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
