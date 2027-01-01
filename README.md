@@ -4,6 +4,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 
 > **Estado al 2027-01-01** · **Piloto de Puerta 1 terminado. Resultado inconcluso.** El evaluador señaló 10 pérdidas entre 59 unidades de texto intactas. En la prueba de contexto, Qwen 4 modificó 18 de 60 turnos. Mantenemos el dictado en bruto por defecto. Puerta 2 sigue bloqueada hasta validar la medición y acreditar todos los requisitos.
 
+- [Cinco hipótesis nuevas y cómo refutarlas](docs/decisions/ADR-010-nuevas-hipotesis.md)
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
 - [Qué ocurre cuando el evaluador compara una frase consigo misma](docs/puerta-1-auditoria-identidad.md)
 - [Límites de las reglas de permisos, literales y referencias](docs/puerta-1-limites-de-las-reglas.md)
@@ -46,6 +47,7 @@ flowchart LR
 | Archivo | Contenido |
 |---|---|
 | [registry/hypotheses.csv](registry/hypotheses.csv) | Hipótesis `H1.1`..`H2.6`, H0/H1, métricas primarias, tests estadísticos y umbrales Go/No-Go |
+| [registry/research_leads.csv](registry/research_leads.csv) | Propuestas exploratorias posteriores al piloto, separadas de las hipótesis originales |
 | [registry/models_candidates.csv](registry/models_candidates.csv) | Versiones, licencias, formatos, idioma documentado y estado de cada candidato |
 | [registry/datasets_catalog.csv](registry/datasets_catalog.csv) | Catálogo de fuentes, condiciones de acceso y uso previsto |
 | [registry/public_bank_counts.json](registry/public_bank_counts.json) | Cobertura por fuente, hablante, tarea e idioma y solapamiento con el piloto |

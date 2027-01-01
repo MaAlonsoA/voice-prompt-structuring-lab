@@ -64,6 +64,8 @@ El bloque de puntuación de reescritura libre con Qwen 4 tiene 82/96 controles i
 
 [ADR-009](docs/decisions/ADR-009-muesli-es-en.md) especifica la prueba local pendiente de compatibilidad MLX v15/v16 prevista en el protocolo. Se han verificado las huellas de los pesos de ambas versiones. El programa usa una plantilla numérica con rectificaciones y menciones anteriores en español e inglés. EXP-P28 se detuvo antes de generar. Se corrigió la comprobación previa para distinguir fin de turno y fin de documento según la ficha. Mantener el ejercicio separado de la confirmación.
 
+[ADR-010](docs/decisions/ADR-010-nuevas-hipotesis.md) agrupa cinco [propuestas exploratorias](registry/research_leads.csv). La prioridad es comparar copiado y generación con una misma clasificación una vez calibrado el verificador. Después, separar rectificación de mención, alcance de permisos y colisiones entre historiales. Las nuevas intervenciones quedan fuera de las diez hipótesis originales hasta que el investigador las apruebe.
+
 ## 7. Próxima acción
 
 Completar los diagnósticos de ADR-005. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación o modificar el protocolo. Priorizar una calibración independiente a ciegas con ejemplos de referencia revisados, etiquetas de vigencia y permisos explícitos. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
