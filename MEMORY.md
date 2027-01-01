@@ -82,6 +82,8 @@ Validar los informes con los comprobadores de [estabilidad](scripts/verify_stabi
 
 [EXP-P31](docs/puerta-1-estabilidad.md) terminó las 24 etapas sin reanudación. Qwen 4 con hasta cuatro peticiones simultáneas obtuvo EOS de 82/150 y CSA de 92,96 %. Incumple ambos requisitos de H1.3. De las 98 entradas con consulta, 30 dieron idéntico texto y siete mantuvieron siempre la entrada. En las 21 largas, tres fueron idénticas. La reescritura libre coincidió en 1/150. El recuento independiente cotejó las diez rondas y las tablas pareadas en el nodo autorizado. Confirmar por separado el cruce de concurrencia y la réplica con 9B.
 
+Se consultaron en vivo las dos distribuciones preparadas para exportación de [OpenAssistant 2](https://huggingface.co/datasets/OpenAssistant/oasst2/tree/179dd21fc55192153d94adb0e0ce8f69e222bf75) el 2027-01-01. El [inventario de seguimientos en español](scripts/count_spanish_histories.py) coteja árboles desde la raíz y mensajes desde la hoja. En el archivo anidado se debe tomar la clave del árbol contenedor porque el campo del nodo está vacío. El archivo tabular sirve de control. Solo se cuentan familias candidatas, sin inferencias nuevas sobre ellas.
+
 ## 7. Próxima acción
 
 Completar ADR-005 y ADR-008 y ejecutar los dos instrumentos de ADR-012 por separado. Evaluar R1 únicamente si cumple la regla registrada. Revisar con el investigador principal [ADR-003](docs/decisions/ADR-003-potencia-y-confirmacion.md) antes de iniciar una confirmación. Conservar grupos privados por conversación y separar desarrollo de confirmación. El tamaño final depende de las discordancias reales entre métodos con un criterio validado. No usar la concordancia del piloto para estimarlas. Puerta 2 sigue bloqueada.
