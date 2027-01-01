@@ -1,0 +1,24 @@
+{
+  "any": {
+    "authors": 1791,
+    "distinct_texts": 1791,
+    "optimal": 1,
+    "reply_long": 398,
+    "root_long": 6,
+    "selection_sha256": "6543110c8fc6c731de0bdc92e4d0d6121d8be4db573bf6f9704ea2ecd8ae2640",
+    "trees": 597,
+    "upper_bound": 597,
+    "with_followup": 178
+  },
+  "followup": {
+    "authors": 801,
+    "distinct_texts": 801,
+    "optimal": 1,
+    "reply_long": 179,
+    "root_long": 2,
+    "selection_sha256": "482f6c9acf945d46eb10805489e69a1143f5477d16e9fb9e36a7a31f871ae99e",
+    "trees": 267,
+    "upper_bound": 267,
+    "with_followup": 267
+  }
+}

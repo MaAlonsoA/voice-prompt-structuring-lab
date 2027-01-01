@@ -90,3 +90,23 @@ El [inventario de ADR-017](decisions/ADR-017-inventario-pares-contexto.md), ejec
 En las dos primeras filas se admiten todas las alternativas elegibles y en la tercera se retienen solo dos por raíz. [Los recuentos](../registry/public_context_pairs.json) se reproducen con `python3 -m scripts.count_context_pairs`. Las 1.699 ternas tienen 5.097 textos normalizados distintos. De los 1.288 autores de respuestas, 478 participan en más de una terna, 462 aparecen además como autores de pregunta y el más frecuente interviene en 190 ternas. Solo se identifican cuentas dentro del corpus. Los identificadores no acreditan identidad física.
 
 El inventario indica disponibilidad. No mide la capacidad de resolver referencias de un agente ni amplía los 60 seguimientos del piloto. Un texto largo añadido en una prueba de contexto no convierte en dictado largo la pregunta original.
+
+### Una sola intervención por cuenta en toda la selección
+
+En [EXP-P40](decisions/ADR-018-contexto-sin-autores-repetidos.md) se volvieron a considerar las 2.576 preguntas que cumplían los límites de extensión y contenido, con todas sus respuestas admisibles. Se exigió que ninguna cuenta figurase más de una vez entre **todos** los autores de las preguntas y respuestas elegidas. También se prohibieron los textos normalizados repetidos. En cada universo el valor alcanzado coincide con la cota superior del optimizador.
+
+| Selección | Máximo de ternas | Cuentas distintas | Textos distintos | Preguntas largas | Respuestas largas | Con seguimiento previo |
+|---|---:|---:|---:|---:|---:|---:|
+| A · Dos respuestas | 597 | 1.791 | 1.791 | 6 | 398 | 178 |
+| B · Alguna respuesta con seguimiento | 267 | 801 | 801 | 2 | 179 | 267 |
+
+Las soluciones elegidas comparten 150 raíces, 127 de ellas con las mismas dos respuestas. Estos solapamientos son un recuento descriptivo posterior a la selección. Los máximos se refieren a los filtros y al archivo concretos. Los desgloses pueden cambiar entre selecciones óptimas. Las cuentas diferentes no garantizan independencia estadística. Los seguimientos previos solo sirven de filtro en B y no entran como cuarto mensaje ni como una observación adicional.
+
+El conjunto A permite ensayar más contextos que los 60 seguimientos del piloto. Incluso si en 597 preguntas se obtuvieran cero fallos, bajo independencia y detección perfecta el límite unilateral binomial del 95 % sería 0,501 %. Esta cuenta no acredita no inferioridad pareada. Con una discordancia hipotética del 5 % y el margen de un punto, [la planificación de ADR-003](decisions/ADR-003-potencia-y-confirmacion.md) da 5.364 pares independientes. Es una advertencia sobre la precisión alcanzable, sin afirmar que vaya a producirse ese nivel de discordancia.
+
+[Resultado agregado y huellas conjuntas](../registry/public_disjoint_histories.json) · [Código de selección y recuento](../scripts/select_disjoint_histories.py). Para reproducir con las versiones de ADR-018, usar un prefijo de estado nuevo en el directorio ignorado. La verificación vuelve a leer los enlaces, autores, textos e índices de las selecciones, sin ejecutar de nuevo el optimizador.
+
+```sh
+python3 -m scripts.select_disjoint_histories --state "$STATE"
+python3 -m scripts.select_disjoint_histories --state "$STATE" --verify
+```

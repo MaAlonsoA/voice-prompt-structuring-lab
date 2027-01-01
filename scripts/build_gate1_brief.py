@@ -38,6 +38,11 @@ def payload():
                                         for k in ("long_source","retired_elsewhere")}}
         instruments[tag] = {axis:{key:{m:g[m] for m in metric_names} for key,g in group.items()}
                             for axis,group in axes.items()}
+    sets = published("public_disjoint_histories")
+    for group in sets.values():
+        if not (group["authors"] == group["distinct_texts"] == 3*group["trees"]
+                and group["trees"] == group["upper_bound"] and group["optimal"] == 1):
+            raise ValueError("Revisar el inventario de autores")
     series = []
     for name, cross, labels in [
         ("q4",False,{"A3":"Qwen 4 · Estructura","A2_free":"Qwen 4 · Libre"}),
@@ -71,6 +76,7 @@ def payload():
         "modified":context-pilot["context"]["blind_a3_qwen4_guarded"]["unchanged"],
         "public_groups":pilot["public_groups"]["distinct_dialogues"],
         "private_windows":pilot["quality_checks"]["private_unique_histories"],
+        "disjoint":sets["any"]["trees"], "with_followup":sets["followup"]["trees"],
         "spanish":published("public_spanish_histories")["user_followup"]["trees"],
         "spanish_long":published("public_spanish_histories")["followup_long"]["trees"],
     }
