@@ -7,6 +7,7 @@ Investigación y validación científica **desde cero** (en entorno *clean-room*
 **[Resultados interactivos de Puerta 1](docs/resultados-puerta-1.html)** · Guarda el HTML y ábrelo sin conexión para consultar los experimentos por grupo y explorar el tamaño de muestra.
 
 - [Cinco hipótesis nuevas y cómo refutarlas](docs/decisions/ADR-010-nuevas-hipotesis.md)
+- [Cómo se evalúa cada ficha por separado y se comprueba la transferencia](docs/puerta-1-lector-por-objeto.md)
 - [Por qué falló la calibración en 300 situaciones de desarrollo](docs/puerta-1-calibracion-es.md) · [Formulario offline para la revisión ciega](docs/revision-ciega-es.html)
 - [Piloto de Puerta 1 y límites de la prueba de contexto](docs/puerta-1-piloto-v2.md)
 - [Repetibilidad en diez rondas y efecto de cambiar una coma](docs/puerta-1-estabilidad.md)
